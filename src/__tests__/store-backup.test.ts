@@ -1,0 +1,335 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { act, renderHook } from '@testing-library/react';
+import {
+  GAME_STORE_STORAGE_KEY,
+  addXp,
+  calculateEntityMasteryPercent,
+  createBackupSnapshot,
+  createDefaultEntityKnowledge,
+  createInitialGameStoreState,
+  exportBackupJson,
+  getGameStoreState,
+  importBackupJson,
+  recordDailyGame,
+  reloadGameStoreFromStorage,
+  resetGameStore,
+  updateEntityKnowledge,
+  useGameStore,
+  validateBackupPayload,
+  validateGameStoreState,
+} from '../store/useGameStore';
+import type { ChronoWorldleBackup, DailyRecord, GameMode } from '../types/game';
+
+function makeRecord(overrides: Partial<DailyRecord> = {}): DailyRecord {
+  return {
+    date: '2026-12-20',
+    mode: 'modern',
+    entityId: 'BRA',
+    won: true,
+    guessesCount: 2,
+    firstTryStrike: false,
+    bestDistanceKm: 0,
+    roundsStatus: { pais: 'won', capital: 'lost' },
+    durationSec: 95,
+    xpEarned: 120,
+    isArchiveReplay: false,
+    playedAt: '2026-12-20T12:00:00.000Z',
+    ...overrides,
+  };
+}
+
+function makeBackup(data = createInitialGameStoreState()): ChronoWorldleBackup {
+  return {
+    app: 'ChronoWorldle',
+    schemaVersion: 1,
+    exportedAt: '2026-12-23T00:00:00.000Z',
+    data,
+  };
+}
+
+function readPersisted(): unknown {
+  const raw = window.localStorage.getItem(GAME_STORE_STORAGE_KEY);
+  return raw ? JSON.parse(raw) : null;
+}
+
+beforeEach(() => {
+  window.localStorage.clear();
+  resetGameStore();
+});
+
+describe('estado inicial e persistência em localStorage', () => {
+  it('usa a chave versionada chronoworldle:store:v1', () => {
+    expect(GAME_STORE_STORAGE_KEY).toBe('chronoworldle:store:v1');
+  });
+
+  it('o estado inicial é válido e zerado', () => {
+    const initial = createInitialGameStoreState();
+    expect(validateGameStoreState(initial).valid).toBe(true);
+    expect(initial).toEqual({
+      xp: 0,
+      streak: {
+        modern: { current: 0, max: 0, lastWinDate: null },
+        historical: { current: 0, max: 0, lastWinDate: null },
+      },
+      knowledgeById: {},
+      dailyRecords: {},
+    });
+  });
+
+  it('persiste cada alteração no localStorage', () => {
+    addXp(50);
+    expect(getGameStoreState().xp).toBe(50);
+    expect(readPersisted()).toMatchObject({ xp: 50 });
+  });
+
+  it('ignora XP inválido (zero, negativo, NaN, Infinity)', () => {
+    addXp(0);
+    addXp(-10);
+    addXp(Number.NaN);
+    addXp(Number.POSITIVE_INFINITY);
+    expect(getGameStoreState().xp).toBe(0);
+  });
+
+  it('recarrega do localStorage e cai para o estado inicial se estiver corrompido', () => {
+    addXp(30);
+    window.localStorage.setItem(GAME_STORE_STORAGE_KEY, '{ isto não é json');
+    expect(reloadGameStoreFromStorage()).toEqual(createInitialGameStoreState());
+
+    window.localStorage.setItem(
+      GAME_STORE_STORAGE_KEY,
+      JSON.stringify({ ...createInitialGameStoreState(), xp: -1 })
+    );
+    expect(reloadGameStoreFromStorage().xp).toBe(0);
+
+    const valid = { ...createInitialGameStoreState(), xp: 777 };
+    window.localStorage.setItem(GAME_STORE_STORAGE_KEY, JSON.stringify(valid));
+    expect(reloadGameStoreFromStorage().xp).toBe(777);
+  });
+
+  it('o hook useGameStore reage a mudanças do store', () => {
+    const { result } = renderHook(() => useGameStore());
+    expect(result.current.xp).toBe(0);
+    act(() => {
+      result.current.addXp(25);
+    });
+    expect(result.current.xp).toBe(25);
+  });
+});
+
+describe('conhecimento por entidade (Mapa de Conhecimento)', () => {
+  it('cria registro padrão e limita sub-notas entre 0 e 100', () => {
+    updateEntityKnowledge('BRA', { flag: 150, capital: -20, silhouette: 66.6 });
+    const entry = getGameStoreState().knowledgeById.BRA;
+    expect(entry.flag).toBe(100);
+    expect(entry.capital).toBe(0);
+    expect(entry.silhouette).toBe(67);
+    expect(entry.emblem).toBe(0);
+    expect(entry.needsReview).toBe(false);
+    expect(Number.isNaN(Date.parse(entry.updatedAt))).toBe(false);
+  });
+
+  it('preserva sub-notas não informadas em atualizações parciais', () => {
+    updateEntityKnowledge('imperio-romano', { facts: 80 });
+    updateEntityKnowledge('imperio-romano', { needsReview: true });
+    const entry = getGameStoreState().knowledgeById['imperio-romano'];
+    expect(entry.facts).toBe(80);
+    expect(entry.needsReview).toBe(true);
+  });
+
+  it('ignora IDs vazios', () => {
+    updateEntityKnowledge('   ', { flag: 50 });
+    expect(Object.keys(getGameStoreState().knowledgeById)).toHaveLength(0);
+  });
+
+  it('calcula domínio médio das 6 dimensões', () => {
+    expect(calculateEntityMasteryPercent(undefined)).toBe(0);
+    expect(
+      calculateEntityMasteryPercent({
+        ...createDefaultEntityKnowledge(),
+        silhouette: 100,
+        flag: 100,
+        emblem: 100,
+      })
+    ).toBe(50);
+  });
+});
+
+describe('registros diários e sequências', () => {
+  it('soma XP e inicia sequência na primeira vitória', () => {
+    recordDailyGame(makeRecord());
+    const s = getGameStoreState();
+    expect(s.xp).toBe(120);
+    expect(s.streak.modern).toEqual({ current: 1, max: 1, lastWinDate: '2026-12-20' });
+    expect(s.dailyRecords['2026-12-20'].modern?.entityId).toBe('BRA');
+  });
+
+  it('incrementa em dias consecutivos (inclusive na virada de mês/ano) e zera ao perder', () => {
+    recordDailyGame(makeRecord({ date: '2026-12-30', playedAt: '2026-12-30T10:00:00Z' }));
+    recordDailyGame(makeRecord({ date: '2026-12-31', playedAt: '2026-12-31T10:00:00Z' }));
+    recordDailyGame(makeRecord({ date: '2027-01-01', playedAt: '2027-01-01T10:00:00Z' }));
+    expect(getGameStoreState().streak.modern).toMatchObject({ current: 3, max: 3 });
+
+    recordDailyGame(
+      makeRecord({ date: '2027-01-02', won: false, guessesCount: 'fail', xpEarned: 0 })
+    );
+    expect(getGameStoreState().streak.modern).toMatchObject({ current: 0, max: 3 });
+  });
+
+  it('reinicia em 1 quando há um dia de intervalo', () => {
+    recordDailyGame(makeRecord({ date: '2026-12-01' }));
+    recordDailyGame(makeRecord({ date: '2026-12-03' }));
+    expect(getGameStoreState().streak.modern).toMatchObject({ current: 1, max: 1 });
+  });
+
+  it('mantém sequências independentes por modo', () => {
+    const modes: GameMode[] = ['modern', 'historical'];
+    for (const mode of modes) {
+      recordDailyGame(makeRecord({ mode, entityId: mode === 'modern' ? 'BRA' : 'urss' }));
+    }
+    const s = getGameStoreState();
+    expect(s.streak.modern.current).toBe(1);
+    expect(s.streak.historical.current).toBe(1);
+    expect(s.dailyRecords['2026-12-20'].modern).toBeDefined();
+    expect(s.dailyRecords['2026-12-20'].historical).toBeDefined();
+  });
+
+  it('partidas do Arquivo não alteram a sequência', () => {
+    recordDailyGame(makeRecord({ date: '2026-12-10', isArchiveReplay: true }));
+    expect(getGameStoreState().streak.modern.current).toBe(0);
+    expect(getGameStoreState().xp).toBe(120);
+  });
+
+  it('não duplica a sequência ao gravar duas vezes o mesmo dia', () => {
+    recordDailyGame(makeRecord());
+    recordDailyGame(makeRecord());
+    expect(getGameStoreState().streak.modern.current).toBe(1);
+  });
+
+  it('rejeita datas inválidas', () => {
+    expect(() => recordDailyGame(makeRecord({ date: '2026-02-30' }))).toThrow();
+    expect(() => recordDailyGame(makeRecord({ date: '20-12-2026' }))).toThrow();
+  });
+});
+
+describe('backup .json: exportar e importar', () => {
+  it('exporta um snapshot válido com metadados', () => {
+    addXp(10);
+    const snapshot = createBackupSnapshot();
+    expect(snapshot.app).toBe('ChronoWorldle');
+    expect(snapshot.schemaVersion).toBe(1);
+    expect(Number.isNaN(Date.parse(snapshot.exportedAt))).toBe(false);
+    expect(snapshot.data.xp).toBe(10);
+    expect(validateBackupPayload(snapshot).valid).toBe(true);
+  });
+
+  it('o snapshot é uma cópia profunda (não compartilha referências com o store)', () => {
+    updateEntityKnowledge('BRA', { flag: 40 });
+    const snapshot = createBackupSnapshot();
+    snapshot.data.knowledgeById.BRA.flag = 99;
+    expect(getGameStoreState().knowledgeById.BRA.flag).toBe(40);
+  });
+
+  it('faz ida e volta completa: exportar → zerar → importar restaura tudo', () => {
+    recordDailyGame(makeRecord());
+    updateEntityKnowledge('BRA', { capital: 70, needsReview: true });
+    const exported = exportBackupJson();
+    const before = structuredClone(getGameStoreState());
+
+    resetGameStore();
+    expect(getGameStoreState().xp).toBe(0);
+
+    const result = importBackupJson(exported);
+    expect(result).toEqual({ success: true });
+    expect(getGameStoreState()).toEqual(before);
+    expect(readPersisted()).toEqual(before);
+  });
+
+  it('rejeita conteúdo vazio ou JSON malformado com mensagem em PT-BR', () => {
+    expect(importBackupJson('')).toMatchObject({ success: false });
+    expect(importBackupJson('   ').errorPt).toMatch(/vazio/);
+    expect(importBackupJson('{ quebrado').errorPt).toMatch(/JSON/);
+  });
+
+  it.each([
+    ['objeto não-JSON', [1, 2, 3]],
+    ['app diferente', { ...makeBackup(), app: 'Worldle' }],
+    ['schemaVersion 2', { ...makeBackup(), schemaVersion: 2 }],
+    ['sem exportedAt', { ...makeBackup(), exportedAt: '' }],
+    ['xp negativo', makeBackup({ ...createInitialGameStoreState(), xp: -5 })],
+    [
+      'streak max < current',
+      makeBackup({
+        ...createInitialGameStoreState(),
+        streak: {
+          modern: { current: 5, max: 2, lastWinDate: '2026-12-01' },
+          historical: { current: 0, max: 0, lastWinDate: null },
+        },
+      }),
+    ],
+    [
+      'sub-nota acima de 100',
+      makeBackup({
+        ...createInitialGameStoreState(),
+        knowledgeById: { BRA: { ...createDefaultEntityKnowledge(), flag: 101 } },
+      }),
+    ],
+    [
+      'chave de data inexistente (30/02)',
+      makeBackup({
+        ...createInitialGameStoreState(),
+        dailyRecords: { '2026-02-30': { modern: makeRecord({ date: '2026-02-30' }) } },
+      }),
+    ],
+    [
+      'data interna diferente da chave',
+      makeBackup({
+        ...createInitialGameStoreState(),
+        dailyRecords: { '2026-12-21': { modern: makeRecord({ date: '2026-12-20' }) } },
+      }),
+    ],
+    [
+      'guessesCount 7',
+      makeBackup({
+        ...createInitialGameStoreState(),
+        dailyRecords: {
+          '2026-12-20': { modern: { ...makeRecord(), guessesCount: 7 as unknown as 1 } },
+        },
+      }),
+    ],
+    [
+      'modo desconhecido',
+      {
+        ...makeBackup(),
+        data: {
+          ...createInitialGameStoreState(),
+          dailyRecords: { '2026-12-20': { futuro: makeRecord() } },
+        },
+      },
+    ],
+  ])('rejeita backup inválido: %s — sem alterar o progresso atual', (_label, payload) => {
+    addXp(42);
+    const before = structuredClone(getGameStoreState());
+    const persistedBefore = readPersisted();
+
+    expect(validateBackupPayload(payload).valid).toBe(false);
+    const result = importBackupJson(JSON.stringify(payload));
+    expect(result.success).toBe(false);
+    expect(result.errorPt).toBeTruthy();
+    expect(getGameStoreState()).toEqual(before);
+    expect(readPersisted()).toEqual(persistedBefore);
+  });
+
+  it('aceita backup válido com registros nos dois modos', () => {
+    const data = createInitialGameStoreState();
+    data.xp = 500;
+    data.streak.historical = { current: 2, max: 4, lastWinDate: '2026-12-20' };
+    data.dailyRecords['2026-12-20'] = {
+      modern: makeRecord(),
+      historical: makeRecord({ mode: 'historical', entityId: 'urss', guessesCount: 'fail', won: false }),
+    };
+    const result = importBackupJson(JSON.stringify(makeBackup(data)));
+    expect(result.success).toBe(true);
+    expect(getGameStoreState().xp).toBe(500);
+    expect(getGameStoreState().streak.historical.max).toBe(4);
+  });
+});

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Activity,
   Calendar,
-  Compass,
   Crown,
   Globe2,
   Layers,
