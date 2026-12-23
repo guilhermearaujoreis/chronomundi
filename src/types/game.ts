@@ -224,3 +224,31 @@ export interface PlayerLevelInfo {
   nextLevelXp: number;
   progressPercent: number;
 }
+
+export type PracticeSubjectId =
+  | 'name'
+  | 'silhouette'
+  | 'flag'
+  | 'emblem'
+  | 'capital'
+  | 'language'
+  | 'population'
+  | 'currency'
+  | 'topCity'
+  | 'neighborsOrSuccessors'
+  | 'area';
+
+export type PracticeDifficultyFilter = 'all' | Difficulty | 'media';
+
+export type PracticeRegionFilter = 'all' | Continent | HistoricalEra;
+
+export interface PracticeConfig {
+  mode: GameMode;
+  regionOrEra: PracticeRegionFilter;
+  difficulty: PracticeDifficultyFilter;
+  subject1: PracticeSubjectId;
+  subject2: PracticeSubjectId;
+  personalized: boolean;
+}
+
+export type FlashcardRating = 'errei' | 'dificil' | 'bom';

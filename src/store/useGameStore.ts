@@ -645,6 +645,55 @@ export function calculateEntityMasteryPercent(entry?: EntityKnowledge): number {
   return Math.round(total / 6);
 }
 
+export function recordPracticeOutcome(
+  xpEarned: number,
+  entityUpdates: Array<{
+    entityId: string;
+    updates: Partial<Omit<EntityKnowledge, 'updatedAt'>>;
+  }>
+): void {
+  const safeXp =
+    typeof xpEarned === 'number' && Number.isFinite(xpEarned) && xpEarned > 0
+      ? Math.round(xpEarned)
+      : 0;
+
+  if (safeXp === 0 && entityUpdates.length === 0) return;
+
+  const nowIso = new Date().toISOString();
+  const nextKnowledgeById: Record<string, EntityKnowledge> = {
+    ...currentState.knowledgeById,
+  };
+
+  const clampScore = (v: number | undefined, fallback: number): number =>
+    v === undefined ? fallback : Math.max(0, Math.min(100, Math.round(v)));
+
+  for (const item of entityUpdates) {
+    if (!item.entityId.trim()) continue;
+    const prev =
+      nextKnowledgeById[item.entityId] ?? createDefaultEntityKnowledge(nowIso);
+    const u = item.updates;
+    nextKnowledgeById[item.entityId] = {
+      silhouette: clampScore(u.silhouette, prev.silhouette),
+      flag: clampScore(u.flag, prev.flag),
+      emblem: clampScore(u.emblem, prev.emblem),
+      capital: clampScore(u.capital, prev.capital),
+      neighborsOrSuccessors: clampScore(
+        u.neighborsOrSuccessors,
+        prev.neighborsOrSuccessors
+      ),
+      facts: clampScore(u.facts, prev.facts),
+      needsReview: u.needsReview ?? prev.needsReview,
+      updatedAt: nowIso,
+    };
+  }
+
+  setStoreState({
+    ...currentState,
+    xp: Math.max(0, Math.round(currentState.xp + safeXp)),
+    knowledgeById: nextKnowledgeById,
+  });
+}
+
 export function useGameStore() {
   const state = useSyncExternalStore(
     subscribe,
@@ -658,6 +707,7 @@ export function useGameStore() {
     addXp,
     updateEntityKnowledge,
     recordDailyGame,
+    recordPracticeOutcome,
     resetGameStore,
     exportBackupJson,
     importBackupJson,
