@@ -87,14 +87,17 @@ if (countryIds.size !== 197) {
 
 const compiledCountries = rawCountries
   .map((c) => {
+    const matching50 = features50.filter((f) => f.id === c.numericId);
     const baseFeature =
-      features50.find((f) => f.id === c.numericId) ||
+      matching50.sort((a, b) => d3.geoArea(b) - d3.geoArea(a))[0] ||
       supplemental.features.find((f) => f.id === c.numericId);
     if (!baseFeature) {
       throw new Error(`No GeoJSON feature found for country ${c.id} (${c.numericId})`);
     }
-    const silFeature =
-      supplemental.features.find((f) => f.id === `${c.numericId}-silhouette`) || baseFeature;
+    const silOverride = supplemental.features.find((f) => f.id === `${c.numericId}-silhouette`);
+    const silFeature = silOverride || baseFeature;
+    const secondaryFeature =
+      silOverride && silOverride.properties?.source === '10m' ? null : baseFeature;
 
     // Validate neighbors exist
     for (const n of c.neighbors) {
@@ -104,7 +107,7 @@ const compiledCountries = rawCountries
     }
 
     const centroid = computeSafeCentroid(silFeature);
-    const distractorPoints = computeDistractorPoints(silFeature, c.capitalCoords, baseFeature);
+    const distractorPoints = computeDistractorPoints(silFeature, c.capitalCoords, secondaryFeature);
 
     // Double-check 100% containment
     for (const pt of distractorPoints) {

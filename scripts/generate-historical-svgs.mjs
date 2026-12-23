@@ -294,7 +294,7 @@ const FLAGS_AND_EMBLEMS = {
       <rect width="150" height="100" x="150" y="100" fill="#dc2626"/>
       <rect x="115" y="65" width="70" height="70" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="6"/>
       <g transform="translate(150,100) scale(0.5)">${crossMotif('#1d4ed8')}</g>`,
-    emblem: wrapEmblem('#dc2626', '#1e3a8a', crownMotif('#facc15'), 'HISPANIA & PORT.'),
+    emblem: wrapEmblem('#dc2626', '#1e3a8a', crownMotif('#facc15'), 'HISPANIA &amp; PORT.'),
   },
   'republica-das-duas-nacoes': {
     flag: `${hStripes(['#dc2626', '#ffffff', '#dc2626'])}

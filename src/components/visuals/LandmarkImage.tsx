@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 
 export interface LandmarkImageProps {
   src: string;
@@ -17,13 +17,24 @@ export const LandmarkImage: React.FC<LandmarkImageProps> = ({
   fallbackColors = ['#1e3a8a', '#f59e0b'],
   className = '',
 }) => {
+  const skyGradId = useId();
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [prevSrc, setPrevSrc] = useState(src);
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(
     src ? 'loading' : 'error'
   );
 
-  useEffect(() => {
+  if (src !== prevSrc) {
+    setPrevSrc(src);
     setStatus(src ? 'loading' : 'error');
-  }, [src]);
+  }
+
+  useEffect(() => {
+    if (!src) return;
+    if (status === 'loading' && imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setStatus('loaded');
+    }
+  }, [src, status]);
 
   const altText = entityNamePt
     ? `${landmarkNamePt} (${entityNamePt})`
@@ -43,13 +54,13 @@ export const LandmarkImage: React.FC<LandmarkImageProps> = ({
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id={skyGradId} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#0f172a" />
               <stop offset="60%" stopColor="#162032" />
               <stop offset="100%" stopColor={fallbackColors[0]} stopOpacity="0.45" />
             </linearGradient>
           </defs>
-          <rect width="400" height="260" fill="url(#skyGrad)" />
+          <rect width="400" height="260" fill={`url(#${skyGradId})`} />
           <circle
             cx="312"
             cy="64"
@@ -97,6 +108,7 @@ export const LandmarkImage: React.FC<LandmarkImageProps> = ({
         />
       )}
       <img
+        ref={imgRef}
         src={src}
         alt={altText}
         loading="lazy"

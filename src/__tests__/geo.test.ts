@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { render } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 import { geoArea, geoPath } from 'd3-geo';
 import { COUNTRIES, HISTORICAL_TERRITORIES } from '../data';
@@ -28,6 +28,10 @@ import {
   type GeoFeature,
 } from '../utils/atlas';
 import { SilhouetteSVG } from '../components/visuals/SilhouetteSVG';
+import { FlagImage } from '../components/visuals/FlagImage';
+import { EmblemImage } from '../components/visuals/EmblemImage';
+import { LandmarkImage } from '../components/visuals/LandmarkImage';
+import { AutocompleteInput } from '../components/ui/AutocompleteInput';
 import type { GameMode, LatLngTuple } from '../types/game';
 
 describe('normalizeSearchText', () => {
@@ -103,11 +107,22 @@ describe('distância, direção e proximidade', () => {
   });
 
   it('atravessa o antimeridiano pelo caminho curto', () => {
-    // Fiji (178°E) → Samoa (172°W): ~1.150 km, não ~39.000 km
-    const d = haversineDistanceKm([-18.1416, 178.4419], [-13.8333, -171.7667]);
+    // Travessia leste/oeste pura sobre a linha internacional de data (±180°)
+    expect(haversineDistanceKm([0, 179], [0, -179])).toBe(222);
+    expect(getCardinalArrow([0, 179], [0, -179]).direction).toBe('E');
+    expect(getCardinalArrow([0, -179], [0, 179]).direction).toBe('W');
+
+    // Suva, Fiji (178.44°E, 18.14°S) → Apia, Samoa (171.77°W, 13.83°S):
+    // ~1.141 km cruzando 180° para nordeste (azimute ~66,8°), não ~38.900 km dando a volta
+    const fiji: LatLngTuple = [-18.1416, 178.4419];
+    const samoa: LatLngTuple = [-13.8333, -171.7667];
+    const d = haversineDistanceKm(fiji, samoa);
     expect(d).toBeGreaterThan(1000);
     expect(d).toBeLessThan(1300);
-    expect(getCardinalArrow([-18.1416, 178.4419], [-13.8333, -171.7667]).direction).toBe('E');
+    const arrow = getCardinalArrow(fiji, samoa);
+    expect(arrow.bearingDeg).toBeGreaterThan(60);
+    expect(arrow.bearingDeg).toBeLessThan(67.5);
+    expect(arrow.direction).toBe('NE');
   });
 
   it('retorna as 8 direções cardeais em PT-BR', () => {
@@ -149,7 +164,7 @@ describe('atlas e silhuetas', () => {
     expect(isCoordInsideFeature(aus!, [-25, 134])).toBe(true);
   });
 
-  it('usa silhuetas sem territórios ultramarinos para França, Países Baixos e Nova Zelândia', () => {
+  it('usa silhuetas otimizadas para França, Países Baixos, Nova Zelândia, Palau, Tonga e Maldivas', () => {
     const fra = getCountrySilhouetteFeature('FRA')!;
     // Guiana Francesa não pode fazer parte da silhueta
     expect(isCoordInsideFeature(fra, [4.0, -53.0])).toBe(false);
@@ -159,6 +174,19 @@ describe('atlas e silhuetas', () => {
     // Aruba / Curaçao fora
     expect(isCoordInsideFeature(nld, [12.5, -70.0])).toBe(false);
     expect(isCoordInsideFeature(nld, [52.2, 5.5])).toBe(true);
+
+    const plw = getCountrySilhouetteFeature('PLW')!;
+    // Ilhas do Sudoeste (Hatohobei/Tobi a 550 km) fora; Babeldaob/Ngerulmud dentro
+    expect(isCoordInsideFeature(plw, [3.027, 131.1439])).toBe(false);
+    expect(isCoordInsideFeature(plw, [7.5004, 134.6243])).toBe(true);
+
+    const ton = getCountrySilhouetteFeature('TON')!;
+    expect(ton.geometry.type).toBe('MultiPolygon');
+    expect(ton.geometry.coordinates.length).toBeGreaterThanOrEqual(6);
+
+    const mdv = getCountrySilhouetteFeature('MDV')!;
+    expect(mdv.geometry.type).toBe('MultiPolygon');
+    expect(mdv.geometry.coordinates.length).toBeGreaterThanOrEqual(15);
   });
 
   it('resolve polígono para todos os 197 países e 50 entidades históricas', () => {
@@ -270,7 +298,7 @@ describe('antimeridiano: silhuetas não podem ficar rasgadas nem achatadas', () 
     expect(path?.getAttribute('d')?.length ?? 0).toBeGreaterThan(20);
     const groups = container.querySelectorAll('g[role="button"]');
     expect(groups).toHaveLength(4);
-    groups.forEach((g) => {
+    groups.forEach((g, idx) => {
       const match = /translate\(([-\d.]+), ([-\d.]+)\)/.exec(g.getAttribute('transform') ?? '');
       expect(match).not.toBeNull();
       const x = Number(match![1]);
@@ -279,6 +307,13 @@ describe('antimeridiano: silhuetas não podem ficar rasgadas nem achatadas', () 
       expect(x).toBeLessThanOrEqual(W);
       expect(y).toBeGreaterThanOrEqual(0);
       expect(y).toBeLessThanOrEqual(H);
+      // O <g> externo com transform="translate(x, y)" jamais pode ter scale CSS direto
+      // (que sobrescreveria o translate SVG para 0,0 no hover/focus); a escala fica no <g> interno
+      expect(g.getAttribute('class') ?? '').not.toMatch(/scale-/);
+      expect(g.querySelector('g')?.getAttribute('class') ?? '').toContain('group-hover:scale-125');
+      // aria-label neutro e sequencial sem entregar qual ponto é a capital
+      expect(g.getAttribute('aria-label')).toBe(`Opção de localização ${idx + 1}`);
+      expect(g.getAttribute('aria-label')).not.toContain('Suva');
     });
   });
 
@@ -341,7 +376,7 @@ describe('capital: 4 pontos clicáveis dentro do polígono', () => {
     expect(farSnaps).toEqual([]);
   });
 
-  it('os 4 pontos são distintos e não se sobrepõem visualmente (≥ 10 px em 300×300)', () => {
+  it('os 4 pontos são distintos e não se sobrepõem visualmente (≥ 19 px em 300×300, diâmetro total r=8.5+borda)', () => {
     const overlaps: string[] = [];
     for (const [mode, id] of ALL) {
       const feature = getEntitySilhouetteFeature(mode, id)!;
@@ -350,10 +385,82 @@ describe('capital: 4 pontos clicáveis dentro do polígono', () => {
       for (let i = 0; i < px.length; i++) {
         for (let j = i + 1; j < px.length; j++) {
           const d = Math.hypot(px[i][0] - px[j][0], px[i][1] - px[j][1]);
-          if (d < 10) overlaps.push(`${id}:${i}-${j}:${d.toFixed(1)}px`);
+          if (d < 19) overlaps.push(`${id}:${i}-${j}:${d.toFixed(1)}px`);
         }
       }
     }
     expect(overlaps).toEqual([]);
+  });
+});
+
+describe('acessibilidade do AutocompleteInput e resiliência visual (GEMINI.md §2 e §4)', () => {
+  it('suporta busca sem acento e navegação completa por teclado (↓, ↑, Enter, Esc)', () => {
+    const onSelect = vi.fn();
+    const items = COUNTRIES.map((c) => ({
+      id: c.id,
+      namePt: c.namePt,
+      aliases: c.aliases,
+      subtitlePt: c.continent,
+    }));
+
+    render(
+      createElement(AutocompleteInput, {
+        items,
+        onSelect,
+        ariaLabelPt: 'Buscar país',
+      })
+    );
+
+    const input = screen.getByRole('combobox', { name: 'Buscar país' });
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: 'sao tome' } });
+
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toBeInTheDocument();
+    const options = screen.getAllByRole('option');
+    expect(options[0]).toHaveTextContent('São Tomé e Príncipe');
+    expect(options[0]).toHaveAttribute('aria-selected', 'true');
+
+    // Esc fecha o menu sem selecionar
+    fireEvent.keyDown(input, { key: 'Escape' });
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+
+    // ArrowDown reabre e percorre opções; ArrowUp volta; Enter seleciona
+    fireEvent.change(input, { target: { value: 'guine' } });
+    const guineOpts = screen.getAllByRole('option');
+    expect(guineOpts.length).toBeGreaterThanOrEqual(2);
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    expect(screen.getAllByRole('option')[1]).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(input, { key: 'ArrowUp' });
+    expect(screen.getAllByRole('option')[0]).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(input, { key: 'Enter' });
+
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(onSelect.mock.calls[0][0].namePt).toMatch(/Guiné/);
+  });
+
+  it('FlagImage, EmblemImage e LandmarkImage exibem fallback SVG elegante em erro de rede ou URL vazia', () => {
+    const { container } = render(
+      createElement(
+        'div',
+        null,
+        createElement(FlagImage, { src: 'https://invalido.exemplo/bandeira.svg', altPt: 'Brasil' }),
+        createElement(EmblemImage, { src: '', altPt: 'Império Romano' }),
+        createElement(LandmarkImage, {
+          src: 'https://invalido.exemplo/marco.jpg',
+          landmarkNamePt: 'Cristo Redentor',
+          entityNamePt: 'Brasil',
+        })
+      )
+    );
+
+    // Dispara erro de carregamento nas imagens externas
+    container.querySelectorAll('img').forEach((img) => fireEvent.error(img));
+
+    expect(container.querySelectorAll('img')).toHaveLength(0);
+    expect(container.querySelectorAll('svg')).toHaveLength(3);
+    expect(screen.getByRole('img', { name: 'Bandeira de Brasil' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Emblema nacional de Império Romano' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Cristo Redentor (Brasil)' })).toBeInTheDocument();
   });
 });

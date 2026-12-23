@@ -169,17 +169,34 @@ export const SilhouetteSVG: React.FC<SilhouetteSVGProps> = ({
             }
             className={
               interactive
-                ? 'cursor-pointer transition-transform duration-150 hover:scale-125 focus:scale-125 focus:outline-none'
-                : ''
+                ? 'group cursor-pointer focus:outline-none'
+                : undefined
             }
           >
-            <circle r={13} fill={colors.halo} />
-            <circle
-              r={8.5}
-              fill={colors.fill}
-              stroke={colors.stroke}
-              strokeWidth={2}
-            />
+            <g
+              className={
+                interactive
+                  ? 'transition-transform duration-150 group-hover:scale-125 group-focus:scale-125'
+                  : undefined
+              }
+            >
+              <circle r={13} fill={colors.halo} />
+              {interactive && (
+                <circle
+                  r={14.5}
+                  fill="none"
+                  stroke="#f59e0b"
+                  strokeWidth={2}
+                  className="opacity-0 transition-opacity duration-150 group-focus-visible:opacity-100"
+                />
+              )}
+              <circle
+                r={8.5}
+                fill={colors.fill}
+                stroke={colors.stroke}
+                strokeWidth={2}
+              />
+            </g>
           </g>
         );
       })}

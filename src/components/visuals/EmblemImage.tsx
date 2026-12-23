@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export interface EmblemImageProps {
   src: string;
@@ -28,13 +28,23 @@ export const EmblemImage: React.FC<EmblemImageProps> = ({
   initials,
   className = '',
 }) => {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [prevSrc, setPrevSrc] = useState(src);
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(
     src ? 'loading' : 'error'
   );
 
-  useEffect(() => {
+  if (src !== prevSrc) {
+    setPrevSrc(src);
     setStatus(src ? 'loading' : 'error');
-  }, [src]);
+  }
+
+  useEffect(() => {
+    if (!src) return;
+    if (status === 'loading' && imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setStatus('loaded');
+    }
+  }, [src, status]);
 
   const monogram = getEmblemInitials(altPt, initials);
 
@@ -99,6 +109,7 @@ export const EmblemImage: React.FC<EmblemImageProps> = ({
         />
       )}
       <img
+        ref={imgRef}
         src={src}
         alt={`Emblema nacional de ${altPt}`}
         loading="lazy"

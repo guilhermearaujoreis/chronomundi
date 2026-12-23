@@ -68,7 +68,7 @@ type AssetStatus = 'pendente' | 'ok' | 'falhou';
 function probeImage(src: string): Promise<boolean> {
   return new Promise((resolve) => {
     const img = new Image();
-    img.onload = () => resolve(img.naturalWidth > 0 || src.endsWith('.svg'));
+    img.onload = () => resolve(img.naturalWidth > 0);
     img.onerror = () => resolve(false);
     img.src = src;
   });
@@ -399,7 +399,7 @@ export const DiagnosticsPage: React.FC = () => {
       ...HISTORICAL_TERRITORIES.map((h) => ({
         id: `historical:${h.id}`,
         namePt: h.namePt,
-        aliases: h.aliases,
+        aliases: [...h.aliases, h.id],
         subtitlePt: formatHistoricalPeriodPt(h.startYear, h.endYear),
       })),
     ],

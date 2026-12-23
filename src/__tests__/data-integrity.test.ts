@@ -274,14 +274,23 @@ describe('integridade: arquivos locais em public/', () => {
     expect(missing).toEqual([]);
   });
 
-  it('as bandeiras e emblemas locais são SVGs válidos e não vazios', () => {
+  it('as bandeiras e emblemas locais são SVGs XML estritamente válidos e não vazios', () => {
+    const parser = new DOMParser();
     const invalid: string[] = [];
-    for (const h of HISTORICAL_TERRITORIES) {
-      for (const path of [h.flagPath, h.emblemPath]) {
-        const content = readFileSync(resolve(PUBLIC_DIR, `.${path}`), 'utf8');
-        if (!/<svg[\s>]/.test(content) || !content.includes('</svg>') || content.length < 200) {
-          invalid.push(path);
-        }
+    const pathsToCheck = [
+      '/favicon.svg',
+      ...HISTORICAL_TERRITORIES.flatMap((h) => [h.flagPath, h.emblemPath]),
+    ];
+    for (const path of pathsToCheck) {
+      const content = readFileSync(resolve(PUBLIC_DIR, `.${path}`), 'utf8');
+      if (!/<svg[\s>]/.test(content) || !content.includes('</svg>') || content.length < 200) {
+        invalid.push(`${path} (estrutura incompleta)`);
+        continue;
+      }
+      const doc = parser.parseFromString(content, 'image/svg+xml');
+      const parseErr = doc.querySelector('parsererror');
+      if (parseErr) {
+        invalid.push(`${path} (XML inválido: ${parseErr.textContent ?? 'parsererror'})`);
       }
     }
     expect(invalid).toEqual([]);
@@ -307,7 +316,7 @@ describe('integridade: arquivos locais em public/', () => {
 });
 
 describe('idioma: sem resíduos em inglês nos textos exibidos', () => {
-  it('nomes, capitais, descrições e trivia não usam termos em inglês proibidos', () => {
+  it('nomes, capitais, moedas, governos, marcos e todas as camadas de trivia não usam termos em inglês proibidos', () => {
     const offenders: string[] = [];
     const check = (id: string, text: string | undefined) => {
       if (text && ENGLISH_RESIDUE.test(text)) offenders.push(`${id}: "${text}"`);
@@ -315,14 +324,26 @@ describe('idioma: sem resíduos em inglês nos textos exibidos', () => {
     for (const c of COUNTRIES) {
       check(c.id, c.namePt);
       check(c.id, c.capital);
+      check(c.id, c.currency.namePt);
       check(c.id, c.landmark.namePt);
-      check(c.id, c.trivia.facts.questionPt);
+      check(c.id, c.landmark.descriptionPt);
+      for (const layer of ['facts', 'general', 'history'] as const) {
+        check(`${c.id}.${layer}`, c.trivia[layer].questionPt);
+        c.trivia[layer].optionsPt.forEach((opt, i) => check(`${c.id}.${layer}[${i}]`, opt));
+      }
     }
     for (const h of HISTORICAL_TERRITORIES) {
       check(h.id, h.namePt);
       check(h.id, h.capital);
+      check(h.id, h.governmentAndCurrency.governmentPt);
+      check(h.id, h.governmentAndCurrency.currencyPt);
       check(h.id, h.landmark.namePt);
-      check(h.id, h.trivia.history.questionPt);
+      check(h.id, h.landmark.descriptionPt);
+      h.historicalRivals.forEach((r, i) => check(`${h.id}.rival[${i}]`, r));
+      for (const layer of ['facts', 'general', 'history'] as const) {
+        check(`${h.id}.${layer}`, h.trivia[layer].questionPt);
+        h.trivia[layer].optionsPt.forEach((opt, i) => check(`${h.id}.${layer}[${i}]`, opt));
+      }
     }
     expect(offenders).toEqual([]);
   });

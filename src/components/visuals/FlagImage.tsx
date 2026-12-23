@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export interface FlagImageProps {
   src: string;
@@ -27,13 +27,23 @@ export const FlagImage: React.FC<FlagImageProps> = ({
   initials,
   className = '',
 }) => {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [prevSrc, setPrevSrc] = useState(src);
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(
     src ? 'loading' : 'error'
   );
 
-  useEffect(() => {
+  if (src !== prevSrc) {
+    setPrevSrc(src);
     setStatus(src ? 'loading' : 'error');
-  }, [src]);
+  }
+
+  useEffect(() => {
+    if (!src) return;
+    if (status === 'loading' && imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setStatus('loaded');
+    }
+  }, [src, status]);
 
   const badgeText = getInitials(altPt, initials);
 
@@ -87,6 +97,7 @@ export const FlagImage: React.FC<FlagImageProps> = ({
         />
       )}
       <img
+        ref={imgRef}
         src={src}
         alt={`Bandeira de ${altPt}`}
         loading="lazy"

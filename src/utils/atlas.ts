@@ -296,11 +296,10 @@ export function getCapitalClickablePoints(
     : entity.capitalCoords;
 
   return [
-    { id: 'capital', coords: capitalCoords, label: `Opção de localização: ${entity.capital}` },
+    { id: 'capital', coords: capitalCoords },
     ...entity.distractorPoints.map((coords, index) => ({
       id: `distrator-${index + 1}`,
       coords,
-      label: `Opção de localização ${index + 2}`,
     })),
   ];
 }

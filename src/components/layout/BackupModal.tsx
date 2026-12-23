@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -14,6 +14,20 @@ export interface BackupModalProps {
   onClose: () => void;
 }
 
+function readFileAsText(file: File): Promise<string> {
+  if (typeof file.text === 'function') {
+    return file.text();
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () =>
+      resolve(typeof reader.result === 'string' ? reader.result : '');
+    reader.onerror = () =>
+      reject(reader.error ?? new Error('Falha ao ler arquivo'));
+    reader.readAsText(file);
+  });
+}
+
 export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => {
   const { xp, streak, dailyRecords, knowledgeById, exportBackupJson, importBackupJson } =
     useGameStore();
@@ -24,6 +38,22 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
     type: 'success' | 'error';
     messagePt: string;
   } | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setFeedback(null);
+      setPasteJson('');
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -59,7 +89,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      const content = await file.text();
+      const content = await readFileAsText(file);
       const result = importBackupJson(content);
       if (result.success) {
         setFeedback({
@@ -106,6 +136,11 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
       role="dialog"
       aria-modal="true"
       aria-labelledby="backup-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1120]/80 p-4 backdrop-blur-sm"
     >
       <div className="relative w-full max-w-lg rounded-2xl border border-[#2a3852] bg-[#162032] p-6 shadow-2xl">

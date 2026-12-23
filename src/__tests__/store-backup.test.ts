@@ -1,5 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { act, renderHook } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { createElement } from 'react';
+import { BackupModal } from '../components/layout/BackupModal';
 import {
   GAME_STORE_STORAGE_KEY,
   addXp,
@@ -331,5 +333,68 @@ describe('backup .json: exportar e importar', () => {
     expect(result.success).toBe(true);
     expect(getGameStoreState().xp).toBe(500);
     expect(getGameStoreState().streak.historical.max).toBe(4);
+  });
+
+  it('sincroniza entre abas ao receber evento window storage na chave oficial', () => {
+    const { result } = renderHook(() => useGameStore());
+    expect(result.current.xp).toBe(0);
+
+    const externalState = { ...createInitialGameStoreState(), xp: 940 };
+    window.localStorage.setItem(GAME_STORE_STORAGE_KEY, JSON.stringify(externalState));
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent('storage', { key: GAME_STORE_STORAGE_KEY })
+      );
+    });
+
+    expect(result.current.xp).toBe(940);
+  });
+
+  it('BackupModal fecha com Escape/backdrop, limpa feedback ao reabrir e restaura via texto/arquivo', async () => {
+    const onClose = vi.fn();
+    const { rerender, container } = render(
+      createElement(BackupModal, { isOpen: true, onClose })
+    );
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    // Escape fecha o modal
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    // Clique no backdrop externo também fecha
+    fireEvent.click(screen.getByRole('dialog'));
+    expect(onClose).toHaveBeenCalledTimes(2);
+
+    // Colar JSON inválido exibe erro sem alterar o store
+    act(() => {
+      addXp(80);
+    });
+    const textarea = screen.getByLabelText('Colar conteúdo JSON de backup');
+    fireEvent.change(textarea, { target: { value: '{"app":"Invalido"}' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Validar e Restaurar JSON' }));
+    expect(screen.getByRole('status')).toHaveTextContent(/ChronoWorldle/);
+    expect(getGameStoreState().xp).toBe(80);
+
+    // Fechar e reabrir limpa feedback antigo e texto colado
+    rerender(createElement(BackupModal, { isOpen: false, onClose }));
+    rerender(createElement(BackupModal, { isOpen: true, onClose }));
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Colar conteúdo JSON de backup')).toHaveValue('');
+
+    // Upload via <input type="file"> restaura o backup válido
+    const validPayload = JSON.stringify(
+      makeBackup({ ...createInitialGameStoreState(), xp: 333 })
+    );
+    const file = new File([validPayload], 'meu-backup.json', {
+      type: 'application/json',
+    });
+    const fileInput = container.querySelector('input[type="file"]')!;
+    fireEvent.change(fileInput, { target: { files: [file] } });
+
+    await waitFor(() => {
+      expect(getGameStoreState().xp).toBe(333);
+    });
+    expect(screen.getByRole('status')).toHaveTextContent(/restaurado com sucesso/i);
   });
 });

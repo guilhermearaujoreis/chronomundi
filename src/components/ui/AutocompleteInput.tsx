@@ -45,17 +45,20 @@ export function AutocompleteInput<T extends AutocompleteOption>({
 
   useEffect(() => {
     setActiveIndex(0);
-  }, [query]);
+  }, [query, items]);
+
+  const safeActiveIndex =
+    suggestions.length > 0 ? Math.min(activeIndex, suggestions.length - 1) : 0;
 
   useEffect(() => {
     if (!isOpen || !listRef.current) return;
-    const activeEl = listRef.current.children[activeIndex] as
+    const activeEl = listRef.current.children[safeActiveIndex] as
       | HTMLElement
       | undefined;
     if (activeEl && typeof activeEl.scrollIntoView === 'function') {
       activeEl.scrollIntoView({ block: 'nearest' });
     }
-  }, [activeIndex, isOpen]);
+  }, [safeActiveIndex, isOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -111,9 +114,9 @@ export function AutocompleteInput<T extends AutocompleteOption>({
     }
 
     if (e.key === 'Enter') {
-      if (isOpen && suggestions[activeIndex]) {
+      if (isOpen && suggestions[safeActiveIndex]) {
         e.preventDefault();
-        commitSelection(suggestions[activeIndex]);
+        commitSelection(suggestions[safeActiveIndex]);
       } else if (suggestions.length === 1) {
         e.preventDefault();
         commitSelection(suggestions[0]);
@@ -132,12 +135,12 @@ export function AutocompleteInput<T extends AutocompleteOption>({
           type="text"
           role="combobox"
           aria-expanded={isOpen}
-          aria-controls={listboxId}
+          aria-controls={isOpen ? listboxId : undefined}
           aria-autocomplete="list"
           aria-label={ariaLabelPt}
           aria-activedescendant={
-            isOpen && suggestions[activeIndex]
-              ? `${listboxId}-opt-${suggestions[activeIndex].id}`
+            isOpen && suggestions[safeActiveIndex]
+              ? `${listboxId}-opt-${suggestions[safeActiveIndex].id}`
               : undefined
           }
           disabled={disabled}
@@ -179,7 +182,7 @@ export function AutocompleteInput<T extends AutocompleteOption>({
             </li>
           ) : (
             suggestions.map((item, idx) => {
-              const isHighlighted = idx === activeIndex;
+              const isHighlighted = idx === safeActiveIndex;
               return (
                 <li
                   key={item.id}
@@ -200,7 +203,7 @@ export function AutocompleteInput<T extends AutocompleteOption>({
                   <span className="font-medium">{item.namePt}</span>
                   {item.subtitlePt && (
                     <span
-                      className={`ml-2 text-xs ${
+                      className={`ml-2 tabular-nums text-xs ${
                         isHighlighted ? 'text-blue-100' : 'text-slate-400'
                       }`}
                     >

@@ -170,8 +170,44 @@ function clipBox(geom, minLng, minLat, maxLng, maxLat) {
 // 1. Build supplemental-countries.json
 // - Tuvalu ('798') from 10m
 // - Kosovo ('983') from 50m
-// - Clean silhouette overrides for FRA ('250'), NLD ('528'), NZL ('554') so overseas specks don't shrink homeland
+// - Clean silhouette overrides for FRA ('250'), NLD ('528'), NZL ('554'), PLW ('585'), TON ('776'), MDV ('462')
+//   so remote specks or sparse 1:50m island counts don't shrink archipelagos or force overlapping clickable points
+function cleanArchipelagoFrom10m(geom, maxPolys = 25, predicate = () => true) {
+  const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
+  const cleaned = [];
+  for (const poly of polys) {
+    const rawRing = poly[0].map(roundCoord);
+    if (rawRing.length < 4) continue;
+    const dedup = [rawRing[0]];
+    for (let i = 1; i < rawRing.length; i++) {
+      const prev = dedup[dedup.length - 1];
+      if (rawRing[i][0] !== prev[0] || rawRing[i][1] !== prev[1]) {
+        dedup.push(rawRing[i]);
+      }
+    }
+    const normOuter = normalizeRingForD3(dedup, false);
+    if (!normOuter) continue;
+    const feat = {
+      type: 'Feature',
+      properties: {},
+      geometry: { type: 'Polygon', coordinates: [normOuter] },
+    };
+    const area = d3.geoArea(feat);
+    if (area <= 0 || area > 0.1) continue;
+    if (!predicate(d3.geoCentroid(feat), area)) continue;
+    cleaned.push({ coords: [normOuter], area });
+  }
+  cleaned.sort((a, b) => b.area - a.area);
+  return {
+    type: 'MultiPolygon',
+    coordinates: cleaned.slice(0, maxPolys).map((item) => item.coords),
+  };
+}
+
 const tuvalu10 = features10.find((f) => f.id === '798');
+const palau10 = features10.find((f) => f.id === '585');
+const tonga10 = features10.find((f) => f.id === '776');
+const maldives10 = features10.find((f) => f.id === '462');
 const kosovo50 = features50.find((f) => !f.id && f.properties?.name === 'Kosovo');
 const france50 = features50.find((f) => f.id === '250');
 const nld50 = features50.find((f) => f.id === '528');
@@ -188,6 +224,21 @@ const nldEuro = filterPolygonComponents(
 const nzlMain = filterPolygonComponents(
   nzl50.geometry,
   ([lng, lat]) => lng > 165 && lng <= 180 && lat > -48.5 && lat < -33.5
+);
+const palauMain = cleanArchipelagoFrom10m(
+  palau10.geometry,
+  12,
+  ([lng, lat]) => lng > 133.5 && lng < 135.5 && lat > 6.5 && lat < 8.5
+);
+const tongaMain = cleanArchipelagoFrom10m(
+  tonga10.geometry,
+  12,
+  ([, lat]) => lat > -22.0 && lat < -18.0
+);
+const maldivesMain = cleanArchipelagoFrom10m(
+  maldives10.geometry,
+  24,
+  ([lng, lat]) => lat > -1.0 && lat < 7.5 && lng > 72.5 && lng < 74.0
 );
 
 const supplementalCountries = {
@@ -222,6 +273,24 @@ const supplementalCountries = {
       id: '554-silhouette',
       properties: { name: 'New Zealand (Main Islands)', role: 'silhouette-override' },
       geometry: nzlMain,
+    },
+    {
+      type: 'Feature',
+      id: '585-silhouette',
+      properties: { name: 'Palau (Main Archipelago)', role: 'silhouette-override', source: '10m' },
+      geometry: palauMain,
+    },
+    {
+      type: 'Feature',
+      id: '776-silhouette',
+      properties: { name: 'Tonga (Main Archipelago)', role: 'silhouette-override', source: '10m' },
+      geometry: tongaMain,
+    },
+    {
+      type: 'Feature',
+      id: '462-silhouette',
+      properties: { name: 'Maldives (Main Atolls)', role: 'silhouette-override', source: '10m' },
+      geometry: maldivesMain,
     },
   ],
 };

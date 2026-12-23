@@ -166,7 +166,9 @@ export const KnowledgeMapPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <Crown className="h-5 w-5 text-[#f59e0b]" />
           <h2 className="text-base font-bold text-white">
-            Domínio por Era Histórica ({HISTORICAL_TERRITORIES.length} entidades)
+            Domínio por Era Histórica (
+            <span className="tabular-nums">{HISTORICAL_TERRITORIES.length}</span>{' '}
+            entidades)
           </h2>
         </div>
 
