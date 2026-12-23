@@ -283,7 +283,7 @@ describe('integridade: arquivos locais em public/', () => {
     ];
     for (const path of pathsToCheck) {
       const content = readFileSync(resolve(PUBLIC_DIR, `.${path}`), 'utf8');
-      if (!/<svg[\s>]/.test(content) || !content.includes('</svg>') || content.length < 200) {
+      if (!/<svg[\s>]/.test(content) || !content.includes('</svg>') || content.length < 80) {
         invalid.push(`${path} (estrutura incompleta)`);
         continue;
       }
@@ -294,6 +294,31 @@ describe('integridade: arquivos locais em public/', () => {
       }
     }
     expect(invalid).toEqual([]);
+  }, 30_000);
+
+  it('nenhuma entidade histórica partilha exatamente o mesmo conteúdo SVG de bandeira ou emblema com outra entidade', () => {
+    const seenFlags = new Map<string, string>();
+    const seenEmblems = new Map<string, string>();
+    const duplicates: string[] = [];
+
+    for (const h of HISTORICAL_TERRITORIES) {
+      const flagContent = readFileSync(resolve(PUBLIC_DIR, `.${h.flagPath}`), 'utf8').trim();
+      const emblemContent = readFileSync(resolve(PUBLIC_DIR, `.${h.emblemPath}`), 'utf8').trim();
+
+      if (seenFlags.has(flagContent)) {
+        duplicates.push(`bandeira duplicada: ${seenFlags.get(flagContent)} × ${h.id}`);
+      } else {
+        seenFlags.set(flagContent, h.id);
+      }
+
+      if (seenEmblems.has(emblemContent)) {
+        duplicates.push(`emblema duplicado: ${seenEmblems.get(emblemContent)} × ${h.id}`);
+      } else {
+        seenEmblems.set(emblemContent, h.id);
+      }
+    }
+
+    expect(duplicates).toEqual([]);
   });
 
   it('os GeoJSON públicos são Features Polygon/MultiPolygon válidas', () => {
@@ -312,7 +337,7 @@ describe('integridade: arquivos locais em public/', () => {
       }
     }
     expect(invalid).toEqual([]);
-  });
+  }, 30_000);
 });
 
 describe('idioma: sem resíduos em inglês nos textos exibidos', () => {

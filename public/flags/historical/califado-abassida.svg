@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200"><rect width="300" height="200" fill="#111827"/>
-      <rect x="14" y="14" width="272" height="172" fill="none" stroke="#eab308" stroke-width="4"/>
-      <circle cx="150" cy="100" r="38" fill="none" stroke="#eab308" stroke-width="4"/>
-      <polygon points="176.00,100.00 161.09,104.59 168.38,118.38 154.59,111.09 150.00,126.00 145.41,111.09 131.62,118.38 138.91,104.59 124.00,100.00 138.91,95.41 131.62,81.62 145.41,88.91 150.00,74.00 154.59,88.91 168.38,81.62 161.09,95.41" fill="#eab308"/></svg>
+<svg id="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="200" viewBox="0, 0, 400,200"><g id="svgg"><path id="path0" d="M0.000 100.000 L 0.000 200.000 200.000 200.000 L 400.000 200.000 400.000 100.000 L 400.000 0.000 200.000 0.000 L 0.000 0.000 0.000 100.000 " stroke="none" fill="#000000" fill-rule="evenodd"></path></g></svg>

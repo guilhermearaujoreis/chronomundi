@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200"><rect width="300" height="200" fill="#dc2626"/>
-      <circle cx="132" cy="100" r="48" fill="#ffffff"/>
-      <circle cx="145" cy="100" r="38" fill="#dc2626"/>
-      <polygon points="204.92,93.20 192.56,102.78 196.93,117.80 184.00,109.00 171.07,117.80 175.44,102.78 163.08,93.20 178.71,92.72 184.00,78.00 189.29,92.72" fill="#ffffff"/></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800">
+<rect width="1200" height="800" fill="#E30A17"/>
+<circle cx="425" cy="400" r="225" style="fill:#ffffff"/>
+<circle cx="500" cy="400" r="180" style="fill:#E30A17"/>
+<path fill="#FFFFFF" d="m 589.05959,400.5279 72.2995,-27.03457 3.36962,-77.11504 48.05317,60.40677 74.38203,-20.62517 -42.601,64.368 42.60101,64.368 -74.38204,-20.62516 -48.05316,60.40677 -3.36963,-77.11505 z" />
+</svg>

@@ -1,12 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="200" height="220">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6b21a8"/>
-      <stop offset="100%" stop-color="#3b0764"/>
-    </linearGradient>
-  </defs>
-  <path d="M100 12 L176 38 L176 112 C176 162 142 194 100 208 C58 194 24 162 24 112 L24 38 Z" fill="url(#g)" stroke="#eab308" stroke-width="5"/>
-  <path d="M100 22 L166 44 L166 110 C166 153 137 182 100 196 C63 182 34 153 34 110 L34 44 Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-  <g transform="translate(100,104)"><polygon points="0,-6 -24,36 24,36" fill="#facc15"/><rect x="-30" y="-14" width="60" height="7" fill="#facc15"/><circle cx="0" cy="-30" r="12" fill="none" stroke="#facc15" stroke-width="6"/></g>
-  <rect x="34" y="182" width="132" height="20" rx="10" fill="#0f172a" stroke="#eab308" stroke-width="1.5"/><text x="100" y="196" text-anchor="middle" fill="#f8fafc" font-family="Georgia,serif" font-size="10" font-weight="bold" letter-spacing="1">QART-HADASHT</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="450" height="500" viewBox="0 0 450 500" id="Tanit">
+<title>One basic form of the symbol of the goddess Tanit</title>
+<g transform="translate(-5,-51) scale(2,2)" style="fill:none; stroke:#000; stroke-width:8; stroke-linecap:round; stroke-linejoin:round">
+<circle style="fill:#fff" id="head" cx="115" cy="87" r="45"/>
+<polyline id="body" style="fill:#fff" points="100,132 50,257 180,257 130,132"/>
+<polyline id="arms" points="20,131 20,135 210,135 210,131"/>
+</g>
 </svg>
