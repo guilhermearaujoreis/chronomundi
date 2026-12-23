@@ -198,3 +198,29 @@ export interface ClickablePoint {
   label?: string;
   state?: 'default' | 'selected' | 'correct' | 'wrong';
 }
+
+export type PlayableDailyRoundId =
+  | 'pais'
+  | 'vizinhos'
+  | 'capital'
+  | 'orientacao'
+  | 'bandeira'
+  | 'trivia'
+  | 'marco'
+  | 'emblema'
+  | 'linguas'
+  | 'economia'
+  | 'populacao'
+  | 'cidades'
+  | 'tamanho';
+
+export type DailyRoundId = PlayableDailyRoundId | 'resumo';
+
+export interface PlayerLevelInfo {
+  level: number;
+  titlePt: string;
+  totalXp: number;
+  currentLevelXp: number;
+  nextLevelXp: number;
+  progressPercent: number;
+}

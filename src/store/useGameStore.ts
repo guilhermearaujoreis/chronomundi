@@ -9,6 +9,7 @@ import type {
   GuessesCount,
   KnowledgeDimension,
   ModeStreak,
+  PlayerLevelInfo,
   RoundStatus,
 } from '../types/game';
 
@@ -455,6 +456,10 @@ export function recordDailyGame(record: DailyRecord): void {
   }
   const existingDay: DailyModeRecords =
     currentState.dailyRecords[record.date] ?? {};
+  const prevRecord = existingDay[record.mode];
+  const prevXpEarned = prevRecord ? Math.max(0, prevRecord.xpEarned) : 0;
+  const nextXpEarned = Math.max(0, record.xpEarned);
+  const xpDelta = Math.max(0, nextXpEarned - prevXpEarned);
 
   const nextStreakMode = computeNextModeStreak(
     currentState.streak[record.mode],
@@ -463,7 +468,7 @@ export function recordDailyGame(record: DailyRecord): void {
 
   const nextState: GameStoreState = {
     ...currentState,
-    xp: Math.max(0, Math.round(currentState.xp + Math.max(0, record.xpEarned))),
+    xp: Math.max(0, Math.round(currentState.xp + xpDelta)),
     streak: {
       ...currentState.streak,
       [record.mode]: nextStreakMode,
@@ -526,6 +531,108 @@ export function importBackupJson(jsonText: string): {
   return { success: true };
 }
 
+const LEVEL_TITLES_PT: readonly string[] = [
+  'Explorador Iniciante',
+  'Cartógrafo',
+  'Navegador',
+  'Geógrafo',
+  'Cronista',
+  'Historiador',
+  'Atlas Vivo',
+  'Grão-Mestre Global',
+];
+
+export function calculatePlayerLevel(xpInput: number): PlayerLevelInfo {
+  const totalXp =
+    typeof xpInput === 'number' && Number.isFinite(xpInput)
+      ? Math.max(0, Math.round(xpInput))
+      : 0;
+
+  let level = 1;
+  let remaining = totalXp;
+  let nextLevelXp = 200;
+
+  while (remaining >= nextLevelXp) {
+    remaining -= nextLevelXp;
+    level += 1;
+    nextLevelXp = 200 + (level - 1) * 100;
+  }
+
+  const titlePt =
+    LEVEL_TITLES_PT[Math.min(level - 1, LEVEL_TITLES_PT.length - 1)];
+  const progressPercent = Math.min(
+    100,
+    Math.max(0, Math.round((remaining / nextLevelXp) * 100))
+  );
+
+  return {
+    level,
+    titlePt,
+    totalXp,
+    currentLevelXp: remaining,
+    nextLevelXp,
+    progressPercent,
+  };
+}
+
+export function computeProgressiveKnowledgeUpdate(
+  baseline: Omit<EntityKnowledge, 'updatedAt'> | null | undefined,
+  sessionScores: Partial<Record<KnowledgeDimension, number>>,
+  wonPrimaryRound: boolean
+): Omit<EntityKnowledge, 'updatedAt'> {
+  const dims: KnowledgeDimension[] = [
+    'silhouette',
+    'flag',
+    'emblem',
+    'capital',
+    'neighborsOrSuccessors',
+    'facts',
+  ];
+
+  const nextScores: Record<KnowledgeDimension, number> = {
+    silhouette: baseline?.silhouette ?? 0,
+    flag: baseline?.flag ?? 0,
+    emblem: baseline?.emblem ?? 0,
+    capital: baseline?.capital ?? 0,
+    neighborsOrSuccessors: baseline?.neighborsOrSuccessors ?? 0,
+    facts: baseline?.facts ?? 0,
+  };
+
+  const playedValues: number[] = [];
+
+  for (const dim of dims) {
+    const rawScore = sessionScores[dim];
+    if (typeof rawScore !== 'number' || !Number.isFinite(rawScore)) {
+      continue;
+    }
+    const clamped = Math.max(0, Math.min(100, Math.round(rawScore)));
+    playedValues.push(clamped);
+
+    const prevVal = baseline?.[dim] ?? 0;
+    nextScores[dim] =
+      prevVal <= 0
+        ? clamped
+        : Math.max(0, Math.min(100, Math.round(prevVal * 0.35 + clamped * 0.65)));
+  }
+
+  const sessionAvg =
+    playedValues.length > 0
+      ? playedValues.reduce((acc, v) => acc + v, 0) / playedValues.length
+      : 0;
+
+  let needsReview = baseline?.needsReview ?? false;
+  if (!wonPrimaryRound || (playedValues.length > 0 && sessionAvg < 50)) {
+    needsReview = true;
+  } else if (wonPrimaryRound && sessionAvg >= 60) {
+    needsReview = false;
+  }
+
+  return {
+    ...nextScores,
+    needsReview,
+  };
+}
+
 export function calculateEntityMasteryPercent(entry?: EntityKnowledge): number {
   if (!entry) return 0;
   const total =
@@ -547,6 +654,7 @@ export function useGameStore() {
 
   return {
     ...state,
+    levelInfo: calculatePlayerLevel(state.xp),
     addXp,
     updateEntityKnowledge,
     recordDailyGame,
