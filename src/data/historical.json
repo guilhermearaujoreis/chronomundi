@@ -1,0 +1,4883 @@
+[
+  {
+    "id": "imperio-romano",
+    "namePt": "Império Romano",
+    "aliases": [
+      "Roma Antiga",
+      "Imperium Romanum",
+      "Imperio Romano",
+      "SPQR"
+    ],
+    "era": "Antiguidade",
+    "startYear": -27,
+    "endYear": 476,
+    "difficulty": "facil",
+    "centroid": [
+      40.391,
+      17.9446
+    ],
+    "capital": "Roma",
+    "capitalCoords": [
+      41.8902,
+      12.4922
+    ],
+    "distractorPoints": [
+      [
+        31.9102,
+        45.3963
+      ],
+      [
+        32.0417,
+        -4.8276
+      ],
+      [
+        40.2248,
+        31.4445
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-romano.svg",
+    "emblemPath": "/emblems/historical/imperio-romano.svg",
+    "emblemDescription": "Águia imperial dourada (Aquila) de asas estendidas envolta por coroa triunfal de louros sobre a sigla senatorial S·P·Q·R (Senatus Populusque Romanus).",
+    "fallbackColors": [
+      "#881337",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "ITA",
+      "FRA",
+      "ESP",
+      "PRT",
+      "GBR",
+      "GRC",
+      "TUR",
+      "EGY",
+      "TUN",
+      "ROU"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-romano.geo.json",
+    "historicalRivals": [
+      "Império Parta",
+      "Império Sassânida",
+      "Confederações Germânicas"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Principado e Dominato Imperial Autocrático",
+      "currencyPt": "Denário de prata e Áureo / Sólido de ouro"
+    },
+    "landmark": {
+      "namePt": "Fórum Romano e Panteão de Agripa",
+      "descriptionPt": "Coração político, religioso e jurídico da Roma Imperial e o templo da cúpula de concreto não armado mais bem preservado da Antiguidade.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/800px-Colosseo_2020.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Romano?",
+        "optionsPt": [
+          "Adotou o grego como única língua administrativa na Península Ibérica.",
+          "Nunca construiu estradas pavimentadas fora da Península Itálica.",
+          "Em seu apogeu territorial sob o imperador Trajano (117 d.C.), transformou todo o Mar Mediterrâneo em um lago interno apelidado de \"Mare Nostrum\".",
+          "Conquistou permanentemente toda a Escócia, a Irlanda e a Escandinávia."
+        ],
+        "correctIndex": 2
+      },
+      "general": {
+        "questionPt": "Como se chamava a famosa linha fortificada erguida a partir de 122 d.C. no norte da Britânia para marcar a fronteira setentrional do Império Romano?",
+        "optionsPt": [
+          "Portas Cáspias",
+          "Muralha de Adriano",
+          "Linha Maginot",
+          "Muralha de Antonino do Reno"
+        ],
+        "correctIndex": 1
+      },
+      "history": {
+        "questionPt": "Quem recebeu do Senado o título de \"Augusto\" em 27 a.C., inaugurando formalmente o período imperial romano e a Pax Romana?",
+        "optionsPt": [
+          "Constantino I",
+          "Otaviano (Caio Júlio César Otaviano)",
+          "Marco Antônio",
+          "Júlio César"
+        ],
+        "correctIndex": 1
+      }
+    }
+  },
+  {
+    "id": "imperio-persa-aquemenida",
+    "namePt": "Império Persa Aquemênida",
+    "aliases": [
+      "Primeiro Império Persa",
+      "Império Aquemênida",
+      "Imperio Persa Aquemenida"
+    ],
+    "era": "Antiguidade",
+    "startYear": -550,
+    "endYear": -330,
+    "difficulty": "medio",
+    "centroid": [
+      34.4434,
+      50.7276
+    ],
+    "capital": "Persépolis",
+    "capitalCoords": [
+      29.9352,
+      52.8916
+    ],
+    "distractorPoints": [
+      [
+        42.1714,
+        23.2877
+      ],
+      [
+        25.0936,
+        31.1181
+      ],
+      [
+        40.812,
+        70.7241
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-persa-aquemenida.svg",
+    "emblemPath": "/emblems/historical/imperio-persa-aquemenida.svg",
+    "emblemDescription": "Estandarte real Derafsh Shahbaz retratando um falcão real dourado de asas abertas sob o disco solar alado sobre campo carmesim.",
+    "fallbackColors": [
+      "#7c2d12",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "IRN",
+      "IRQ",
+      "TUR",
+      "SYR",
+      "EGY",
+      "AFG",
+      "PAK",
+      "ARM"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-persa-aquemenida.geo.json",
+    "historicalRivals": [
+      "Cidades-Estado Gregas (Atenas e Esparta)",
+      "Citas Nômades",
+      "Reino da Macedônia"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial dividida em Satrapias",
+      "currencyPt": "Dárico de ouro e Siclo de prata"
+    },
+    "landmark": {
+      "namePt": "Terraço Cerimonial de Persépolis (Takht-e Jamshid)",
+      "descriptionPt": "Capital monumental com escadarias esculpidas em relevo retratando delegações de 23 povos do império levando tributos ao Rei dos Reis.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Persepolis_Apadana_stairs.jpg/800px-Persepolis_Apadana_stairs.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Persa Aquemênida?",
+        "optionsPt": [
+          "Foi destruído pelos exércitos do Império Romano sob Júlio César.",
+          "Proibia o uso de moedas cunhadas em ouro e prata.",
+          "Fundado por Ciro, o Grande, criou a Estrada Real de 2.700 km com correios montados e administrava dezenas de povos respeitando costumes e religiões locais por meio de sátrapas.",
+          "Ficava restrito apenas ao atual litoral do Golfo Pérsico."
+        ],
+        "correctIndex": 2
+      },
+      "general": {
+        "questionPt": "Como eram denominados os governadores provinciais nomeados pelo Grande Rei persa para administrar cada região (\"satrapia\") do império?",
+        "optionsPt": [
+          "Xoguns",
+          "Sátrapas",
+          "Eforos",
+          "Cônsules"
+        ],
+        "correctIndex": 1
+      },
+      "history": {
+        "questionPt": "Qual artefato de argila em escrita cuneiforme babilônica, emitido após a conquista da Babilônia em 539 a.C., permitiu o retorno de povos deportados e a liberdade de culto?",
+        "optionsPt": [
+          "Obelisco Negro",
+          "Cilindro de Ciro",
+          "Código de Ur-Nammu",
+          "Pedra de Behistun"
+        ],
+        "correctIndex": 1
+      }
+    }
+  },
+  {
+    "id": "imperio-sassanida",
+    "namePt": "Império Sassânida",
+    "aliases": [
+      "Eranshahr",
+      "Império Neopersa",
+      "Imperio Sassanida"
+    ],
+    "era": "Antiguidade",
+    "startYear": 224,
+    "endYear": 651,
+    "difficulty": "dificil",
+    "centroid": [
+      32.9463,
+      56.6109
+    ],
+    "capital": "Ctesifonte",
+    "capitalCoords": [
+      33.0936,
+      44.5806
+    ],
+    "distractorPoints": [
+      [
+        37.0936,
+        69.7304
+      ],
+      [
+        23.0509,
+        58.6457
+      ],
+      [
+        39.31,
+        56.7788
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-sassanida.svg",
+    "emblemPath": "/emblems/historical/imperio-sassanida.svg",
+    "emblemDescription": "O lendário estandarte Derafsh Kaviani incrustado de joias sobre campo púrpura em cruz dourada com estrela central de quatro pontas.",
+    "fallbackColors": [
+      "#581c87",
+      "#fde047"
+    ],
+    "successorCountryIds": [
+      "IRN",
+      "IRQ",
+      "AFG",
+      "AZE",
+      "ARM",
+      "TKM",
+      "BHR"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-sassanida.geo.json",
+    "historicalRivals": [
+      "Império Romano Tardio",
+      "Império Bizantino",
+      "Hunos Brancos (Heftalitas)",
+      "Califado Ortodoxo"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Zoroastrista (Xainxá)",
+      "currencyPt": "Dracma sassânida de prata e Dinar de ouro"
+    },
+    "landmark": {
+      "namePt": "Taq Kasra (Grande Arco de Ctesifonte) e Relevos de Naqsh-e Rostam",
+      "descriptionPt": "A maior abóbada parabólica de tijolos não reforçados do mundo antigo, remanescente do palácio imperial sassânida às margens do rio Tigre.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Taq_Kasra_Iraq.jpg/800px-Taq_Kasra_Iraq.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Sassânida?",
+        "optionsPt": [
+          "Nunca entrou em guerra com o Império Bizantino.",
+          "Foi a última grande dinastia imperial persa pré-islâmica, rivalizando de igual para igual com Roma e Constantinopla por mais de quatro séculos e tendo o zoroastrismo como religião de Estado.",
+          "Precedeu historicamente o Império Aquemênida no século VIII a.C.",
+          "Teve sua capital principal em Atenas."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Qual jogo de tabuleiro estratégico real (\"Chatrang\", ancestral direto do xadrez moderno) floresceu e foi difundido pela corte sassânida de Cosroes I no século VI?",
+        "optionsPt": [
+          "Mahjong",
+          "Dominó de jade",
+          "Chatrang (Xadrez)",
+          "Senet egípcio"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Em 260 d.C., na Batalha de Edessa, qual feito militar inédito o xainxá sassânida Sapor I (Shapur I) alcançou contra Roma, imortalizando-o em relevos rochosos?",
+        "optionsPt": [
+          "Afundou a frota romana no Atlântico.",
+          "Anexou a Gália e a Hispânia.",
+          "Capturou vivo em batalha o próprio imperador romano Valeriano.",
+          "Conquistou a cidade de Roma."
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "cartago",
+    "namePt": "Cartago",
+    "aliases": [
+      "Império Cartaginês",
+      "República de Cartago",
+      "Qart-Hadasht"
+    ],
+    "era": "Antiguidade",
+    "startYear": -814,
+    "endYear": -146,
+    "difficulty": "medio",
+    "centroid": [
+      36.2315,
+      3.5989
+    ],
+    "capital": "Cartago",
+    "capitalCoords": [
+      36.8528,
+      10.3233
+    ],
+    "distractorPoints": [
+      [
+        39.6037,
+        -6.393
+      ],
+      [
+        34.6132,
+        0.2143
+      ],
+      [
+        31.3118,
+        15.7143
+      ]
+    ],
+    "flagPath": "/flags/historical/cartago.svg",
+    "emblemPath": "/emblems/historical/cartago.svg",
+    "emblemDescription": "O sagrado Signo da deusa Tanit em ouro (triângulo, barra horizontal, disco solar e crescente lunar) sobre púrpura tíria.",
+    "fallbackColors": [
+      "#6b21a8",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "TUN",
+      "ESP",
+      "DZA",
+      "LBY",
+      "ITA"
+    ],
+    "customGeoJsonPath": "/geo/historical/cartago.geo.json",
+    "historicalRivals": [
+      "República Romana",
+      "Cidades Gregas da Sicília (Siracusa)",
+      "Reino da Numídia"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Oligárquica Marítima (Sufetes e Senado)",
+      "currencyPt": "Shekel cartaginês de eletro e prata"
+    },
+    "landmark": {
+      "namePt": "Porto Circular Militar (Cothon) de Cartago",
+      "descriptionPt": "Engenhoso complexo portuário duplo artificial na baía de Túnis capaz de abrigar e reparar em segredo até 220 galés de guerra trirremes e quinquerremes.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Carthage_Antonine_Baths_Tunisia.jpg/800px-Carthage_Antonine_Baths_Tunisia.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre Cartago?",
+        "optionsPt": [
+          "Derrotou definitivamente Roma na Terceira Guerra Púnica.",
+          "Fundada por colonos fenícios de Tiro no atual litoral da Tunísia (\"Qart-Hadasht\", Cidade Nova), construiu uma talassocracia mercantil que dominou o Mediterrâneo Ocidental até as Guerras Púnicas.",
+          "Ficava localizada no delta do Rio Nilo, no Egito.",
+          "Foi fundada por soldados espartanos no século II d.C."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "De qual famosa mercadoria luxuosa da Antiguidade os fenícios e cartagineses extraíam o caríssimo pigmento real a partir do molusco marinho Murex?",
+        "optionsPt": [
+          "Verde-esmeralda andino",
+          "Carmim de cochonilha",
+          "Púrpura de Tiro (Púrpura Tíria)",
+          "Azul da Prússia"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Qual vitória tática de cerco duplo conquistada por Aníbal Barca em 216 a.C. na Apúlia é estudada até hoje em academias militares como obra-prima da história bélica?",
+        "optionsPt": [
+          "Batalha de Áccio",
+          "Batalha de Gaugamela",
+          "Batalha de Canas",
+          "Batalha de Maratona"
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "egito-ptolomaico",
+    "namePt": "Egito Ptolomaico",
+    "aliases": [
+      "Reino Ptolomaico",
+      "Dinastia Lágida"
+    ],
+    "era": "Antiguidade",
+    "startYear": -305,
+    "endYear": -30,
+    "difficulty": "medio",
+    "centroid": [
+      28.814,
+      29.8737
+    ],
+    "capital": "Alexandria",
+    "capitalCoords": [
+      31.2001,
+      29.9187
+    ],
+    "distractorPoints": [
+      [
+        32.245,
+        20.4988
+      ],
+      [
+        24.5429,
+        34.8137
+      ],
+      [
+        33.936,
+        36.2444
+      ]
+    ],
+    "flagPath": "/flags/historical/egito-ptolomaico.svg",
+    "emblemPath": "/emblems/historical/egito-ptolomaico.svg",
+    "emblemDescription": "A Águia Dourada de Zeus pousada sobre um raio fulminante, insígnia real cunhada nas moedas da dinastia greco-macedônica de Ptolomeu I Sóter.",
+    "fallbackColors": [
+      "#1e3a8a",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "EGY",
+      "LBY",
+      "CYP",
+      "ISR",
+      "PSE"
+    ],
+    "customGeoJsonPath": "/geo/historical/egito-ptolomaico.geo.json",
+    "historicalRivals": [
+      "Império Selêucida",
+      "República Romana",
+      "Reino da Macedônia"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Helenístico-Faraônica",
+      "currencyPt": "Tetradracma ptolomaico de prata e Octodracma de ouro"
+    },
+    "landmark": {
+      "namePt": "Farol de Alexandria e Grande Biblioteca",
+      "descriptionPt": "Uma das Sete Maravilhas do Mundo Antigo na ilha de Faros (com mais de 100 m de altura) e o maior centro científico e literário da Antiguidade helenística.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Temple_of_Edfu_Egypt.jpg/800px-Temple_of_Edfu_Egypt.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Egito Ptolomaico?",
+        "optionsPt": [
+          "Existiu mil anos antes da construção das Pirâmides de Gizé.",
+          "Conquistou toda a Península Itálica em 31 a.C.",
+          "Governado por quase três séculos por descendentes do general macedônio Ptolomeu I, fundiu a administração e ciência grega em Alexandria com os títulos e templos faraônicos egípcios.",
+          "Teve Tebas como única capital marítima e nunca falou grego na corte."
+        ],
+        "correctIndex": 2
+      },
+      "general": {
+        "questionPt": "Qual célebre última governante da dinastia ptolomaica destacou-se por ser a primeira de sua linhagem real macedônica a aprender fluentemente a língua egípcia nativa, além de vários outros idiomas?",
+        "optionsPt": [
+          "Berenice I",
+          "Cleópatra VII Filopátor",
+          "Nefertiti",
+          "Hatshepsut"
+        ],
+        "correctIndex": 1
+      },
+      "history": {
+        "questionPt": "Qual astrônomo e matemático que dirigiu a Biblioteca de Alexandria no Egito Ptolomaico calculou com espantosa precisão a circunferência da Terra no século III a.C. usando sombras em Assuã e Alexandria?",
+        "optionsPt": [
+          "Galeno",
+          "Eratóstenes de Cirene",
+          "Pitágoras",
+          "Tales de Mileto"
+        ],
+        "correctIndex": 1
+      }
+    }
+  },
+  {
+    "id": "antigo-egito",
+    "namePt": "Antigo Egito (Novo Império)",
+    "aliases": [
+      "Novo Império Egípcio",
+      "Império Egípcio Faraônico",
+      "Kemet"
+    ],
+    "era": "Antiguidade",
+    "startYear": -1550,
+    "endYear": -1077,
+    "difficulty": "facil",
+    "centroid": [
+      25.1231,
+      31.5162
+    ],
+    "capital": "Tebas (Luxor)",
+    "capitalCoords": [
+      25.6872,
+      32.6396
+    ],
+    "distractorPoints": [
+      [
+        33.936,
+        36.2444
+      ],
+      [
+        18.6,
+        30.2143
+      ],
+      [
+        30.231,
+        28.7143
+      ]
+    ],
+    "flagPath": "/flags/historical/antigo-egito.svg",
+    "emblemPath": "/emblems/historical/antigo-egito.svg",
+    "emblemDescription": "Disco solar alado de Hórus ladeado pelas cobras reais Uraeus sobre a cruz ansada da vida eterna (Ankh) e os cetros faraônicos Heka e Nekhakha.",
+    "fallbackColors": [
+      "#b45309",
+      "#1d4ed8"
+    ],
+    "successorCountryIds": [
+      "EGY",
+      "SDN",
+      "ISR",
+      "PSE",
+      "LBN"
+    ],
+    "customGeoJsonPath": "/geo/historical/antigo-egito.geo.json",
+    "historicalRivals": [
+      "Império Hitita",
+      "Reino de Mitanni",
+      "Povos do Mar"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Teocracia Monárquica Faraônica",
+      "currencyPt": "Deben de cobre, prata e ouro (peso padrão) e escambo estatal"
+    },
+    "landmark": {
+      "namePt": "Templos de Karnak, Vale dos Reis e Abu Simbel",
+      "descriptionPt": "Santuário monumental de Amon-Rá em Tebas e os quatro colossos de 20 metros esculpidos na rocha da Núbia por Ramsés II.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Abu_Simbel_Main_Temple_Egypt.jpg/800px-Abu_Simbel_Main_Temple_Egypt.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Antigo Egito (Novo Império)?",
+        "optionsPt": [
+          "Tinha Alexandria como capital.",
+          "Corresponde ao auge imperial das XVIII, XIX e XX dinastias (de Hatshepsut, Tutancâmon e Ramsés II), estendendo o poder faraônico da Núbia sudanesa ao corredor sírio-levantino.",
+          "Foi a época em que foram erguidas as três grandes pirâmides de Gizé (que na verdade são do Antigo Império, mil anos antes).",
+          "Não utilizava escrita hieroglífica."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Como os antigos egípcios chamavam sua própria terra fértil às margens do Nilo, em contraste com \"Deshret\" (a terra vermelha do deserto)?",
+        "optionsPt": [
+          "Babilônia",
+          " Hélade",
+          "Kemet (\"A Terra Negra\", pelo lodo fértil das cheias do Nilo)",
+          "Punt"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Após a Batalha de Kadesh (1274 a.C.), Ramsés II e o rei hitita Hattusili III firmaram um documento histórico cuja réplica adorna a sede da ONU. Por que ele é célebre?",
+        "optionsPt": [
+          "Dividiu o Oceano Atlântico.",
+          "Fundou os Jogos Olímpicos.",
+          "É o mais antigo tratado internacional de paz e não agressão diplomática sobrevivente na história mundial.",
+          "Criou a primeira moeda de papel."
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "imperio-macedonico",
+    "namePt": "Império Macedônico",
+    "aliases": [
+      "Império de Alexandre, o Grande",
+      "Reino da Macedônia",
+      "Imperio Macedonico"
+    ],
+    "era": "Antiguidade",
+    "startYear": -336,
+    "endYear": -323,
+    "difficulty": "medio",
+    "centroid": [
+      34.6047,
+      50.3229
+    ],
+    "capital": "Pela / Babilônia",
+    "capitalCoords": [
+      40.76,
+      22.5256
+    ],
+    "distractorPoints": [
+      [
+        29.8096,
+        72.1203
+      ],
+      [
+        34.7944,
+        47.007
+      ],
+      [
+        25.0886,
+        29.7857
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-macedonico.svg",
+    "emblemPath": "/emblems/historical/imperio-macedonico.svg",
+    "emblemDescription": "O Sol de Vergina (Estrela Argeada) dourado de dezesseis raios flamejantes sobre campo azul-real e púrpura da dinastia de Filipe II e Alexandre.",
+    "fallbackColors": [
+      "#1e3a8a",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "GRC",
+      "MKD",
+      "TUR",
+      "EGY",
+      "SYR",
+      "IRQ",
+      "IRN",
+      "AFG",
+      "PAK"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-macedonico.geo.json",
+    "historicalRivals": [
+      "Império Persa Aquemênida",
+      "Reinos Indianos do Hidaspes (Rei Poro)",
+      "Tribos Citas"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Militar Hegemônica (Basileia)",
+      "currencyPt": "Tetradracma de prata e Estáter de ouro de Alexandre"
+    },
+    "landmark": {
+      "namePt": "Túmulos Reais de Vergina (Aigai) e Babilônia Helenística",
+      "descriptionPt": "Antiga necrópole real macedônica onde foi encontrada a urna de ouro com o Sol de Vergina de Filipe II.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Pella_mosaic_stag_hunt.jpg/800px-Pella_mosaic_stag_hunt.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Macedônico?",
+        "optionsPt": [
+          "Em apenas treze anos de campanhas sob Alexandre, o Grande, uniu a Grécia, o Egito, a Pérsia e o Vale do Indo, inaugurando o Período Helenístico e fundando dezenas de cidades chamadas Alexandria.",
+          "Durou de forma unificada sob um único rei por setecentos anos.",
+          "Foi derrotado pelo Império Aquemênida na Batalha de Gaugamela.",
+          "Ficou restrito apenas aos Balcãs."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual formação tática de infantaria armada com longas lanças de até 6 metros (\"sarissas\"), aperfeiçoada por Filipe II, tornou o exército macedônico quase imbatível em campo aberto?",
+        "optionsPt": [
+          "Tartaruga romana (Testudo)",
+          "Terço espanhol",
+          "Horda arqueira",
+          "Falange macedônica"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "O que aconteceu com o vasto Império Macedônico logo após a morte prematura de Alexandre, o Grande, na Babilônia em 323 a.C. aos 32 anos?",
+        "optionsPt": [
+          "Foi herdado integralmente por seu tutor Aristóteles.",
+          "Unificou-se pacificamente com a Dinastia Han.",
+          "Transformou-se numa república democrática.",
+          "Fragmentou-se nas Guerras dos Diádocos (seus generais sucessores), dando origem a reinos helenísticos como o Ptolomaico, o Selêucida e o Antigónida."
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "imperio-mauria",
+    "namePt": "Império Máuria",
+    "aliases": [
+      "Dinastia Máuria",
+      "Império de Ashoka",
+      "Imperio Mauria"
+    ],
+    "era": "Antiguidade",
+    "startYear": -322,
+    "endYear": -185,
+    "difficulty": "dificil",
+    "centroid": [
+      25.3883,
+      76.7522
+    ],
+    "capital": "Pataliputra (Patna)",
+    "capitalCoords": [
+      25.611,
+      85.144
+    ],
+    "distractorPoints": [
+      [
+        34.6273,
+        65.0887
+      ],
+      [
+        11.7999,
+        92.7334
+      ],
+      [
+        15.0714,
+        74.7143
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-mauria.svg",
+    "emblemPath": "/emblems/historical/imperio-mauria.svg",
+    "emblemDescription": "A Roda da Lei (Dharmachakra) dourada de 24 raios dos pilares monumentais esculpidos do imperador Ashoka sobre campo açafrão.",
+    "fallbackColors": [
+      "#d97706",
+      "#fef08a"
+    ],
+    "successorCountryIds": [
+      "IND",
+      "PAK",
+      "BGD",
+      "AFG",
+      "NPL"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-mauria.geo.json",
+    "historicalRivals": [
+      "Império Selêucida",
+      "Reino de Kalinga"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Centralizada Burocrática",
+      "currencyPt": "Karshapana (moedas de prata puncionadas)"
+    },
+    "landmark": {
+      "namePt": "Grande Estupa de Sanchi e Pilares de Ashoka",
+      "descriptionPt": "Domo hemisférico budista erguido por ordem do imperador Ashoka no século III a.C., cercado por portais (toranas) finamente esculpidos.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sanchi_Stupa_India.jpg/800px-Sanchi_Stupa_India.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Máuria?",
+        "optionsPt": [
+          "Ficava restrito apenas à ilha do Sri Lanka.",
+          "Construiu o Taj Mahal no século III a.C.",
+          "Foi fundado por invasores portugueses.",
+          "Fundado por Chandragupta Máuria com seu conselheiro Chanakya (autor do Arthashastra), realizou a primeira grande unificação política de quase todo o subcontinente indiano."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Qual legado visual do imperador máuria Ashoka, o Grande (século III a.C.), foi adotado em 1947–1950 como o brasão de Estado e o símbolo central da bandeira da moderna República da Índia?",
+        "optionsPt": [
+          "O Capitel dos Quatro Leões de Sarnath e a roda Ashoka Chakra.",
+          "Uma espada curva de bronze.",
+          "A estátua de Garuda.",
+          "O dragão do Himalaia."
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Após testemunhar a devastação humana da sangrenta Guerra de Kalinga (c. 261 a.C.), qual transformação ética profunda o imperador Ashoka promoveu em seu governo?",
+        "optionsPt": [
+          "Renunciou às guerras de conquista agressiva, abraçou o budismo e gravou Éditos em rochas e pilares pregando tolerância religiosa, não violência (ahimsa) e hospitais públicos.",
+          "Isolou a Índia proibindo todo comércio marítimo.",
+          "Mudou a capital para Persépolis.",
+          "Ordenou a destruição de todas as estradas."
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "dinastia-han",
+    "namePt": "Dinastia Han",
+    "aliases": [
+      "Império Han"
+    ],
+    "era": "Antiguidade",
+    "startYear": -202,
+    "endYear": 220,
+    "difficulty": "medio",
+    "centroid": [
+      34.0897,
+      101.9988
+    ],
+    "capital": "Chang’an (Xi’an) / Luoyang",
+    "capitalCoords": [
+      34.3416,
+      108.9398
+    ],
+    "distractorPoints": [
+      [
+        39.7519,
+        82.9286
+      ],
+      [
+        40.5313,
+        127.4781
+      ],
+      [
+        19.1921,
+        104.4212
+      ]
+    ],
+    "flagPath": "/flags/historical/dinastia-han.svg",
+    "emblemPath": "/emblems/historical/dinastia-han.svg",
+    "emblemDescription": "Selo imperial carmesim e negro com o caractere clássico \"Han\" (漢) em ouro envolto por motivos de dragão celestial.",
+    "fallbackColors": [
+      "#991b1b",
+      "#1c1917"
+    ],
+    "successorCountryIds": [
+      "CHN",
+      "VNM",
+      "PRK"
+    ],
+    "customGeoJsonPath": "/geo/historical/dinastia-han.geo.json",
+    "historicalRivals": [
+      "Confederação Nômade Xiongnu",
+      "Reinos de Dian e Nanyue"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Confucionista Burocrática",
+      "currencyPt": "Moedas de bronze Wu Zhu (com furo quadrado central)"
+    },
+    "landmark": {
+      "namePt": "Palácio Weiyang em Chang’an e Portão de Jade (Yumenguan)",
+      "descriptionPt": "Ponto de partida oriental da antiga Rota da Seda e a fortaleza fronteiriça no deserto de Gansu que protegia as caravanas rumo à Ásia Central.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Yumenguan_Jade_Gate_China.jpg/800px-Yumenguan_Jade_Gate_China.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a Dinastia Han?",
+        "optionsPt": [
+          "Teve Xangai como capital imperial.",
+          "Considerada uma era dourada fundadora da identidade chinesa (tanto que a etnia majoritária da China até hoje se autodenomina \"povo Han\"), abriu a Rota da Seda e viu a invenção do papel e do sismoscópio.",
+          "Durou apenas quinze anos antes da Dinastia Qin.",
+          "Nunca manteve contato comercial indireto com a Ásia Central."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Qual invenção revolucionária para a comunicação humana foi aperfeiçoada e documentada pelo oficial da corte Han Cai Lun por volta de 105 d.C.?",
+        "optionsPt": [
+          "Telégrafo óptico",
+          "Vidro soprado veneziano",
+          "Fabricação do papel a partir de fibras vegetais",
+          "Imprensa a vapor"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Sob o Imperador Wu de Han (século II a.C.), qual enviado diplomático viajou para o oeste até Fergana e Báctria, inaugurando a rede comercial transcontinental conhecida como Rota da Seda?",
+        "optionsPt": [
+          "Confúcio",
+          "Sun Tzu",
+          "Zhang Qian",
+          "Zheng He"
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "reino-de-axum",
+    "namePt": "Reino de Axum",
+    "aliases": [
+      "Império Axumita",
+      "Império de Aksum"
+    ],
+    "era": "Antiguidade",
+    "startYear": 100,
+    "endYear": 940,
+    "difficulty": "dificil",
+    "centroid": [
+      14.0896,
+      38.4966
+    ],
+    "capital": "Axum",
+    "capitalCoords": [
+      14.1211,
+      38.7233
+    ],
+    "distractorPoints": [
+      [
+        15.9439,
+        46.3798
+      ],
+      [
+        17.7143,
+        34.4318
+      ],
+      [
+        11.2857,
+        34.4318
+      ]
+    ],
+    "flagPath": "/flags/historical/reino-de-axum.svg",
+    "emblemPath": "/emblems/historical/reino-de-axum.svg",
+    "emblemDescription": "Cruz axumita dourada inscrita em disco solar ladeado por duas espigas de trigo (motivo clássico cunhado nas moedas de ouro do rei Ezana).",
+    "fallbackColors": [
+      "#15803d",
+      "#eab308"
+    ],
+    "successorCountryIds": [
+      "ETH",
+      "ERI",
+      "DJI",
+      "SDN",
+      "YEM"
+    ],
+    "customGeoJsonPath": "/geo/historical/reino-de-axum.geo.json",
+    "historicalRivals": [
+      "Reino Himiarita (Arábia do Sul)",
+      "Reino de Kush (Meroé)",
+      "Império Sassânida"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Mercantil (Negusa Nagast)",
+      "currencyPt": "Moedas axumitas de ouro, prata e bronze"
+    },
+    "landmark": {
+      "namePt": "Campo de Estelas (Obeliscos) de Axum",
+      "descriptionPt": "Monólitos funerários reais de granito esculpidos no século IV d.C. imitando edifícios de vários andares com portas e janelas falsas, atingindo até 24–33 metros.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Obelisk_of_Axum_Ethiopia.jpg/800px-Obelisk_of_Axum_Ethiopia.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Reino de Axum?",
+        "optionsPt": [
+          "Foi fundado no século XVIII.",
+          "Foi uma grande potência comercial entre o Império Romano e a Índia pelo porto de Adúlis no Mar Vermelho, o primeiro reino da África Subsaariana a cunhar moedas próprias de ouro e a adotar o cristianismo sob o Rei Ezana no século IV.",
+          "Ficava localizado na costa atlântica de Angola.",
+          "Não possuía escrita nem monumentos de pedra."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "O profeta persa Mani (século III d.C.) listou Axum como uma das quatro grandes superpotências do mundo de seu tempo, ao lado de quais outros três impérios?",
+        "optionsPt": [
+          "Inglaterra, França e Rússia",
+          "Esparta, Tebas e Tróia",
+          "Roma, Pérsia e China",
+          "Inca, Asteca e Mali"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Qual obelisco real axumita de 24 metros e 160 toneladas, levado para Roma pelas tropas italianas em 1937, foi devolvido e reerguido em seu local original em Axum entre 2005 e 2008?",
+        "optionsPt": [
+          "Pilar de Heliodoro",
+          "Coluna de Trajano",
+          "Obelisco de Axum (Estela do Rei Ezana)",
+          "Agulha de Cleópatra"
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "imperio-bizantino",
+    "namePt": "Império Bizantino",
+    "aliases": [
+      "Império Romano do Oriente",
+      "Basileia Rhomaion",
+      "Bizâncio",
+      "Imperio Bizantino"
+    ],
+    "era": "Idade Média",
+    "startYear": 395,
+    "endYear": 1453,
+    "difficulty": "facil",
+    "centroid": [
+      40.4257,
+      29.2163
+    ],
+    "capital": "Constantinopla",
+    "capitalCoords": [
+      41.0082,
+      28.9784
+    ],
+    "distractorPoints": [
+      [
+        37.6062,
+        12.893
+      ],
+      [
+        37.6124,
+        42.1438
+      ],
+      [
+        45.0931,
+        17.9567
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-bizantino.svg",
+    "emblemPath": "/emblems/historical/imperio-bizantino.svg",
+    "emblemDescription": "Águia bicéfala imperial dourada da dinastia Paleólogo e a cruz tetragramática dourada cercada por quatro letras Beta (\"Rei dos Reis, Reinando sobre os Reis\").",
+    "fallbackColors": [
+      "#991b1b",
+      "#eab308"
+    ],
+    "successorCountryIds": [
+      "GRC",
+      "TUR",
+      "BGR",
+      "CYP",
+      "MKD",
+      "SRB",
+      "ALB",
+      "ITA"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-bizantino.geo.json",
+    "historicalRivals": [
+      "Império Sassânida",
+      "Califados Omíada e Abássida",
+      "Primeiro Império Búlgaro",
+      "Império Otomano"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Autocracia Imperial Cristã Ortodoxa (Basileu)",
+      "currencyPt": "Sólido / Nomisma (Hipérpiro) de ouro"
+    },
+    "landmark": {
+      "namePt": "Basílica de Santa Sofia (Hagia Sophia) e Muralhas Teodosianas",
+      "descriptionPt": "Catedral imperial inaugurada por Justiniano I em 537 d.C., cuja imensa cúpula pendente revolucionou a arquitetura mundial por um milênio.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/800px-Hagia_Sophia_Mars_2013.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Bizantino?",
+        "optionsPt": [
+          "Seus habitantes chamavam a si mesmos de \"Romanos\" (Rhomaioi), preservaram o direito romano e a literatura clássica grega por mais de mil anos após a queda de Roma Ocidental até a tomada de Constantinopla em 1453.",
+          "Desapareceu completamente no século V junto com Rômulo Augusto.",
+          "Teve Atenas como única capital durante toda a sua existência.",
+          "Falava exclusivamente o árabe como língua litúrgica."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual misteriosa arma incendiária naval bizantina era lançada por sifões e continuava queimando mesmo sobre a superfície da água do mar, salvando Constantinopla de vários cercos?",
+        "optionsPt": [
+          "Pólvora branca",
+          "Balista a vapor",
+          "Torpedo de bronze",
+          "Fogo Grego"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "Qual grande compilação jurídica ordenada pelo imperador Justiniano I no século VI tornou-se a base fundamental do Direito Civil moderno na Europa e na América Latina?",
+        "optionsPt": [
+          "Lei Sálica",
+          "Código de Manu",
+          "Assises de Jerusalém",
+          "Corpus Juris Civilis (Código de Justiniano)"
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "imperio-mongol",
+    "namePt": "Império Mongol",
+    "aliases": [
+      "Yekhe Mongol Ulus",
+      "Grande Império Mongol",
+      "Imperio Mongol"
+    ],
+    "era": "Idade Média",
+    "startYear": 1206,
+    "endYear": 1368,
+    "difficulty": "facil",
+    "centroid": [
+      49.4174,
+      84.2531
+    ],
+    "capital": "Karakorum / Khanbaliq",
+    "capitalCoords": [
+      47.1975,
+      102.8464
+    ],
+    "distractorPoints": [
+      [
+        37.7143,
+        32.9741
+      ],
+      [
+        50.3715,
+        66.1962
+      ],
+      [
+        18.4925,
+        109.9942
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-mongol.svg",
+    "emblemPath": "/emblems/historical/imperio-mongol.svg",
+    "emblemDescription": "Emblema dourado celestial composto pela chama tripla, o sol e a lua crescente sobre campo azul eterno (Kök Tengri).",
+    "fallbackColors": [
+      "#1d4ed8",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "MNG",
+      "CHN",
+      "RUS",
+      "KAZ",
+      "UZB",
+      "IRN",
+      "KOR",
+      "UKR",
+      "IRQ"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-mongol.geo.json",
+    "historicalRivals": [
+      "Dinastia Song",
+      "Império Corásmio",
+      "Sultanato Mameluco do Egito",
+      "Xogunato Kamakura"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Khaganato Imperial Confederado (Kurultai e código Yassa)",
+      "currencyPt": "Lingotes de prata Sukhe, Balish e papel-moeda Chao (Yuan)"
+    },
+    "landmark": {
+      "namePt": "Ruínas da Capital Imperial de Karakorum (Vale de Orkhon)",
+      "descriptionPt": "Centro cosmopolita do século XIII erguido por Ögedei Khan nas estepes mongóis, visitado por embaixadores de toda a Eurásia.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Erdene_Zuu_Monastery_Karakorum.jpg/800px-Erdene_Zuu_Monastery_Karakorum.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Mongol?",
+        "optionsPt": [
+          "Cobrindo cerca de 24 milhões de km² do Pacífico à Europa Central, foi o maior império em território terrestre contínuo da história e conectou o comércio euroasiático sob a \"Pax Mongolica\".",
+          "Foi o maior império marítimo ultramarino das Américas.",
+          "Conquistou com sucesso o arquipélago do Japão em 1281.",
+          "Proibia completamente o comércio na Rota da Seda."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Como se chamava o ultraeficiente sistema imperial mongol de estações postais de revezamento de cavalos que cruzava milhares de quilômetros em poucos dias?",
+        "optionsPt": [
+          "Chasqui andino",
+          "Pony Express",
+          "Cursus Publicus",
+          "Yam (Örtöö)"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "Em quais duas ocasiões (1274 e 1281) grandes frotas enviadas por Kublai Khan para invadir o Japão foram destruídas por tufões batizados pelos japoneses de \"Kamikaze\" (Vento Divino)?",
+        "optionsPt": [
+          "Batalha de Ain Jalut",
+          "Cerco de Bagdá",
+          "Batalha do Rio Kalka",
+          "Tentativas de invasão mongol da Baía de Hakata (Kyushu)"
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "califado-abassida",
+    "namePt": "Califado Abássida",
+    "aliases": [
+      "Império Abássida",
+      "Dinastia Abássida"
+    ],
+    "era": "Idade Média",
+    "startYear": 750,
+    "endYear": 1258,
+    "difficulty": "medio",
+    "centroid": [
+      30.1913,
+      44.3731
+    ],
+    "capital": "Bagdá",
+    "capitalCoords": [
+      33.3486,
+      44.3353
+    ],
+    "distractorPoints": [
+      [
+        36.2917,
+        7.0217
+      ],
+      [
+        12.4889,
+        54.3392
+      ],
+      [
+        40.8483,
+        67.574
+      ]
+    ],
+    "flagPath": "/flags/historical/califado-abassida.svg",
+    "emblemPath": "/emblems/historical/califado-abassida.svg",
+    "emblemDescription": "O Estandarte Negro (Al-Raya al-Sawda) adornado com estrela octogonal dourada e medalhão caligráfico cúfico.",
+    "fallbackColors": [
+      "#111827",
+      "#eab308"
+    ],
+    "successorCountryIds": [
+      "IRQ",
+      "IRN",
+      "SYR",
+      "SAU",
+      "EGY",
+      "JOR",
+      "TUN",
+      "UZB"
+    ],
+    "customGeoJsonPath": "/geo/historical/califado-abassida.geo.json",
+    "historicalRivals": [
+      "Império Bizantino",
+      "Emirado/Califado Omíada de Córdoba",
+      "Califado Fatímida",
+      "Império Mongol"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Califado Islâmico Sunita com Vizirado",
+      "currencyPt": "Dinar abássida de ouro e Dirham de prata"
+    },
+    "landmark": {
+      "namePt": "Cidade Redonda de Bagdá e Grande Mesquita Espiral de Samarra",
+      "descriptionPt": "Capital circular planejada pelo califa Al-Mansur em 762 d.C. e o icônico minarete helicoidal Malwiya de 52 metros em Samarra.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Great_Mosque_of_Samarra_Spiral_Minaret.jpg/800px-Great_Mosque_of_Samarra_Spiral_Minaret.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Califado Abássida?",
+        "optionsPt": [
+          "Protagonizou a Era de Ouro Islâmica a partir de Bagdá (sob califas como Harun al-Rashid e Al-Ma’mun), traduzindo obras gregas, persas e indianas e impulsionando a álgebra, a óptica, a medicina e a astronomia.",
+          "Teve Córdoba, na Espanha, como sua capital principal.",
+          "Caiu diante das legiões de Júlio César em 44 a.C.",
+          "Não utilizava o papel em suas bibliotecas."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual matemático da Casa da Sabedoria na Bagdá abássida escreveu o tratado \"Al-Jabr\", obra que deu origem às palavras modernas \"Álgebra\" e \"Algoritmo\"?",
+        "optionsPt": [
+          "Euclides",
+          "Arquimedes",
+          "Fibonacci",
+          "Muhammad ibn Musa al-Khwarizmi"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "Qual acontecimento catastrófico em fevereiro de 1258 pôs fim ao Califado Abássida sediado em Bagdá?",
+        "optionsPt": [
+          "A Primeira Cruzada.",
+          "A erupção de um vulcão na Mesopotâmia.",
+          "A invasão de Alexandre, o Grande.",
+          "O cerco e saque de Bagdá pelos exércitos mongóis comandados por Hulagu Khan."
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "imperio-mali",
+    "namePt": "Império Mali",
+    "aliases": [
+      "Manden Kurufaba",
+      "Império do Mali",
+      "Imperio Mali"
+    ],
+    "era": "Idade Média",
+    "startYear": 1235,
+    "endYear": 1670,
+    "difficulty": "medio",
+    "centroid": [
+      14.3467,
+      -6.6512
+    ],
+    "capital": "Niani / Tombuctu",
+    "capitalCoords": [
+      11.3833,
+      -8.3833
+    ],
+    "distractorPoints": [
+      [
+        17.2143,
+        1.0662
+      ],
+      [
+        15.3266,
+        -16.1264
+      ],
+      [
+        17.2143,
+        -7.7353
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-mali.svg",
+    "emblemPath": "/emblems/historical/imperio-mali.svg",
+    "emblemDescription": "Estandarte imperial carmesim com retângulo dourado central e coroa real do Mansa (conforme documentado no Atlas Catalão de 1375).",
+    "fallbackColors": [
+      "#b91c1c",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "MLI",
+      "SEN",
+      "GMB",
+      "GIN",
+      "GNB",
+      "MRT"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-mali.geo.json",
+    "historicalRivals": [
+      "Reino de Sosso",
+      "Império Songhai",
+      "Incursões Mossi e Tuaregues"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Federada (Mansa e assembleia Gbara)",
+      "currencyPt": "Pó e barras de ouro, sal-gema e conchas de cauri"
+    },
+    "landmark": {
+      "namePt": "Mesquita e Universidade de Sankoré em Tombuctu",
+      "descriptionPt": "Centro universitário medieval em terra batida que reuniu centenas de milhares de manuscritos de astronomia, direito, medicina e história na África Ocidental.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sankore_Mosque_Timbuktu_Mali.jpg/800px-Sankore_Mosque_Timbuktu_Mali.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Mali?",
+        "optionsPt": [
+          "Foi fundado no século XIX.",
+          "Controlava as riquíssimas minas de ouro de Bambuk e Bure e as rotas transaarianas de sal, sendo imortalizado no Atlas Catalão europeu de 1375 com Mansa Musa segurando uma pepita de ouro.",
+          "Ficava localizado no Vale do Rift, na África Oriental.",
+          "Não possuía cidades nem bibliotecas escritas."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Quem fundou o Império Mali após vencer a Batalha de Kirina em 1235 e promulgou a oral Carta de Kurukan Fuga, celebrada como uma das mais antigas declarações de direitos sociais do mundo?",
+        "optionsPt": [
+          "Osei Tutu",
+          "Cetshwayo",
+          "Sundiata Keita (\"O Príncipe Leão\")",
+          "Shaka Zulu"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Como são chamados tradicionalmente os historiadores, músicos e poetas orais da África Ocidental que preservaram por sete séculos a memória épica do Império Mali?",
+        "optionsPt": [
+          "Skalds nórdicos",
+          "Druidas",
+          "Griots (Djeli)",
+          "Trovadores provençais"
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "republica-de-veneza",
+    "namePt": "República de Veneza",
+    "aliases": [
+      "Sereníssima República de Veneza",
+      "La Serenissima",
+      "Republica de Veneza"
+    ],
+    "era": "Idade Média",
+    "startYear": 697,
+    "endYear": 1797,
+    "difficulty": "medio",
+    "centroid": [
+      42.0058,
+      18.5729
+    ],
+    "capital": "Veneza",
+    "capitalCoords": [
+      45.434,
+      12.3388
+    ],
+    "distractorPoints": [
+      [
+        35.0074,
+        33.801
+      ],
+      [
+        37.9265,
+        21.1602
+      ],
+      [
+        43.1485,
+        18.7206
+      ]
+    ],
+    "flagPath": "/flags/historical/republica-de-veneza.svg",
+    "emblemPath": "/emblems/historical/republica-de-veneza.svg",
+    "emblemDescription": "O Leão Alado dourado de São Marcos com auréola segurando o Evangelho aberto com a inscrição latina \"Pax Tibi Marce Evangelista Meus\" sobre campo carmesim.",
+    "fallbackColors": [
+      "#b91c1c",
+      "#eab308"
+    ],
+    "successorCountryIds": [
+      "ITA",
+      "HRV",
+      "SVN",
+      "GRC",
+      "CYP"
+    ],
+    "customGeoJsonPath": "/geo/historical/republica-de-veneza.geo.json",
+    "historicalRivals": [
+      "República de Gênova",
+      "Império Otomano",
+      "Império Bizantino",
+      "Liga de Cambrai"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Aristocrática Mercantil liderada por um Doge vitalício eleito",
+      "currencyPt": "Ducado de ouro veneziano (Zecchino) e Grosso de prata"
+    },
+    "landmark": {
+      "namePt": "Palácio Ducal, Praça de São Marcos e Arsenal de Veneza",
+      "descriptionPt": "Sede gótica rosada dos Doges na laguna veneziana e o Arsenal naval, primeiro grande complexo pré-industrial de montagem em série de galés da Europa.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Doges_Palace_Venice_Italy.jpg/800px-Doges_Palace_Venice_Italy.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a República de Veneza?",
+        "optionsPt": [
+          "Era uma monarquia hereditária governada pelos reis de Nápoles.",
+          "Não possuía frota naval própria.",
+          "Foi extinta na Primeira Guerra Mundial em 1918.",
+          "Durou de forma independente por exatamente 1.100 anos (697–1797), dominando o comércio marítimo de especiarias e seda entre o Oriente e a Europa através de feitorias na Dalmácia, Creta e Chipre."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Para evitar epidemias trazidas por navios mercantes durante a Peste Negra no século XIV–XV, qual medida sanitária e palavra moderna nasceu nos portos de Veneza (e Ragusa/Dubrovnik)?",
+        "optionsPt": [
+          "Quarentena (de \"quarantena\", isolamento de 40 dias na ilha do Lazzaretto)",
+          "Vacinação a vapor",
+          "Pasteurização",
+          "Antibiótico"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Quem pôs fim aos onze séculos de independência da Sereníssima República de Veneza em maio de 1797, cedendo-a depois à Áustria pelo Tratado de Campo Formio?",
+        "optionsPt": [
+          "Napoleão Bonaparte",
+          "Otto von Bismarck",
+          "Filipe II da Espanha",
+          "Solimão, o Magnífico"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "califado-omiada",
+    "namePt": "Califado Omíada",
+    "aliases": [
+      "Império Omíada",
+      "Dinastia Omíada de Damasco"
+    ],
+    "era": "Idade Média",
+    "startYear": 661,
+    "endYear": 750,
+    "difficulty": "dificil",
+    "centroid": [
+      32.1281,
+      42.7315
+    ],
+    "capital": "Damasco",
+    "capitalCoords": [
+      33.5116,
+      36.3065
+    ],
+    "distractorPoints": [
+      [
+        41.5752,
+        -7.6539
+      ],
+      [
+        25.0022,
+        70.4286
+      ],
+      [
+        40.8483,
+        57.4507
+      ]
+    ],
+    "flagPath": "/flags/historical/califado-omiada.svg",
+    "emblemPath": "/emblems/historical/califado-omiada.svg",
+    "emblemDescription": "Estandarte branco puro dinástico de Muawiya adornado com crescente verde-esmeralda de Damasco e moldura geométrica.",
+    "fallbackColors": [
+      "#f8fafc",
+      "#15803d"
+    ],
+    "successorCountryIds": [
+      "SYR",
+      "ESP",
+      "PRT",
+      "MAR",
+      "DZA",
+      "TUN",
+      "EGY",
+      "IRQ",
+      "IRN",
+      "SAU",
+      "PAK"
+    ],
+    "customGeoJsonPath": "/geo/historical/califado-omiada.geo.json",
+    "historicalRivals": [
+      "Império Bizantino",
+      "Reino Visigótico",
+      "Reino Franco",
+      "Canaato Turgesh"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Califado Dinástico Hereditário",
+      "currencyPt": "Dinar omíada epigráfico de ouro e Dirham de prata"
+    },
+    "landmark": {
+      "namePt": "Grande Mesquita dos Omíadas em Damasco e Cúpula da Rocha",
+      "descriptionPt": "Santuário monumental de mosaicos dourados do início do século VIII em Damasco e o octógono dourado erguido por Abd al-Malik em Jerusalém (691 d.C.).",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Umayyad_Mosque_Damascus_courtyard.jpg/800px-Umayyad_Mosque_Damascus_courtyard.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Califado Omíada?",
+        "optionsPt": [
+          "Existiu apenas depois das Cruzadas do século XIII.",
+          "Com capital em Damasco, formou um dos maiores impérios da história mundial, estendendo-se simultaneamente desde Lisboa e os Pireneus (Al-Andalus) até a Ásia Central e o rio Indo.",
+          "Ficou restrito apenas à cidade de Meca.",
+          "Nunca atravessou o Estreito de Gibraltar."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Após a queda de Damasco para os Abássidas em 750, o príncipe sobrevivente Abd al-Rahman I refugiou-se na Península Ibérica e fundou um próspero Estado independente com capital em qual cidade?",
+        "optionsPt": [
+          "Veneza",
+          "Atenas",
+          "Córdoba",
+          "Paris"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Qual reforma administrativa fundamental o califa omíada Abd al-Malik ibn Marwan realizou no final do século VII para unificar um império tão vasto?",
+        "optionsPt": [
+          "Transferiu a capital para Pequim.",
+          "Aboliu as rotas de caravanas.",
+          "Tornou o árabe a língua oficial da burocracia estatal e cunhou as primeiras moedas puramente epigráficas islâmicas, substituindo moedas bizantinas e sassânidas.",
+          "Adotou o latim nos tribunais."
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "imperio-carolingio",
+    "namePt": "Império Carolíngio",
+    "aliases": [
+      "Império de Carlos Magno",
+      "Império Franco",
+      "Imperio Carolingio"
+    ],
+    "era": "Idade Média",
+    "startYear": 800,
+    "endYear": 888,
+    "difficulty": "medio",
+    "centroid": [
+      47.3923,
+      6.4605
+    ],
+    "capital": "Aachen (Aquisgrano)",
+    "capitalCoords": [
+      50.7746,
+      6.0839
+    ],
+    "distractorPoints": [
+      [
+        41.4571,
+        -0.8133
+      ],
+      [
+        42.2118,
+        12.9471
+      ],
+      [
+        47.5689,
+        -1.6311
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-carolingio.svg",
+    "emblemPath": "/emblems/historical/imperio-carolingio.svg",
+    "emblemDescription": "Oriflama real azul e vermelha carregada com a cruz dourada e o monograma cruciforme \"Karolus\" de Carlos Magno.",
+    "fallbackColors": [
+      "#1e3a8a",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "FRA",
+      "DEU",
+      "BEL",
+      "NLD",
+      "LUX",
+      "CHE",
+      "ITA",
+      "AUT"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-carolingio.geo.json",
+    "historicalRivals": [
+      "Emirado de Córdoba",
+      "Canaato Ávaro",
+      "Incursões Vikings Escandinavas",
+      "Império Bizantino (disputa de título)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Feudal dividida em Condados e Marcas",
+      "currencyPt": "Denário carolíngio de prata (sistema libra-soldo-dinheiro)"
+    },
+    "landmark": {
+      "namePt": "Capela Palatina da Catedral de Aachen (Aquisgrano)",
+      "descriptionPt": "Octógono monumental inspirado em Ravena erguido por Carlos Magno por volta de 796 d.C., onde está seu trono de mármore.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Aachen_Cathedral_Palatine_Chapel.jpg/800px-Aachen_Cathedral_Palatine_Chapel.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Carolíngio?",
+        "optionsPt": [
+          "Conquistou toda a Inglaterra e o Egito.",
+          "Usava a imprensa de tipos móveis para publicar jornais.",
+          "Teve Madri como sua capital imperial.",
+          "Coroado no Natal do ano 800 em Roma, Carlos Magno reuniu sob um só cetro a maior parte da Europa Ocidental pela primeira vez desde o Império Romano e promoveu o Renascimento Carolíngio."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Qual legado caligráfico desenvolvido nos scriptoria monásticos carolíngios sob Alcuíno de York tornou a escrita clara, legível e inspirou diretamente as letras minúsculas modernas?",
+        "optionsPt": [
+          "Minúscula carolíngia",
+          "Escrita cuneiforme",
+          "Alfabeto glagolítico",
+          "Hierático cursivo"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual tratado assinado em 843 pelos três netos de Carlos Magno dividiu o Império Carolíngio em três reinos, lançando as sementes geográficas da futura França e da futura Alemanha?",
+        "optionsPt": [
+          "Tratado de Verdun",
+          "Tratado de Vestfália",
+          "Tratado de Utrecht",
+          "Tratado de Tordesilhas"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "sacro-imperio-romano-germanico",
+    "namePt": "Sacro Império Romano-Germânico",
+    "aliases": [
+      "Sacro Império Romano",
+      "Primeiro Reich",
+      "Sacro Imperio Romano-Germanico"
+    ],
+    "era": "Idade Média",
+    "startYear": 962,
+    "endYear": 1806,
+    "difficulty": "facil",
+    "centroid": [
+      49.4157,
+      11.0904
+    ],
+    "capital": "Aachen / Frankfurt / Viena / Regensburg",
+    "capitalCoords": [
+      49.0134,
+      12.1016
+    ],
+    "distractorPoints": [
+      [
+        53.8435,
+        17.8755
+      ],
+      [
+        52.2886,
+        4.5214
+      ],
+      [
+        44.1665,
+        7.6648
+      ]
+    ],
+    "flagPath": "/flags/historical/sacro-imperio-romano-germanico.svg",
+    "emblemPath": "/emblems/historical/sacro-imperio-romano-germanico.svg",
+    "emblemDescription": "Escudo imperial ouro brilhante carregado com a Águia Bicéfala Negra (Reichsadler) nimbada de auréolas com bicos e garras vermelhas.",
+    "fallbackColors": [
+      "#facc15",
+      "#111827"
+    ],
+    "successorCountryIds": [
+      "DEU",
+      "AUT",
+      "CZE",
+      "CHE",
+      "NLD",
+      "BEL",
+      "LUX",
+      "ITA",
+      "SVN"
+    ],
+    "customGeoJsonPath": "/geo/historical/sacro-imperio-romano-germanico.geo.json",
+    "historicalRivals": [
+      "Reino da França",
+      "Império Otomano",
+      "Papado (Questão das Investiduras)",
+      "Império Sueco"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Eletiva Confederada (Príncipes-Eleitores e Dieta Imperial)",
+      "currencyPt": "Táler imperial de prata (Reichstaler) e Florim de ouro"
+    },
+    "landmark": {
+      "namePt": "Catedral Imperial de Speyer e Castelo de Nuremberg",
+      "descriptionPt": "Panteão românico dos imperadores sálios no Reno e a fortaleza imperial onde eram guardadas as Insígnias e a Coroa do Sacro Império.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Nuremberg_Imperial_Castle.jpg/800px-Nuremberg_Imperial_Castle.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Sacro Império Romano-Germânico?",
+        "optionsPt": [
+          "Foi dissolvido na Primeira Guerra Mundial em 1918.",
+          "Fundado por Oto I em 962, não era um Estado unitário centralizado, mas uma complexa confederação de centenas de ducados, principados, bispados e cidades livres onde o imperador era eleito.",
+          "Tinha Roma como sua única capital administrativa no século XVIII.",
+          "Era governado hereditariamente pelos reis da Inglaterra."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Qual decreto constitucional promulgado por Carlos IV em 1356 fixou o colégio de sete Príncipes-Eleitores encarregados de escolher o Imperador?",
+        "optionsPt": [
+          "Paz de Augsburgo",
+          "Pragmática Sanção",
+          "Bula Dourada de 1356",
+          "Édito de Nantes"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Por que o último imperador Francisco II abdicou e dissolveu formalmente o Sacro Império Romano-Germânico em agosto de 1806, após 844 anos de existência?",
+        "optionsPt": [
+          "Por causa da Reforma Protestante.",
+          "Para fundar a União Europeia.",
+          "Após a derrota na Batalha de Austerlitz e a criação da Confederação do Reno por Napoleão Bonaparte, evitando que Napoleão reivindicasse a coroa imperial.",
+          "Devido à unificação alemã liderada pela Prússia."
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "imperio-khmer",
+    "namePt": "Império Khmer",
+    "aliases": [
+      "Império de Angkor",
+      "Kambujadesa",
+      "Imperio Khmer"
+    ],
+    "era": "Idade Média",
+    "startYear": 802,
+    "endYear": 1431,
+    "difficulty": "medio",
+    "centroid": [
+      15.421,
+      103.3966
+    ],
+    "capital": "Angkor (Yasodharapura)",
+    "capitalCoords": [
+      13.4125,
+      103.867
+    ],
+    "distractorPoints": [
+      [
+        20.7694,
+        101.1921
+      ],
+      [
+        16.0286,
+        99.0916
+      ],
+      [
+        11.9643,
+        108.7296
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-khmer.svg",
+    "emblemPath": "/emblems/historical/imperio-khmer.svg",
+    "emblemDescription": "Silhueta dourada das três torres em botão de lótus de Angkor Wat sobre campo vermelho-real com moldura de ouro.",
+    "fallbackColors": [
+      "#991b1b",
+      "#eab308"
+    ],
+    "successorCountryIds": [
+      "KHM",
+      "THA",
+      "LAO",
+      "VNM"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-khmer.geo.json",
+    "historicalRivals": [
+      "Reino de Champa",
+      "Reino de Ayutthaya",
+      "Dai Viet"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Divina Hindu-Budista (Devaraja)",
+      "currencyPt": "Trocas de arroz, tecidos, ouro e prata pesada em lingotes"
+    },
+    "landmark": {
+      "namePt": "Templo de Bayon em Angkor Thom e Angkor Wat",
+      "descriptionPt": "As 54 torres góticas esculpidas com mais de 200 serenos rostos gigantes de pedra sorridentes de Jayavarman VII no coração de Angkor Thom.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Bayon_Temple_Angkor_Thom.jpg/800px-Bayon_Temple_Angkor_Thom.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Khmer?",
+        "optionsPt": [
+          "Ficava localizado nas ilhas de Java e Bali.",
+          "Construía seus templos apenas em gelo e bambu descartável.",
+          "Nunca entrou em contato com o hinduísmo nem com o budismo.",
+          "Sua capital, a Grande Angkor, foi a mais extensa metrópole pré-industrial do mundo em área urbana (cerca de 1.000 km²), sustentada por uma colossal rede hidráulica de reservatórios (barays) e canais."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Como eram chamados os gigantescos reservatórios retangulares artificiais de água (de até 8 km de comprimento) construídos pelos engenheiros do Império Khmer para garantir até três colheitas anuais de arroz?",
+        "optionsPt": [
+          "Barays",
+          "Qanats",
+          "Chinampas",
+          "Pôlderes"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual rei fundador proclamou em 802 d.C. no Monte Kulen a independência de Kambujadesa e o culto do \"Devaraja\" (rei-deus), dando início ao Império Khmer?",
+        "optionsPt": [
+          "Jayavarman II",
+          "Kublai Khan",
+          "Ashoka",
+          "Anawrahta"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "uniao-de-kalmar",
+    "namePt": "União de Kalmar",
+    "aliases": [
+      "Reinos Unidos de Kalmar",
+      "Uniao de Kalmar"
+    ],
+    "era": "Idade Média",
+    "startYear": 1397,
+    "endYear": 1523,
+    "difficulty": "dificil",
+    "centroid": [
+      63.7159,
+      14.9969
+    ],
+    "capital": "Copenhague / Kalmar",
+    "capitalCoords": [
+      55.6761,
+      12.5683
+    ],
+    "distractorPoints": [
+      [
+        65.6347,
+        -22.915
+      ],
+      [
+        68.8423,
+        27.7339
+      ],
+      [
+        64.3436,
+        12.5171
+      ]
+    ],
+    "flagPath": "/flags/historical/uniao-de-kalmar.svg",
+    "emblemPath": "/emblems/historical/uniao-de-kalmar.svg",
+    "emblemDescription": "Três coroas reais douradas sobre escudo carmesim e a Cruz Nórdica vermelha sobre campo amarelo-ouro de Érico da Pomerânia.",
+    "fallbackColors": [
+      "#facc15",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "DNK",
+      "NOR",
+      "SWE",
+      "FIN",
+      "ISL"
+    ],
+    "customGeoJsonPath": "/geo/historical/uniao-de-kalmar.geo.json",
+    "historicalRivals": [
+      "Liga Hanseática",
+      "Condado de Holstein",
+      "Grão-Ducado de Moscou"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "União Pessoal Monárquica dos Três Reinos Escandinavos",
+      "currencyPt": "Marco dinamarquês, Penning e Schilling de prata"
+    },
+    "landmark": {
+      "namePt": "Castelo de Kalmar na Suécia",
+      "descriptionPt": "Fortaleza costeira medieval e renascentista às margens do Estreito de Kalmar onde foi firmado o tratado de união nórdica em junho de 1397.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Kalmar_Castle_Sweden.jpg/800px-Kalmar_Castle_Sweden.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a União de Kalmar?",
+        "optionsPt": [
+          "Unificou apenas a Suécia e a Rússia.",
+          "Foi criada por Napoleão em 1810.",
+          "Tinha Reykjavik como sua capital permanente.",
+          "Uniu sob um único monarca os três reinos da Dinamarca, Noruega e Suécia (incluindo Finlândia, Islândia, Groenlândia e Ilhas Faroé) por mais de um século para contrabalançar a Liga Hanseática alemã."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Qual extraordinária soberana e estrategista política arquitetou e governou de fato a União de Kalmar em 1397, unindo toda a Escandinávia?",
+        "optionsPt": [
+          "Rainha Margarida I da Dinamarca",
+          "Rainha Cristina da Suécia",
+          "Catarina, a Grande",
+          "Isabel de Castela"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual episódio sangrento ordenado pelo rei Cristiano II em novembro de 1520 contra a nobreza sueca desencadeou a rebelião de Gustavo Vasa e a saída definitiva da Suécia da União de Kalmar em 1523?",
+        "optionsPt": [
+          "Banho de Sangue de Estocolmo",
+          "Defenestração de Praga",
+          "Noite de São Bartolomeu",
+          "Cerco de Visby"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "imperio-otomano",
+    "namePt": "Império Otomano",
+    "aliases": [
+      "Sublime Estado Otomano",
+      "Devlet-i Aliyye-i Osmaniyye",
+      "Imperio Otomano"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1299,
+    "endYear": 1922,
+    "difficulty": "facil",
+    "centroid": [
+      34.3629,
+      30.2717
+    ],
+    "capital": "Constantinopla (Istambul)",
+    "capitalCoords": [
+      41.0082,
+      28.9784
+    ],
+    "distractorPoints": [
+      [
+        15.3571,
+        43.088
+      ],
+      [
+        31.9058,
+        1.8788
+      ],
+      [
+        25.0936,
+        26.5295
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-otomano.svg",
+    "emblemPath": "/emblems/historical/imperio-otomano.svg",
+    "emblemDescription": "Crescente lunar e estrela dourados sobre campo vermelho encimados pela caligrafia imperial Tughra do Sultão, troféu de armas, balança e ordens imperiais.",
+    "fallbackColors": [
+      "#dc2626",
+      "#ffffff"
+    ],
+    "successorCountryIds": [
+      "TUR",
+      "GRC",
+      "BGR",
+      "SRB",
+      "ROU",
+      "SYR",
+      "IRQ",
+      "EGY",
+      "LBN",
+      "JOR"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-otomano.geo.json",
+    "historicalRivals": [
+      "Monarquia de Habsburgo (Áustria)",
+      "Império Safávida (Pérsia)",
+      "República de Veneza",
+      "Império Russo"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Sultanato e Califado Imperial (Sublime Porta e Grão-Vizir)",
+      "currencyPt": "Akçe de prata, Sultani de ouro e Kurus / Lira otomana"
+    },
+    "landmark": {
+      "namePt": "Palácio de Topkapi e Mesquita de Süleymaniye",
+      "descriptionPt": "Complexo palaciano sobre o Corno de Ouro e o Bósforo de onde os sultões governaram três continentes e a obra-prima do arquiteto Mimar Sinan.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Topkapi_Palace_Istanbul.jpg/800px-Topkapi_Palace_Istanbul.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Otomano?",
+        "optionsPt": [
+          "Nunca conquistou territórios no continente europeu.",
+          "Foi dissolvido antes da Revolução Francesa.",
+          "Tinha Ancara como sua capital imperial no século XVII.",
+          "Durou mais de seis séculos (1299–1922) conectando Sudeste Europeu, Oriente Médio e Norte da África, atingindo seu auge clássico no século XVI sob Solimão, o Magnífico (\"o Legislador\")."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Como se chamava o corpo de infantaria de elite permanente do exército otomano, um dos primeiros exércitos profissionais com armas de fogo e uniforme regular da Europa moderna?",
+        "optionsPt": [
+          "Janízaros",
+          "Samurais",
+          "Mamelucos do Indo",
+          "Mosqueteiros Reais"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual jovem sultão otomano de 21 anos conquistou Constantinopla em 29 de maio de 1453, encerrando o Império Bizantino e transformando a cidade na nova capital imperial?",
+        "optionsPt": [
+          "Mehmed II, o Conquistador",
+          "Osman I",
+          "Selim III",
+          "Bayezid I"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "imperio-inca",
+    "namePt": "Império Inca",
+    "aliases": [
+      "Tawantinsuyo",
+      "Império dos Quatro Cantos",
+      "Imperio Inca"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1438,
+    "endYear": 1533,
+    "difficulty": "facil",
+    "centroid": [
+      -16.0656,
+      -71.0253
+    ],
+    "capital": "Cusco",
+    "capitalCoords": [
+      -13.532,
+      -71.9675
+    ],
+    "distractorPoints": [
+      [
+        -32.9293,
+        -67.8016
+      ],
+      [
+        1.8857,
+        -78.5
+      ],
+      [
+        -23.473,
+        -64.8571
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-inca.svg",
+    "emblemPath": "/emblems/historical/imperio-inca.svg",
+    "emblemDescription": "O disco radiante dourado do deus-sol Inti cercado pelas sete faixas cromáticas do arco-íris andino (Unancha de Cusco).",
+    "fallbackColors": [
+      "#b45309",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "PER",
+      "BOL",
+      "ECU",
+      "CHL",
+      "ARG",
+      "COL"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-inca.geo.json",
+    "historicalRivals": [
+      "Confederação Chanca",
+      "Reino de Chimor (Chimú)",
+      "Conquistadores Espanhóis"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Teocrática Andina dividida em Quatro Suyos (Sapa Inca)",
+      "currencyPt": "Economia de reciprocidade estatal (Mita) sem moeda cunhada"
+    },
+    "landmark": {
+      "namePt": "Fortaleza de Sacsayhuamán em Cusco e Machu Picchu",
+      "descriptionPt": "Colossais muralhas em zigue-zague com blocos megalíticos de calcário de mais de 100 toneladas encaixados com precisão milimétrica acima de Cusco.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Machu_Picchu%2C_Peru.jpg/800px-Machu_Picchu%2C_Peru.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Inca?",
+        "optionsPt": [
+          "Baseava seu transporte terrestre em carruagens puxadas por cavalos e rodas de ferro.",
+          "Ficava localizado na Península de Yucatán, no México.",
+          "Utilizava papel impresso para contabilidade.",
+          "Chamado em quíchua de \"Tawantinsuyo\" (\"As Quatro Regiões Unidas\"), foi o maior império da América pré-colombiana, interligado por cerca de 40.000 km de estradas pavimentadas nos Andes (Qhapaq Ñan)."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Como se chamava o sofisticado sistema inca de cordões de lã ou algodão coloridos com nós posicionais usado para registrar censos, estoques e tributos?",
+        "optionsPt": [
+          "Quipu (Khipu)",
+          "Ábaco de bronze",
+          "Papiro hierático",
+          "Códice de casca"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual governante (Sapa Inca) transformou a partir de 1438 o pequeno reino de Cusco no grandioso Império Tawantinsuyo e ordenou a construção de Machu Picchu?",
+        "optionsPt": [
+          "Pachacuti Inca Yupanqui",
+          "Moctezuma II",
+          "Pacal, o Grande",
+          "Lautaro"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "imperio-asteca",
+    "namePt": "Império Asteca",
+    "aliases": [
+      "Tríplice Aliança Mexica",
+      "Império Mexica",
+      "Imperio Asteca"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1428,
+    "endYear": 1521,
+    "difficulty": "facil",
+    "centroid": [
+      19.1039,
+      -99.0884
+    ],
+    "capital": "Tenochtitlán",
+    "capitalCoords": [
+      19.4342,
+      -99.1314
+    ],
+    "distractorPoints": [
+      [
+        16.5878,
+        -95.3571
+      ],
+      [
+        21.2646,
+        -102.1429
+      ],
+      [
+        18.4585,
+        -102.1429
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-asteca.svg",
+    "emblemPath": "/emblems/historical/imperio-asteca.svg",
+    "emblemDescription": "Águia real mexica sobre o cacto florido (tenochtli) na ilhota do Lago Texcoco em ouro e turquesa.",
+    "fallbackColors": [
+      "#0f766e",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "MEX"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-asteca.geo.json",
+    "historicalRivals": [
+      "Confederação de Tlaxcala",
+      "Império Purépecha (Tarasco)",
+      "Conquistadores Espanhóis"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Hegemonia Imperial Tributária da Tríplice Aliança (Huey Tlatoani)",
+      "currencyPt": "Sementes de cacau, mantas de algodão (quachtli) e canudos de pó de ouro"
+    },
+    "landmark": {
+      "namePt": "Templo Mayor de México-Tenochtitlán",
+      "descriptionPt": "Grande pirâmide dupla dedicada a Huitzilopochtli e Tlaloc no centro da metrópole lacustre construída sobre ilhas e pontes-calçadas no Lago Texcoco.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Templo_Mayor_Mexico_City.jpg/800px-Templo_Mayor_Mexico_City.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Asteca?",
+        "optionsPt": [
+          "Ficava localizado na Cordilheira dos Andes, no Peru.",
+          "Fundia espadas e armaduras pesadas de aço temperado.",
+          "Não cobrava tributos de cidades vizinhas.",
+          "Nascido da Tríplice Aliança entre Tenochtitlán, Texcoco e Tlacopan, tinha em Tenochtitlán uma metrópole lacustre de cerca de 200.000 habitantes (maior que quase todas as cidades europeias de 1519) abastecida por aquedutos e ilhas agrícolas (chinampas)."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Qual produto agrícola valiosíssimo na Mesoamérica asteca servia simultaneamente como base de uma bebida nobre espumante (\"xocolatl\") e como moeda divisionária no comércio dos mercados?",
+        "optionsPt": [
+          "Sementes (amêndoas) de cacau",
+          "Grãos de café arábica",
+          "Canela do Ceilão",
+          "Pimenta-do-reino"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Como eram chamadas as engenhosas ilhas artificiais retangulares altamente férteis construídas pelos astecas sobre as águas rasas do Lago Texcoco para produzir múltiplas safras por ano?",
+        "optionsPt": [
+          "Chinampas (\"jardins flutuantes\")",
+          "Terraços de arroz",
+          "Barays",
+          "Pôlderes salgados"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "imperio-portugues",
+    "namePt": "Império Português",
+    "aliases": [
+      "Império Ultramarino Português",
+      "Ultramar Português",
+      "Imperio Portugues"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1415,
+    "endYear": 1999,
+    "difficulty": "facil",
+    "centroid": [
+      -12.5267,
+      -40.3853
+    ],
+    "capital": "Lisboa (e Rio de Janeiro, 1808–1821)",
+    "capitalCoords": [
+      38.7078,
+      -9.1366
+    ],
+    "distractorPoints": [
+      [
+        -24.5197,
+        34.7735
+      ],
+      [
+        -28.1707,
+        -51.6042
+      ],
+      [
+        11.1894,
+        -14.9769
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-portugues.svg",
+    "emblemPath": "/emblems/historical/imperio-portugues.svg",
+    "emblemDescription": "Escudo real branco com as cinco quinas azuis carregadas de besantes de prata, bordadura vermelha de castelos dourados e coroa real sobre a esfera armilar.",
+    "fallbackColors": [
+      "#f8fafc",
+      "#1d4ed8"
+    ],
+    "successorCountryIds": [
+      "PRT",
+      "BRA",
+      "AGO",
+      "MOZ",
+      "CPV",
+      "GNB",
+      "STP",
+      "TLS"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-portugues.geo.json",
+    "historicalRivals": [
+      "Império Otomano (no Índico)",
+      "Companhia Neerlandesa das Índias (VOC/WIC)",
+      "Império Espanhol (pré-Tordesilhas)",
+      "Sultanato de Omã"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Pluricontinental (Conselho Ultramarino e Vice-Reinos)",
+      "currencyPt": "Real português (Réis), Cruzado de ouro e Escudo"
+    },
+    "landmark": {
+      "namePt": "Mosteiro dos Jerónimos em Lisboa e Fortaleza de Goa / Ilha de Moçambique",
+      "descriptionPt": "Monumento manuelino financiado pelo imposto da pimenta da Carreira da Índia, onde repousa Vasco da Gama.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Torre_Bel%C3%A9m_April_2009-4a.jpg/800px-Torre_Bel%C3%A9m_April_2009-4a.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Português?",
+        "optionsPt": [
+          "Iniciado com a tomada de Ceuta em 1415 e encerrado com a transferência de Macau em 1999, foi o primeiro e o mais longevo dos impérios coloniais marítimos globais europeus, e o único a transferir sua capital régia para a América (Rio de Janeiro, em 1808).",
+          "Nunca estabeleceu entrepostos na Ásia nem no Japão.",
+          "Chegou à Índia navegando pelo Canal de Suez em 1498.",
+          "Encerrou todas as suas colônias em 1822."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual acordo diplomático assinado em junho de 1494 estabeleceu um meridiano a 370 léguas a oeste de Cabo Verde para dividir as zonas de navegação e conquista entre Portugal e Castela?",
+        "optionsPt": [
+          "Tratado de Methuen",
+          "Tratado de Badajoz",
+          "Paz de Utrecht",
+          "Tratado de Tordesilhas"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "Qual navegador português contornou o Cabo da Boa Esperança e desembarcou em Calecute em maio de 1498, abrindo pela primeira vez a rota marítima direta entre a Europa e a Índia?",
+        "optionsPt": [
+          "Pedro Álvares Cabral",
+          "Gil Eanes",
+          "Diogo Cão",
+          "Vasco da Gama"
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "imperio-espanhol",
+    "namePt": "Império Espanhol",
+    "aliases": [
+      "Monarquia Hispânica",
+      "Império Ultramarino Espanhol",
+      "Imperio Espanhol"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1492,
+    "endYear": 1898,
+    "difficulty": "facil",
+    "centroid": [
+      -7.2304,
+      -72.676
+    ],
+    "capital": "Madri",
+    "capitalCoords": [
+      40.4168,
+      -3.7038
+    ],
+    "distractorPoints": [
+      [
+        -54.6686,
+        -70.9631
+      ],
+      [
+        20.3444,
+        -98.8418
+      ],
+      [
+        -16.7694,
+        -62.2675
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-espanhol.svg",
+    "emblemPath": "/emblems/historical/imperio-espanhol.svg",
+    "emblemDescription": "A Cruz de Borgonha (aspa vermelha nodosa sobre campo branco) e o brasão real ladeado pelas Colunas de Hércules com o lema \"Plus Ultra\".",
+    "fallbackColors": [
+      "#ffffff",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "ESP",
+      "MEX",
+      "COL",
+      "PER",
+      "ARG",
+      "CHL",
+      "VEN",
+      "BOL",
+      "CUB",
+      "PHL"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-espanhol.geo.json",
+    "historicalRivals": [
+      "Império Britânico",
+      "Reino da França",
+      "Império Otomano",
+      "Províncias Unidas dos Países Baixos"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Polissinodal dividida em Vice-Reinos e Capitanias-Gerais",
+      "currencyPt": "Real de a Ocho (Peso de prata espanhol) e Escudo de ouro"
+    },
+    "landmark": {
+      "namePt": "Real Mosteiro de San Lorenzo de El Escorial e Fortaleza de Cartagena das Índias",
+      "descriptionPt": "Complexo palaciano austero de Filipe II perto de Madri e as muralhas colossais que protegiam a frota da prata no Caribe.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/El_Escorial_Spain.jpg/800px-El_Escorial_Spain.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Espanhol?",
+        "optionsPt": [
+          "Perdeu o México e o Peru já no século XVI.",
+          "Tinha Barcelona como sede permanente da Casa de Contratação das Índias.",
+          "Ficou célebre no século XVI pela frase \"o império onde o sol nunca se põe\", conectando as Américas, a Europa e as Filipinas (pelo Galeão de Manila) e fazendo da moeda \"Real de a Ocho\" a primeira divisa comercial global.",
+          "Nunca possuiu colônias na Ásia ou no Pacífico."
+        ],
+        "correctIndex": 2
+      },
+      "general": {
+        "questionPt": "Como se chamava a rota transpacífica anual (1565–1815) que ligava Acapulco (Nova Espanha/México) às Filipinas, trocando prata americana por porcelanas e sedas asiáticas?",
+        "optionsPt": [
+          "Expresso de Magalhães",
+          "Galeão de Manila (Nau da China)",
+          "Carreira de Bengala",
+          "Frota do Báltico"
+        ],
+        "correctIndex": 1
+      },
+      "history": {
+        "questionPt": "Quais eram os dois vice-reinos originais criados pela Coroa Espanhola nas Américas no século XVI (antes da criação de Nova Granada e Rio da Prata no século XVIII)?",
+        "optionsPt": [
+          "Vice-Reino de Yucatán e de Quito",
+          "Vice-Reino da Nova Espanha e Vice-Reino do Peru",
+          "Vice-Reino de Cuba e Vice-Reino da Patagônia",
+          "Vice-Reino do Chile e da Flórida"
+        ],
+        "correctIndex": 1
+      }
+    }
+  },
+  {
+    "id": "uniao-iberica",
+    "namePt": "União Ibérica",
+    "aliases": [
+      "Monarquia Católica sob os Filipes",
+      "Dinastia Filipina",
+      "Uniao Iberica"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1580,
+    "endYear": 1640,
+    "difficulty": "medio",
+    "centroid": [
+      40.2698,
+      -4.1837
+    ],
+    "capital": "Madri (e Lisboa como corte do Reino de Portugal)",
+    "capitalCoords": [
+      40.4168,
+      -3.7038
+    ],
+    "distractorPoints": [
+      [
+        39.8647,
+        4.2534
+      ],
+      [
+        37.1318,
+        -7.6539
+      ],
+      [
+        42.6597,
+        -7.6539
+      ]
+    ],
+    "flagPath": "/flags/historical/uniao-iberica.svg",
+    "emblemPath": "/emblems/historical/uniao-iberica.svg",
+    "emblemDescription": "Brasão real combinado dos Habsburgos espanhóis carregando no ponto de honra central o escudete das cinco quinas do Reino de Portugal.",
+    "fallbackColors": [
+      "#dc2626",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "ESP",
+      "PRT"
+    ],
+    "customGeoJsonPath": "/geo/historical/uniao-iberica.geo.json",
+    "historicalRivals": [
+      "República das Províncias Unidas (Países Baixos)",
+      "Reino da Inglaterra",
+      "Reino da França"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "União Dinástica Pessoal (\"Aeque Principaliter\") sob os Habsburgo",
+      "currencyPt": "Real português, Cruzado e Real / Escudo espanhol"
+    },
+    "landmark": {
+      "namePt": "Torreão Filipino do Paço da Ribeira e Mosteiro de Tomar",
+      "descriptionPt": "Convento de Cristo em Tomar, onde as Cortes de Tomar aclamaram Filipe II da Espanha como Filipe I de Portugal em abril de 1581.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Convento_de_Cristo_Tomar_Portugal.jpg/800px-Convento_de_Cristo_Tomar_Portugal.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a União Ibérica (1580–1640)?",
+        "optionsPt": [
+          "Durou de 1492 até 1822.",
+          "Resultou na vitória definitiva da Invencível Armada contra a Inglaterra em 1588.",
+          "Uniu as coroas de Portugal e da Espanha sob três reis Habsburgo (Filipe I/II, Filipe II/III e Filipe III/IV), facilitando na prática o avanço dos bandeirantes luso-brasileiros para oeste da linha de Tordesilhas.",
+          "Fundiu o português e o espanhol numa única língua oficial obrigatória no Brasil."
+        ],
+        "correctIndex": 2
+      },
+      "general": {
+        "questionPt": "Qual crise sucessória portuguesa abriu caminho para o início da União Ibérica em 1580?",
+        "optionsPt": [
+          "A abdicação de D. Pedro IV.",
+          "O desaparecimento do jovem rei D. Sebastião na Batalha de Alcácer-Quibir (1578), no Marrocos, sem deixar herdeiros diretos.",
+          "O Terremoto de Lisboa de 1755.",
+          "A transferência da corte para o Rio de Janeiro."
+        ],
+        "correctIndex": 1
+      },
+      "history": {
+        "questionPt": "Em 1º de dezembro de 1640, a Revolução da Restauração em Lisboa pôs fim à União Ibérica e aclamou qual nobre português como rei, inaugurando a Dinastia de Bragança?",
+        "optionsPt": [
+          "Marquês de Pombal",
+          "D. João IV (Duque de Bragança)",
+          "D. Manuel I",
+          "D. Afonso Henriques"
+        ],
+        "correctIndex": 1
+      }
+    }
+  },
+  {
+    "id": "republica-das-duas-nacoes",
+    "namePt": "República das Duas Nações",
+    "aliases": [
+      "Comunidade Polaco-Lituana",
+      "Polônia-Lituânia",
+      "Rzeczpospolita",
+      "Republica das Duas Nacoes"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1569,
+    "endYear": 1795,
+    "difficulty": "medio",
+    "centroid": [
+      52.0582,
+      25.8373
+    ],
+    "capital": "Cracóvia / Varsóvia",
+    "capitalCoords": [
+      52.2479,
+      21.0142
+    ],
+    "distractorPoints": [
+      [
+        48.1933,
+        33.5902
+      ],
+      [
+        57.0918,
+        27.6989
+      ],
+      [
+        52.236,
+        29.3699
+      ]
+    ],
+    "flagPath": "/flags/historical/republica-das-duas-nacoes.svg",
+    "emblemPath": "/emblems/historical/republica-das-duas-nacoes.svg",
+    "emblemDescription": "Escudo esquartelado alternando a Águia Branca coroada do Reino da Polônia e o cavaleiro armado Vytis (Pahonia) do Grão-Ducado da Lituânia.",
+    "fallbackColors": [
+      "#dc2626",
+      "#ffffff"
+    ],
+    "successorCountryIds": [
+      "POL",
+      "LTU",
+      "BLR",
+      "UKR",
+      "LVA"
+    ],
+    "customGeoJsonPath": "/geo/historical/republica-das-duas-nacoes.geo.json",
+    "historicalRivals": [
+      "Czarado e Império Russo",
+      "Império Sueco",
+      "Império Otomano",
+      "Reino da Prússia"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Eletiva Parlamentar Aristocrática (\"Democracia dos Nobres\" / Sejm)",
+      "currencyPt": "Złoty polonês, Grosz de prata e Ducado de ouro"
+    },
+    "landmark": {
+      "namePt": "Castelo Real de Varsóvia e Castelo de Wawel",
+      "descriptionPt": "Sede do parlamento (Sejm) onde foi aprovada a pioneira Constituição de 3 de Maio de 1791, a primeira constituição moderna codificada da Europa.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Royal_Castle_Warsaw_Poland.jpg/800px-Royal_Castle_Warsaw_Poland.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a República das Duas Nações (Polônia-Lituânia)?",
+        "optionsPt": [
+          "Criada pela União de Lublin em 1569, foi um dos maiores e mais populosos Estados da Europa dos séculos XVI e XVII, célebre pela tolerância religiosa, monarquia eletiva e pela cavalaria de elite dos Hussardos Alados.",
+          "Era uma ditadura absolutista sem parlamento.",
+          "Ficava localizada nos Balcãs meridionais.",
+          "Nunca entrou em conflito com a Suécia ou o Império Otomano."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual famosa unidade de cavalaria pesada polaco-lituana usava grandes armações de penas nas costas e protagonizou a carga decisiva que salvou Viena do cerco otomano em 1683 sob o rei João III Sobieski?",
+        "optionsPt": [
+          "Cossacos do Don",
+          "Lansquenetes suíços",
+          "Dragões da Baviera",
+          "Hussardos Alados (Husaria)"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "Como a República das Duas Nações desapareceu do mapa europeu entre 1772 e 1795 (só renascendo como Polônia e Lituânia em 1918)?",
+        "optionsPt": [
+          "Uniu-se voluntariamente ao Reino da Dinamarca.",
+          "Foi comprada pela França.",
+          "Transformou-se no Império Bizantino.",
+          "Por meio das três Partilhas da Polônia realizadas conjuntamente por seus três vizinhos absolutistas: Rússia, Prússia e Áustria."
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "imperio-mogol",
+    "namePt": "Império Mogol",
+    "aliases": [
+      "Império Mughal",
+      "Gurkani",
+      "Imperio Mogol"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1526,
+    "endYear": 1857,
+    "difficulty": "medio",
+    "centroid": [
+      24.8979,
+      76.7459
+    ],
+    "capital": "Agra / Fatehpur Sikri / Délhi",
+    "capitalCoords": [
+      27.1795,
+      78.0211
+    ],
+    "distractorPoints": [
+      [
+        10.5746,
+        92.479
+      ],
+      [
+        13.7857,
+        74.7143
+      ],
+      [
+        34.8571,
+        65.9458
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-mogol.svg",
+    "emblemPath": "/emblems/historical/imperio-mogol.svg",
+    "emblemDescription": "Estandarte imperial verde-musgo (Alam) estampando um leão dourado reclinado diante do sol radiante nascente.",
+    "fallbackColors": [
+      "#15803d",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "IND",
+      "PAK",
+      "BGD",
+      "AFG"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-mogol.geo.json",
+    "historicalRivals": [
+      "Império Maratha",
+      "Império Safávida",
+      "Confederação Sikh",
+      "Companhia Britânica das Índias Orientais"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Islâmica Indo-Persa (Padishah e sistema Mansabdari)",
+      "currencyPt": "Rupia de prata mogol e Mohur de ouro"
+    },
+    "landmark": {
+      "namePt": "Forte Vermelho de Délhi e Taj Mahal em Agra",
+      "descriptionPt": "Monumentais palácios e mausoléus em arenito vermelho e mármore branco erguidos no século XVII sob o imperador Shah Jahan.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/800px-Taj_Mahal_%28Edited%29.jpeg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Mogol?",
+        "optionsPt": [
+          "Fundado em 1526 por Babur (descendente de Tamerlão e Gengis Khan), governou grande parte do subcontinente indiano e chegou a responder por cerca de um quarto do PIB manufatureiro mundial no século XVII.",
+          "É o mesmo Estado que o Império Mongol das estepes de Ulaanbaatar.",
+          "Nunca construiu monumentos em Agra ou Délhi.",
+          "Durou apenas vinte anos."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual imperador mogol do século XVI (neto de Babur) ficou célebre por abolir impostos discriminatórios, promover debates inter-religiosos em Fatehpur Sikri e consolidar a administração imperial?",
+        "optionsPt": [
+          "Aurangzeb",
+          "Tipu Sultan",
+          "Ranjit Singh",
+          "Akbar, o Grande"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "Em memória de quem o quinto imperador mogol Shah Jahan mandou erguer o Taj Mahal em Agra a partir de 1632?",
+        "optionsPt": [
+          "De sua filha Jahanara",
+          "Do conquistador Alexandre",
+          "De um embaixador veneziano",
+          "De sua esposa favorita, a imperatriz Mumtaz Mahal"
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "xogunato-tokugawa",
+    "namePt": "Xogunato Tokugawa",
+    "aliases": [
+      "Período Edo",
+      "Bakufu de Edo"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1603,
+    "endYear": 1868,
+    "difficulty": "medio",
+    "centroid": [
+      37.5397,
+      137.7484
+    ],
+    "capital": "Edo (atual Tóquio)",
+    "capitalCoords": [
+      35.6852,
+      139.7528
+    ],
+    "distractorPoints": [
+      [
+        44.9262,
+        142.3966
+      ],
+      [
+        31.4305,
+        130.2748
+      ],
+      [
+        40.3595,
+        140.4078
+      ]
+    ],
+    "flagPath": "/flags/historical/xogunato-tokugawa.svg",
+    "emblemPath": "/emblems/historical/xogunato-tokugawa.svg",
+    "emblemDescription": "O emblema familiar (Mon) Mitsuba Aoi: três folhas estilizadas de malva-rosa (hollyhock) apontando para o centro dentro de um anel circular.",
+    "fallbackColors": [
+      "#f8fafc",
+      "#1e293b"
+    ],
+    "successorCountryIds": [
+      "JPN"
+    ],
+    "customGeoJsonPath": "/geo/historical/xogunato-tokugawa.geo.json",
+    "historicalRivals": [
+      "Clãs Ocidentais de Satsuma e Choshu (no Bakumatsu)",
+      "Esquadra Negra Estrangeira (Pressão por abertura)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Regime Feudal Militar Centralizado (Bakufu / Xogum e Daimiôs, com o Imperador em Quioto)",
+      "currencyPt": "Koban de ouro, Ichibuban de prata e Mon de cobre (sistema Tokugawa)"
+    },
+    "landmark": {
+      "namePt": "Castelo de Edo, Castelo de Himeji e Santuário Nikko Tosho-gu",
+      "descriptionPt": "A Fortaleza da Garça Branca de Himeji e o santuário dourado de Nikko dedicado ao fundador Tokugawa Ieyasu.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Himeji_Castle_The_Keep_Towers.jpg/800px-Himeji_Castle_The_Keep_Towers.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Xogunato Tokugawa (Período Edo)?",
+        "optionsPt": [
+          "Transferiu o governo militar para a Coreia.",
+          "Aboliu completamente a classe dos samurais em 1603.",
+          "Permitia comércio livre ilimitado em todos os portos com todas as potências europeias.",
+          "Garantiu mais de 260 anos de paz interna no Japão, florescimento urbano (Edo ultrapassou 1 milhão de habitantes, teatro Kabuki e gravuras Ukiyo-e) e controle estrito do comércio externo pela política do Sakoku."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Durante os séculos da política de isolamento (\"Sakoku\"), qual foi a única nação europeia autorizada a manter um pequeno entreposto comercial vigiado na ilha artificial de Dejima, em Nagasaki?",
+        "optionsPt": [
+          "Países Baixos (Companhia Neerlandesa das Índias Orientais)",
+          "Rússia",
+          "Itália",
+          "Suécia"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual vitória militar decisiva em outubro de 1600 abriu caminho para Tokugawa Ieyasu unificar o poder no Japão e receber o título de Xogum em 1603?",
+        "optionsPt": [
+          "Batalha de Sekigahara",
+          "Batalha de Tsushima",
+          "Cerco de Port Arthur",
+          "Guerra de Genpei"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "republica-das-provincias-unidas",
+    "namePt": "República das Sete Províncias Unidas",
+    "aliases": [
+      "Províncias Unidas dos Países Baixos",
+      "República Neerlandesa",
+      "Império Neerlandês",
+      "Republica das Sete Provincias Unidas"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1581,
+    "endYear": 1795,
+    "difficulty": "medio",
+    "centroid": [
+      52.2618,
+      5.58
+    ],
+    "capital": "Haia (sede dos Estados Gerais) / Amsterdã",
+    "capitalCoords": [
+      52.0799,
+      4.3113
+    ],
+    "distractorPoints": [
+      [
+        53.0574,
+        6.6629
+      ],
+      [
+        51.5198,
+        6.1275
+      ],
+      [
+        53.1305,
+        4.8366
+      ]
+    ],
+    "flagPath": "/flags/historical/republica-das-provincias-unidas.svg",
+    "emblemPath": "/emblems/historical/republica-das-provincias-unidas.svg",
+    "emblemDescription": "O Leão da Generalidade dourado coroado sobre campo vermelho empunhando uma espada e um feixe de sete flechas (as sete províncias unidas).",
+    "fallbackColors": [
+      "#f97316",
+      "#3b82f6"
+    ],
+    "successorCountryIds": [
+      "NLD"
+    ],
+    "customGeoJsonPath": "/geo/historical/republica-das-provincias-unidas.geo.json",
+    "historicalRivals": [
+      "Império Espanhol (Guerra dos Oitenta Anos)",
+      "Reino da Inglaterra (Guerras Anglo-Neerlandesas)",
+      "Reino da França de Luís XIV"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Confederada Mercantil (Estados Gerais e Stadhouder)",
+      "currencyPt": "Florim neerlandês (Gulden) e Ducado de comércio"
+    },
+    "landmark": {
+      "namePt": "Binnenhof em Haia e Antiga Bolsa e Canais de Amsterdã",
+      "descriptionPt": "Complexo parlamentar à beira do lago Hofvijver em Haia e os canais concêntricos do Século de Ouro Neerlandês em Amsterdã.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Binnenhof_The_Hague_Netherlands.jpg/800px-Binnenhof_The_Hague_Netherlands.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a República das Sete Províncias Unidas?",
+        "optionsPt": [
+          "Protagonizou o \"Século de Ouro Neerlandês\" (século XVII), criando a primeira bolsa de valores moderna e a primeira empresa de capital aberto do mundo (a VOC), além de abrigar Rembrandt, Vermeer e Spinoza.",
+          "Era uma monarquia absoluta católica subordinada a Madri.",
+          "Não possuía marinha mercante.",
+          "Nunca atuou no Nordeste do Brasil nem na Ásia."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual bandeira histórica tricolor (laranja, branco e azul-claro) inspirada em Guilherme, o Taciturno, de Orange foi o primeiro pavilhão naval da República Neerlandesa?",
+        "optionsPt": [
+          "Dannebrog",
+          "Oriflama",
+          "Tricolor Cisalpina",
+          "Prinsenvlag (\"Bandeira do Príncipe\")"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "Entre 1630 e 1654, a Companhia Neerlandesa das Índias Ocidentais (WIC), ligada às Províncias Unidas, administrou a chamada \"Nova Holanda\" com capital em Mauritsstad, correspondente a qual cidade brasileira?",
+        "optionsPt": [
+          "Salvador",
+          "Porto Alegre",
+          "Belém",
+          "Recife (Pernambuco)"
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "imperio-austro-hungaro",
+    "namePt": "Império Austro-Húngaro",
+    "aliases": [
+      "Áustria-Hungria",
+      "Monarquia Dual",
+      "Império dos Habsburgos",
+      "Imperio Austro-Hungaro"
+    ],
+    "era": "Século XIX",
+    "startYear": 1867,
+    "endYear": 1918,
+    "difficulty": "facil",
+    "centroid": [
+      47.3715,
+      19.1589
+    ],
+    "capital": "Viena e Budapeste",
+    "capitalCoords": [
+      48.2082,
+      16.3738
+    ],
+    "distractorPoints": [
+      [
+        45.1197,
+        25.6059
+      ],
+      [
+        50.1883,
+        24.3
+      ],
+      [
+        43.6628,
+        19.0614
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-austro-hungaro.svg",
+    "emblemPath": "/emblems/historical/imperio-austro-hungaro.svg",
+    "emblemDescription": "Duplo brasão unido das terras austríacas (águia bicéfala dos Habsburgo) e das terras da Coroa de Santo Estêvão da Hungria sob o lema \"Indivisibiliter ac Inseparabiliter\".",
+    "fallbackColors": [
+      "#dc2626",
+      "#15803d"
+    ],
+    "successorCountryIds": [
+      "AUT",
+      "HUN",
+      "CZE",
+      "SVK",
+      "SVN",
+      "HRV",
+      "BIH",
+      "ROU",
+      "POL",
+      "UKR",
+      "ITA"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-austro-hungaro.geo.json",
+    "historicalRivals": [
+      "Império Russo",
+      "Reino da Sérvia",
+      "Reino da Itália",
+      "Reino da Prússia (até 1866)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Constitucional Dual (Imperador da Áustria e Rei Apostólico da Hungria)",
+      "currencyPt": "Florim austro-húngaro (até 1892) e Coroa austro-húngara (Krone / Korona)"
+    },
+    "landmark": {
+      "namePt": "Avenida Ringstraße de Viena e Parlamento de Budapeste",
+      "descriptionPt": "Conjunto monumental imperial das duas capitais gêmeas banhadas pelo rio Danúbio no auge cultural da Belle Époque centro-europeia.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Schloss_Sch%C3%B6nbrunn_Wien_2014.jpg/800px-Schloss_Sch%C3%B6nbrunn_Wien_2014.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Austro-Húngaro?",
+        "optionsPt": [
+          "Era um Estado étnica e linguisticamente homogêneo onde só se falava alemão.",
+          "Não possuía saída para o Mar Adriático (como Trieste e Pula).",
+          "Sobreviveu intacto até 1945.",
+          "Criado pelo Compromisso (Ausgleich) de 1867, era um Estado multinacional com duas capitais (Viena e Budapeste), dois parlamentos e notas bancárias impressas em mais de oito idiomas."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Qual longevo monarca da Casa de Habsburgo-Lorena reinou por 68 anos (1848–1916), personificando toda a história da Monarquia Dual Austro-Húngara ao lado da Imperatriz Elisabeth (\"Sissi\")?",
+        "optionsPt": [
+          "Francisco José I",
+          "Fernando I",
+          "Maximiliano do México",
+          "José II"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Quais dois tratados de paz assinados após a Primeira Guerra Mundial (em 1919 e 1920) formalizaram a partilha territorial da Áustria e da Hungria entre novos e vizinhos Estados nacionais?",
+        "optionsPt": [
+          "Tratados de Saint-Germain-en-Laye e de Trianon",
+          "Tratados de Brest-Litovsk e Locarno",
+          "Paz de Praga e Viena",
+          "Acordos de Munique"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "imperio-alemao",
+    "namePt": "Império Alemão",
+    "aliases": [
+      "Segundo Reich",
+      "Deutsches Kaiserreich",
+      "Imperio Alemao"
+    ],
+    "era": "Século XIX",
+    "startYear": 1871,
+    "endYear": 1918,
+    "difficulty": "facil",
+    "centroid": [
+      51.6124,
+      13.8142
+    ],
+    "capital": "Berlim",
+    "capitalCoords": [
+      52.5186,
+      13.3761
+    ],
+    "distractorPoints": [
+      [
+        47.6999,
+        6.2202
+      ],
+      [
+        55.0193,
+        22.3688
+      ],
+      [
+        50.6911,
+        20.4652
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-alemao.svg",
+    "emblemPath": "/emblems/historical/imperio-alemao.svg",
+    "emblemDescription": "A Águia Imperial Negra (Reichsadler) encimada pela coroa do Kaiser e trazendo no peito o escudo da águia prussiana e dos Hohenzollern.",
+    "fallbackColors": [
+      "#111827",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "DEU",
+      "POL",
+      "FRA",
+      "RUS",
+      "DNK",
+      "LTU"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-alemao.geo.json",
+    "historicalRivals": [
+      "Terceira República Francesa",
+      "Império Britânico",
+      "Império Russo"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Federal Constitucional liderada pelo Kaiser e pelo Chanceler (Reichstag)",
+      "currencyPt": "Marco de ouro imperial (Goldmark)"
+    },
+    "landmark": {
+      "namePt": "Edifício do Reichstag e Catedral de Berlim",
+      "descriptionPt": "Sede parlamentar inaugurada em 1894 em Berlim após a unificação que transformou a Alemanha na maior potência industrial e científica da Europa continental.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Reichstag_building_Berlin_view_from_west_before_sunset.jpg/800px-Reichstag_building_Berlin_view_from_west_before_sunset.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Alemão (1871–1918)?",
+        "optionsPt": [
+          "Incluía a Áustria e Viena dentro de suas fronteiras.",
+          "Era uma república parlamentar sem monarcas regionais.",
+          "Usava a bandeira preta-vermelha-dourada atual como bandeira oficial.",
+          "Unificou 25 estados germânicos (reinos como Prússia, Baviera, Saxônia e Württemberg, grão-ducados e cidades livres), implantou sob Bismarck o primeiro sistema moderno de previdência social do mundo e liderou os prêmios Nobel científicos da época."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "De onde vieram as três cores (preto, branco e vermelho) da bandeira adotada pelo Império Alemão em 1871?",
+        "optionsPt": [
+          "Da combinação do preto e branco do Reino da Prússia com o vermelho e branco das antigas cidades comerciais da Liga Hanseática.",
+          "Das cores da Casa de Saboia.",
+          "Da bandeira do Sacro Império Romano.",
+          "Do brasão da Baviera."
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Em qual inesperado local simbólico foi proclamada a fundação do Império Alemão em 18 de janeiro de 1871, coroando Guilherme I como Kaiser após a Guerra Franco-Prussiana?",
+        "optionsPt": [
+          "Na Galeria dos Espelhos do Palácio de Versalhes, nos arredores de Paris.",
+          "Na Catedral de Colônia.",
+          "No Castelo de Schönbrunn, em Viena.",
+          "Na Prefeitura de Frankfurt."
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "reino-da-prussia",
+    "namePt": "Reino da Prússia",
+    "aliases": [
+      "Prússia",
+      "Königreich Preußen",
+      "Prussia",
+      "Reino da Prussia"
+    ],
+    "era": "Século XIX",
+    "startYear": 1701,
+    "endYear": 1918,
+    "difficulty": "medio",
+    "centroid": [
+      52.2712,
+      15.0099
+    ],
+    "capital": "Berlim (e coroação em Königsberg)",
+    "capitalCoords": [
+      52.517,
+      13.3889
+    ],
+    "distractorPoints": [
+      [
+        55.0193,
+        22.3688
+      ],
+      [
+        50.5196,
+        20.4652
+      ],
+      [
+        50.4434,
+        7.1675
+      ]
+    ],
+    "flagPath": "/flags/historical/reino-da-prussia.svg",
+    "emblemPath": "/emblems/historical/reino-da-prussia.svg",
+    "emblemDescription": "Águia Negra da Prússia coroada segurando o cetro real e o orbe azul sobre fundo branco, com o monograma \"FR\" (Fredericus Rex) no peito.",
+    "fallbackColors": [
+      "#111827",
+      "#ffffff"
+    ],
+    "successorCountryIds": [
+      "DEU",
+      "POL",
+      "RUS",
+      "LTU"
+    ],
+    "customGeoJsonPath": "/geo/historical/reino-da-prussia.geo.json",
+    "historicalRivals": [
+      "Império Austríaco",
+      "França Napoleônica e Segundo Império Francês",
+      "Império Russo (Guerra dos Sete Anos)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Dinástica Hohenzollern (Absolutismo Esclarecido e Constitucionalismo após 1848)",
+      "currencyPt": "Táler prussiano de prata (Vereinstaler) e Marco"
+    },
+    "landmark": {
+      "namePt": "Palácio de Sanssouci em Potsdam",
+      "descriptionPt": "Palácio rococó rodeado de terraços de vinhedos construído por Frederico II, o Grande, nos arredores de Berlim.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sanssouci_Palace_Potsdam_Germany.jpg/800px-Sanssouci_Palace_Potsdam_Germany.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Reino da Prússia?",
+        "optionsPt": [
+          "Nunca participou da derrota de Napoleão em Waterloo (1815).",
+          "Célebre pela disciplina militar, burocracia eficiente e ensino primário público obrigatório pioneiro, estendia-se do Reno até Königsberg no Báltico e liderou sob Bismarck as três guerras de unificação alemã (1864–1871).",
+          "Ficava localizado no sul dos Alpes, correspondendo à atual Baviera e Áustria.",
+          "Era governado pela Casa de Habsburgo."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Qual célebre rei filósofo e estrategista militar transformou a Prússia em uma das cinco grandes potências europeias no século XVIII, tocava flauta e correspondia-se com Voltaire?",
+        "optionsPt": [
+          "Carlos V",
+          "Gustavo Adolfo",
+          "Frederico II, o Grande",
+          "Luís XIV"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "A qual cidade atual corresponde a histórica cidade portuária de Königsberg, capital original da Prússia Oriental onde os primeiros reis prussianos eram coroados e onde viveu o filósofo Immanuel Kant?",
+        "optionsPt": [
+          "Berna (Suíça)",
+          "Riga (Letônia)",
+          "Kaliningrado (exclave da Rússia)",
+          "Munique (Alemanha)"
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "imperio-do-brasil",
+    "namePt": "Império do Brasil",
+    "aliases": [
+      "Brasil Império",
+      "Brasil Imperial",
+      "Imperio do Brasil"
+    ],
+    "era": "Século XIX",
+    "startYear": 1822,
+    "endYear": 1889,
+    "difficulty": "facil",
+    "centroid": [
+      -10.6808,
+      -52.7118
+    ],
+    "capital": "Rio de Janeiro",
+    "capitalCoords": [
+      -22.9068,
+      -43.1729
+    ],
+    "distractorPoints": [
+      [
+        -0.3141,
+        -66.5153
+      ],
+      [
+        -5.8855,
+        -45.3764
+      ],
+      [
+        -17.0281,
+        -55.9458
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-do-brasil.svg",
+    "emblemPath": "/emblems/historical/imperio-do-brasil.svg",
+    "emblemDescription": "Escudo verde com a esfera armilar dourada sobre a Cruz da Ordem de Cristo cercada por 19 (depois 20) estrelas prateadas das províncias, coroa imperial diamantina e ramos de café e tabaco.",
+    "fallbackColors": [
+      "#15803d",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "BRA",
+      "URY"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-do-brasil.geo.json",
+    "historicalRivals": [
+      "Províncias Unidas do Rio da Prata (Guerra da Cisplatina)",
+      "Governo de Rosas / Oribe",
+      "Paraguai de Solano López (Guerra da Tríplice Aliança)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Constitucional Parlamentarista com quatro Poderes (incluindo o Poder Moderador)",
+      "currencyPt": "Réis / Mil-réis imperial (Rs$)"
+    },
+    "landmark": {
+      "namePt": "Paço de São Cristóvão (Quinta da Boa Vista) e Museu Imperial de Petrópolis",
+      "descriptionPt": "Residências da família imperial de D. Pedro I e D. Pedro II no Rio de Janeiro e na cidade serrana fluminense.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Museu_Imperial_Petropolis_Brasil.jpg/800px-Museu_Imperial_Petropolis_Brasil.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império do Brasil?",
+        "optionsPt": [
+          "Tinha Salvador como capital imperial em 1889.",
+          "Já incluía o território do atual estado do Acre desde 1822 (que na verdade só foi incorporado da Bolívia em 1903, na República).",
+          "Nunca adotou o parlamentarismo.",
+          "Foi a única monarquia constitucional duradoura e estável da América do Sul independente no século XIX, mantendo a unidade territorial das províncias sob D. Pedro I e os 49 anos de reinado efetivo de D. Pedro II."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "O que simbolizavam os dois ramos vegetais entrelaçados na base do brasão e da bandeira do Império do Brasil?",
+        "optionsPt": [
+          "Um ramo de café frutificado e um ramo de tabaco (fumo) florido, pilares da economia agroexportadora imperial.",
+          "Trigo e oliveira mediterrâneos.",
+          "Pau-brasil e araucária.",
+          "Cacau e seringueira."
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual lei assinada pela Princesa Regente Dona Isabel em 13 de maio de 1888 extinguiu legalmente a escravidão no Império do Brasil, dezoito meses antes da Proclamação da República em 15 de novembro de 1889?",
+        "optionsPt": [
+          "Lei Áurea",
+          "Lei do Ventre Livre",
+          "Lei Eusébio de Queirós",
+          "Ato Adicional de 1834"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "gra-colombia",
+    "namePt": "Grã-Colômbia",
+    "aliases": [
+      "República da Colômbia (1819–1831)",
+      "Grande Colômbia",
+      "Gra-Colombia"
+    ],
+    "era": "Século XIX",
+    "startYear": 1819,
+    "endYear": 1831,
+    "difficulty": "medio",
+    "centroid": [
+      4.7253,
+      -71.2656
+    ],
+    "capital": "Bogotá (proclamada inicialmente em Angostura / Cúcuta)",
+    "capitalCoords": [
+      4.5981,
+      -74.0758
+    ],
+    "distractorPoints": [
+      [
+        -0.415,
+        -91.6186
+      ],
+      [
+        9.9447,
+        -63.1413
+      ],
+      [
+        -2.9625,
+        -80.2199
+      ]
+    ],
+    "flagPath": "/flags/historical/gra-colombia.svg",
+    "emblemPath": "/emblems/historical/gra-colombia.svg",
+    "emblemDescription": "Duas cornucópias da abundância envolvendo o feixe republicano (fasces) com lanças, arco e flechas e estrelas representativas dos departamentos.",
+    "fallbackColors": [
+      "#facc15",
+      "#1d4ed8"
+    ],
+    "successorCountryIds": [
+      "COL",
+      "VEN",
+      "ECU",
+      "PAN"
+    ],
+    "customGeoJsonPath": "/geo/historical/gra-colombia.geo.json",
+    "historicalRivals": [
+      "Império Espanhol (guerras de independência)",
+      "República do Peru (Guerra Grã-Colombo-Peruana de 1828–1829)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Presidencialista Unitária (Constituição de Cúcuta)",
+      "currencyPt": "Peso colombiano de prata e Escudo de ouro"
+    },
+    "landmark": {
+      "namePt": "Templo Histórico de Villa del Rosario de Cúcuta e Quinta de Bolívar",
+      "descriptionPt": "Igreja neoclássica na fronteira onde o Congresso de 1821 redigiu a Constituição da Grã-Colômbia sob Simón Bolívar e Francisco de Paula Santander.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Templo_Historico_Cucuta_Colombia.jpg/800px-Templo_Historico_Cucuta_Colombia.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a Grã-Colômbia?",
+        "optionsPt": [
+          "Dissolveu-se apenas na década de 1920.",
+          "Idealizada por Simón Bolívar no Congresso de Angostura (1819), uniu os atuais territórios da Colômbia, Venezuela, Equador e Panamá, legando a três deles suas bandeiras modernas amarela, azul e vermelha.",
+          "Englobava também a Argentina, o Chile e o Uruguai.",
+          "Era uma monarquia governada por um príncipe francês."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Por que os historiadores usam o termo \"Grã-Colômbia\", embora o país se chamasse oficialmente apenas \"República da Colômbia\" entre 1819 e 1831?",
+        "optionsPt": [
+          "Porque sua capital ficava na ilha de Granada.",
+          "Por ser maior que o Império do Brasil.",
+          "Para distingui-la historicamente da atual República da Colômbia (que readotou esse nome em 1863 após chamar-se Nova Granada).",
+          "Por exigência da Coroa Britânica."
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Quais tensões políticas internas levaram à fragmentação da Grã-Colômbia em 1830–1831, poucos meses antes da morte de Simón Bolívar?",
+        "optionsPt": [
+          "A mudança da capital para Havana.",
+          "A descoberta do Canal de Suez.",
+          "O choque entre o projeto centralista de Bolívar e os movimentos autonomistas/federalistas regionais liderados por José Antonio Páez (Venezuela) e Juan José Flores (Equador).",
+          "Uma invasão vitoriosa de tropas russas."
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "dinastia-qing",
+    "namePt": "Dinastia Qing",
+    "aliases": [
+      "Império do Grande Qing",
+      "Dinastia Manchu"
+    ],
+    "era": "Século XIX",
+    "startYear": 1644,
+    "endYear": 1912,
+    "difficulty": "medio",
+    "centroid": [
+      39.2832,
+      105.2528
+    ],
+    "capital": "Pequim",
+    "capitalCoords": [
+      39.9163,
+      116.3972
+    ],
+    "distractorPoints": [
+      [
+        34.5317,
+        82.3429
+      ],
+      [
+        54.9505,
+        137.9935
+      ],
+      [
+        18.4925,
+        108.9759
+      ]
+    ],
+    "flagPath": "/flags/historical/dinastia-qing.svg",
+    "emblemPath": "/emblems/historical/dinastia-qing.svg",
+    "emblemDescription": "O Dragão Imperial Azul-Celeste de cinco garras perseguindo a pérola vermelha flamejante sobre o campo amarelo imperial.",
+    "fallbackColors": [
+      "#facc15",
+      "#1e3a8a"
+    ],
+    "successorCountryIds": [
+      "CHN",
+      "MNG",
+      "TWN",
+      "RUS"
+    ],
+    "customGeoJsonPath": "/geo/historical/dinastia-qing.geo.json",
+    "historicalRivals": [
+      "Império Britânico e França (Guerras do Ópio)",
+      "Império Japonês (Guerra Sino-Japonesa)",
+      "Império Russo",
+      "Rebelião Taiping"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Absolutista Manchu-Confucionista (Grande Conselho)",
+      "currencyPt": "Tael de prata (Liang), moedas de cobre Wen e Yuan do Dragão"
+    },
+    "landmark": {
+      "namePt": "Cidade Proibida e Palácio de Verão em Pequim",
+      "descriptionPt": "O maior complexo palaciano imperial antigo preservado do mundo, com 980 edifícios de telhados dourados no coração de Pequim.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Forbidden_City_Beijing_Shenwumen_Gate.jpg/800px-Forbidden_City_Beijing_Shenwumen_Gate.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a Dinastia Qing?",
+        "optionsPt": [
+          "Adotava uma bandeira inteiramente verde com lua branca.",
+          "Fundada pelos manchus da Manchúria, foi a última dinastia imperial da história milenar chinesa (1644–1912), duplicando o território em relação aos Ming e definindo grande parte das fronteiras modernas da China.",
+          "Foi a primeira dinastia da China, fundada em 2000 a.C.",
+          "Nunca entrou em conflito com potências ocidentais no século XIX."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Sob quais três imperadores longevos do século XVIII (\"Alta Era Qing\") o império atingiu seu ápice demográfico, econômico e territorial antes das crises do século XIX?",
+        "optionsPt": [
+          "Kublai, Temür e Toghon",
+          "Sun Yat-sen e Yuan Shikai",
+          "Kangxi, Yongzheng e Qianlong",
+          "Qin Shi Huang, Liu Bang e Wu"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Qual revolução republicana eclodida em outubro de 1911 (liderada intelectualmente por Sun Yat-sen) levou à abdicação do menino-imperador Puyi em fevereiro de 1912, encerrando mais de dois milênios de China Imperial?",
+        "optionsPt": [
+          "Rebelião de An Lushan",
+          "Incidente de Mukden",
+          "Revolução Xinhai",
+          "Levante dos Turbantes Amarelos"
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "imperio-britanico",
+    "namePt": "Império Britânico",
+    "aliases": [
+      "British Empire",
+      "Império Colonial Britânico",
+      "Imperio Britanico"
+    ],
+    "era": "Século XIX",
+    "startYear": 1583,
+    "endYear": 1997,
+    "difficulty": "facil",
+    "centroid": [
+      37.1479,
+      70.3073
+    ],
+    "capital": "Londres",
+    "capitalCoords": [
+      51.5072,
+      -0.1276
+    ],
+    "distractorPoints": [
+      [
+        67.6571,
+        -116.6214
+      ],
+      [
+        -31.0208,
+        136.2873
+      ],
+      [
+        67.6571,
+        -104.4316
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-britanico.svg",
+    "emblemPath": "/emblems/historical/imperio-britanico.svg",
+    "emblemDescription": "A bandeira Union Jack combinando as cruzes de São Jorge, Santo André e São Patrício e o Real Brasão coroado com o leão e o unicórnio.",
+    "fallbackColors": [
+      "#1e3a8a",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "GBR",
+      "CAN",
+      "AUS",
+      "NZL",
+      "IND",
+      "PAK",
+      "BGD",
+      "ZAF",
+      "EGY",
+      "NGA",
+      "KEN",
+      "SGP"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-britanico.geo.json",
+    "historicalRivals": [
+      "França Napoleônica",
+      "Império Russo (Grande Jogo)",
+      "Império Alemão",
+      "Potências do Eixo"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Parlamentarista com Domínios, Protetorados, Colônias da Coroa e o Raj Indiano",
+      "currencyPt": "Libra esterlina (£) em padrão-ouro e Rupia da Índia Britânica"
+    },
+    "landmark": {
+      "namePt": "Palácio de Westminster em Londres e Portal da Índia (Gateway of India) em Mumbai",
+      "descriptionPt": "Centro parlamentar da metrópole vitoriana e os monumentais edifícios indo-sarracenos e ferroviários da \"Joia da Coroa\" na Índia.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Gateway_of_India_Mumbai.jpg/800px-Gateway_of_India_Mumbai.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Britânico?",
+        "optionsPt": [
+          "Dissolveu-se completamente antes da Primeira Guerra Mundial.",
+          "Em seu apogeu territorial por volta de 1920, governou cerca de 35,5 milhões de km² (quase um quarto de todas as terras emersas do planeta), sendo o maior império em área total de toda a história humana.",
+          "Era um império puramente terrestre contíguo sem colônias além-mar.",
+          "Nunca controlou o Canadá nem a Austrália."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Qual possessão asiática era considerada a \"Joia da Coroa\" do Império Britânico, levando a Rainha Vitória a assumir o título adicional de Imperatriz desse território em 1876?",
+        "optionsPt": [
+          "Ceilão",
+          "Chipre",
+          "Índia Britânica (Raj Britânico)",
+          "Bornéu do Norte"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Qual vitória naval comandada pelo Almirante Horatio Nelson em outubro de 1805 garantiu à Marinha Real Britânica (Royal Navy) um século inteiro de supremacia oceânica incontestada (\"Pax Britannica\")?",
+        "optionsPt": [
+          "Batalha de Lepanto",
+          "Batalha de Salamina",
+          "Batalha de Trafalgar",
+          "Batalha da Jutlândia"
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "imperio-russo",
+    "namePt": "Império Russo",
+    "aliases": [
+      "Rússia Imperial",
+      "Rússia Czarista",
+      "Imperio Russo"
+    ],
+    "era": "Século XIX",
+    "startYear": 1721,
+    "endYear": 1917,
+    "difficulty": "facil",
+    "centroid": [
+      62.969,
+      81.9798
+    ],
+    "capital": "São Petersburgo (Petrogrado)",
+    "capitalCoords": [
+      59.9343,
+      30.3351
+    ],
+    "distractorPoints": [
+      [
+        65.5702,
+        165.8899
+      ],
+      [
+        71.6502,
+        92.747
+      ],
+      [
+        53.4103,
+        117.1279
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-russo.svg",
+    "emblemPath": "/emblems/historical/imperio-russo.svg",
+    "emblemDescription": "Águia Bicéfala Negra da dinastia Romanov encimada por três coroas imperiais de diamantes, segurando cetro e orbe e cercada pelos brasões de Moscou, Kiev, Kazan, Polônia e Finlândia.",
+    "fallbackColors": [
+      "#111827",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "RUS",
+      "UKR",
+      "BLR",
+      "FIN",
+      "POL",
+      "EST",
+      "LVA",
+      "LTU",
+      "GEO",
+      "KAZ",
+      "UZB"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-russo.geo.json",
+    "historicalRivals": [
+      "Império Otomano",
+      "França Napoleônica",
+      "Império Britânico",
+      "Império Japonês",
+      "Império Alemão"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Autocracia Czarista (com Duma Estatal após 1905)",
+      "currencyPt": "Rublo imperial russo de prata e ouro"
+    },
+    "landmark": {
+      "namePt": "Palácio de Inverno (Hermitage) em São Petersburgo",
+      "descriptionPt": "Suntuosa residência barroca verde-água e branca dos czares Romanov às margens do rio Neva, na capital imperial projetada por Pedro, o Grande.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Winter_Palace_Panorama_Saint_Petersburg.jpg/800px-Winter_Palace_Panorama_Saint_Petersburg.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Russo?",
+        "optionsPt": [
+          "Foi derrotado definitivamente por Napoleão Bonaparte no inverno de 1812.",
+          "Nunca vendeu o Alasca aos Estados Unidos.",
+          "Proclamado em 1721, estendeu-se em três continentes (incluindo Finlândia, parte da Polônia, Cáucaso, Ásia Central e o Alasca na América do Norte até 1867) com capital em São Petersburgo.",
+          "Teve Moscou como capital administrativa ininterrupta entre 1732 e 1917."
+        ],
+        "correctIndex": 2
+      },
+      "general": {
+        "questionPt": "Qual colossal obra ferroviária de mais de 9.200 km iniciada em 1891 pelo czar Alexandre III e concluída sob Nicolau II conectou Moscou e São Petersburgo a Vladivostok, no Oceano Pacífico?",
+        "optionsPt": [
+          "Linha Cairo-Cabo",
+          "Ferrovia Transiberiana",
+          "Expresso do Oriente",
+          "Ferrovia Transandina"
+        ],
+        "correctIndex": 1
+      },
+      "history": {
+        "questionPt": "Em 1861, qual importante reforma social o czar Alexandre II (\"o Libertador\") promulgou no Império Russo?",
+        "optionsPt": [
+          "A mudança da capital para Kiev.",
+          "A Emancipação dos Servos, libertando mais de 23 milhões de camponeses da servidão feudal.",
+          "A adoção do calendário gregoriano.",
+          "A proclamação da república parlamentar."
+        ],
+        "correctIndex": 1
+      }
+    }
+  },
+  {
+    "id": "imperio-coreano",
+    "namePt": "Império Coreano",
+    "aliases": [
+      "Grande Império Coreano",
+      "Daehan Jeguk",
+      "Imperio Coreano"
+    ],
+    "era": "Século XIX",
+    "startYear": 1897,
+    "endYear": 1910,
+    "difficulty": "dificil",
+    "centroid": [
+      38.4744,
+      127.4667
+    ],
+    "capital": "Hanseong (atual Seul)",
+    "capitalCoords": [
+      37.5658,
+      126.9751
+    ],
+    "distractorPoints": [
+      [
+        41.7575,
+        129.781
+      ],
+      [
+        33.2518,
+        126.2746
+      ],
+      [
+        40.517,
+        125.2527
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-coreano.svg",
+    "emblemPath": "/emblems/historical/imperio-coreano.svg",
+    "emblemDescription": "A Flor de Ameixeira Imperial (Ihwa) dourada de cinco pétalas, emblema dinástico da Casa de Yi proclamado pelo Imperador Gojong.",
+    "fallbackColors": [
+      "#ffffff",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "KOR",
+      "PRK"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-coreano.geo.json",
+    "historicalRivals": [
+      "Império Japonês",
+      "Pressões Imperiais na Guerra Russo-Japonesa"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Soberana (Reforma Gwangmu)",
+      "currencyPt": "Yang coreano e Won do Império Coreano"
+    },
+    "landmark": {
+      "namePt": "Palácio Deoksugung e Pavilhão Seokjojeon em Seul",
+      "descriptionPt": "Palácio imperial no centro de Seul de onde o Imperador Gojong proclamou o Império Coreano e construiu edifícios neoclássicos ocidentais ao lado de pavilhões tradicionais.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Deoksugung_Seokjojeon_Seoul.jpg/800px-Deoksugung_Seokjojeon_Seoul.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Coreano (1897–1910)?",
+        "optionsPt": [
+          "Abrangia apenas a metade sul da península.",
+          "Existiu no século XII durante as invasões mongóis.",
+          "Conquistou o arquipélago japonês em 1905.",
+          "Proclamado pelo rei Gojong de Joseon sob o nome \"Daehan Jeguk\" para afirmar a plena soberania da Coreia unificada e modernizar bondes, telégrafos e escolas, deu origem tanto ao nome nativo atual da Coreia do Sul (\"Daehan Minguk\") quanto à bandeira Taegeukgi."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Qual infraestrutura urbana pioneira na Ásia foi inaugurada em Hanseong (Seul) em 1899 durante a Reforma Gwangmu do Império Coreano (antes mesmo de Tóquio)?",
+        "optionsPt": [
+          "Uma rede pública urbana de bondes elétricos e iluminação elétrica palaciana.",
+          "Uma linha de metrô subterrâneo nuclear.",
+          "Uma ponte até o Japão.",
+          "Um aeroporto transpacífico."
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "O que pôs fim ao Império Coreano em agosto de 1910?",
+        "optionsPt": [
+          "O Tratado de Anexação Japão-Coreia imposto pelo Império Japonês, iniciando 35 anos de ocupação colonial até 1945.",
+          "Uma revolução comunista interna.",
+          "A anexação pela Dinastia Qing.",
+          "A divisão voluntária em dois reinos."
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "confederacao-peru-boliviana",
+    "namePt": "Confederação Peru-Boliviana",
+    "aliases": [
+      "Confederación Perú-Boliviana",
+      "Confederacao Peru-Boliviana"
+    ],
+    "era": "Século XIX",
+    "startYear": 1836,
+    "endYear": 1839,
+    "difficulty": "dificil",
+    "centroid": [
+      -13.1104,
+      -70.0022
+    ],
+    "capital": "Tacna / Lima",
+    "capitalCoords": [
+      -18.0066,
+      -70.2463
+    ],
+    "distractorPoints": [
+      [
+        -3.3055,
+        -77.9313
+      ],
+      [
+        -16.3632,
+        -60.9005
+      ],
+      [
+        -9.8343,
+        -74.5251
+      ]
+    ],
+    "flagPath": "/flags/historical/confederacao-peru-boliviana.svg",
+    "emblemPath": "/emblems/historical/confederacao-peru-boliviana.svg",
+    "emblemDescription": "Coroa de louros sobre campo escarlate encimada pelo sol radiante andino reunindo os três brasões das repúblicas federadas: Estado Nor-Peruano, Estado Sud-Peruano e Bolívia.",
+    "fallbackColors": [
+      "#dc2626",
+      "#15803d"
+    ],
+    "successorCountryIds": [
+      "PER",
+      "BOL",
+      "CHL"
+    ],
+    "customGeoJsonPath": "/geo/historical/confederacao-peru-boliviana.geo.json",
+    "historicalRivals": [
+      "Chile (Expedições Restauradoras)",
+      "Confederação Argentina de Juan Manuel de Rosas",
+      "Dissidentes Peruanos Restauradores"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Confederação Republicana de Três Estados sob um Supremo Protetor",
+      "currencyPt": "Peso peru-boliviano de prata e Escudo de ouro"
+    },
+    "landmark": {
+      "namePt": "Catedral e Centro Histórico de Tacna e Porto de Arica",
+      "descriptionPt": "Cidade escolhida no Pacto de Tacna (1837) como sede do congresso confederado que uniu o Alto e o Baixo Peru.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Catedral_de_Tacna_Peru.jpg/800px-Catedral_de_Tacna_Peru.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a Confederação Peru-Boliviana?",
+        "optionsPt": [
+          "Durou sessenta anos até a Primeira Guerra Mundial.",
+          "Incluía o Paraguai e o Uruguai.",
+          "Era governada por um vice-rei espanhol.",
+          "Liderada pelo marechal Andrés de Santa Cruz entre 1836 e 1839, uniu a Bolívia a dois Estados peruanos (Norte e Sul do Peru), despertando imediata reação militar do Chile e da Confederação Argentina."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Quais eram as três unidades federativas representadas nos três escudos do estandarte vermelho da Confederação Peru-Boliviana?",
+        "optionsPt": [
+          "Estado Nor-Peruano, Estado Sud-Peruano e República da Bolívia",
+          "Cusco, Quito e Santiago",
+          "Lima, Assunção e Montevidéu",
+          "Acre, Atacama e Chaco"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual batalha travada em 20 de janeiro de 1839 no Peru selou a derrota de Andrés de Santa Cruz diante do Exército Unido Restaurador chileno-peruano e dissolveu a Confederação?",
+        "optionsPt": [
+          "Batalha de Yungay",
+          "Batalha de Ayacucho",
+          "Batalha de Junín",
+          "Batalha de Tuyutí"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "reino-da-sardenha",
+    "namePt": "Reino da Sardenha",
+    "aliases": [
+      "Piemonte-Sardenha",
+      "Reino Sardo-Piemontês"
+    ],
+    "era": "Século XIX",
+    "startYear": 1720,
+    "endYear": 1861,
+    "difficulty": "dificil",
+    "centroid": [
+      43.8407,
+      7.8431
+    ],
+    "capital": "Turim",
+    "capitalCoords": [
+      45.0703,
+      7.6869
+    ],
+    "distractorPoints": [
+      [
+        38.9898,
+        8.4274
+      ],
+      [
+        41.1032,
+        8.2845
+      ],
+      [
+        44,
+        5.9824
+      ]
+    ],
+    "flagPath": "/flags/historical/reino-da-sardenha.svg",
+    "emblemPath": "/emblems/historical/reino-da-sardenha.svg",
+    "emblemDescription": "Escudo vermelho com a cruz branca da Casa de Saboia orlado de azul-real sobre o tricolor verde, branco e vermelho adotado em 1848.",
+    "fallbackColors": [
+      "#15803d",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "ITA",
+      "FRA"
+    ],
+    "customGeoJsonPath": "/geo/historical/reino-da-sardenha.geo.json",
+    "historicalRivals": [
+      "Império Austríaco",
+      "Reino das Duas Sicílias",
+      "Primeira República Francesa"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Dinástica da Casa de Saboia (Constitucional pelo Estatuto Albertino a partir de 1848)",
+      "currencyPt": "Lira sarda (depois Lira italiana)"
+    },
+    "landmark": {
+      "namePt": "Palácio Real e Palazzo Madama em Turim",
+      "descriptionPt": "Elegante capital barroca alpina no Piemonte que sediou o primeiro parlamento da Itália unificada em 1861.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Palazzo_Madama_Turin_Italy.jpg/800px-Palazzo_Madama_Turin_Italy.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Reino da Sardenha?",
+        "optionsPt": [
+          "Apesar do nome insular, seu núcleo político, econômico e militar ficava em Turim (no Piemonte continental), e sob o rei Vítor Emanuel II e o primeiro-ministro Cavour liderou o Risorgimento que criou o Reino da Itália em 1861.",
+          "Compreendia apenas a ilha da Sicília e Nápoles.",
+          "Foi conquistado e anexado pela Suíça em 1861.",
+          "Tinha Roma como capital desde 1720."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Quais duas regiões transalpinas históricas da Casa de Saboia o Reino da Sardenha cedeu à França de Napoleão III pelo Tratado de Turim (1860) em troca do apoio militar francês contra a Áustria?",
+        "optionsPt": [
+          "Córsega e Alsácia",
+          "Veneza e Trieste",
+          "Mônaco e Gênova",
+          "Saboia e Nice"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "Qual constituição liberal outorgada pelo rei sardo Carlos Alberto em 1848 tornou-se mais tarde a lei fundamental de todo o Reino da Itália unificado até 1946?",
+        "optionsPt": [
+          "Carta de Milão",
+          "Código de Nápoles",
+          "Pacto do Pó",
+          "Estatuto Albertino"
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "urss",
+    "namePt": "União Soviética (URSS)",
+    "aliases": [
+      "URSS",
+      "União das Repúblicas Socialistas Soviéticas",
+      "CCCP",
+      "Uniao Sovietica"
+    ],
+    "era": "Século XX",
+    "startYear": 1922,
+    "endYear": 1991,
+    "difficulty": "facil",
+    "centroid": [
+      62.7363,
+      83.3051
+    ],
+    "capital": "Moscou",
+    "capitalCoords": [
+      55.7558,
+      37.6173
+    ],
+    "distractorPoints": [
+      [
+        65.5702,
+        165.8899
+      ],
+      [
+        79.9704,
+        95.0674
+      ],
+      [
+        59.4902,
+        92.747
+      ]
+    ],
+    "flagPath": "/flags/historical/urss.svg",
+    "emblemPath": "/emblems/historical/urss.svg",
+    "emblemDescription": "Foice e martelo dourados cruzados sobre o globo terrestre iluminado pelo sol, emoldurados por espigas de trigo envoltas em quinze fitas vermelhas com o lema nas línguas das 15 repúblicas e estrela no topo.",
+    "fallbackColors": [
+      "#dc2626",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "RUS",
+      "UKR",
+      "BLR",
+      "MDA",
+      "EST",
+      "LVA",
+      "LTU",
+      "GEO",
+      "ARM",
+      "AZE",
+      "KAZ",
+      "UZB",
+      "TKM",
+      "KGZ",
+      "TJK"
+    ],
+    "customGeoJsonPath": "/geo/historical/urss.geo.json",
+    "historicalRivals": [
+      "Alemanha Nazista (Segunda Guerra Mundial)",
+      "Estados Unidos e OTAN (Guerra Fria)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Federal Socialista de Partido Único (Soviete Supremo e PCUS)",
+      "currencyPt": "Rublo soviético (SUR / руб.)"
+    },
+    "landmark": {
+      "namePt": "Kremlin de Moscou e Monumento aos Conquistadores do Espaço",
+      "descriptionPt": "Sede do governo soviético na Praça Vermelha e o obelisco de titânio de 107 metros celebrando o lançamento do Sputnik e o voo de Yuri Gagarin.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg/800px-Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a União Soviética (URSS)?",
+        "optionsPt": [
+          "Dissolveu-se em 1979.",
+          "Cobrindo 22,4 milhões de km² (um sexto das terras emersas do globo) através de 15 repúblicas federadas, lançou o primeiro satélite artificial (Sputnik 1, 1957) e o primeiro ser humano ao espaço (Yuri Gagarin, 1961).",
+          "Era formada por apenas cinco repúblicas.",
+          "Incluía formalmente a Polônia, a Hungria e a Alemanha Oriental como repúblicas internas da URSS."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Em quantos Estados soberanos independentes a União Soviética se dividiu quando foi formalmente dissolvida em dezembro de 1991?",
+        "optionsPt": [
+          "22 países independentes",
+          "4 países independentes",
+          "15 países independentes",
+          "7 países independentes"
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Quais duas palavras russas definiram as políticas de \"abertura/transparência\" e \"reestruturação\" econômica introduzidas pelo último líder soviético Mikhail Gorbachev a partir de 1985?",
+        "optionsPt": [
+          "Sputnik e Mir",
+          "Kolkhoz e NEP",
+          "Glasnost e Perestroika",
+          "Duma e Zemstvo"
+        ],
+        "correctIndex": 2
+      }
+    }
+  },
+  {
+    "id": "iugoslavia",
+    "namePt": "Iugoslávia",
+    "aliases": [
+      "República Socialista Federativa da Iugoslávia",
+      "Jugoslávia",
+      "Iugoslavia"
+    ],
+    "era": "Século XX",
+    "startYear": 1918,
+    "endYear": 1992,
+    "difficulty": "facil",
+    "centroid": [
+      44.1531,
+      18.8054
+    ],
+    "capital": "Belgrado",
+    "capitalCoords": [
+      44.8125,
+      20.4612
+    ],
+    "distractorPoints": [
+      [
+        45.0898,
+        14.3155
+      ],
+      [
+        41.7096,
+        21.6308
+      ],
+      [
+        43.1321,
+        17.0783
+      ]
+    ],
+    "flagPath": "/flags/historical/iugoslavia.svg",
+    "emblemPath": "/emblems/historical/iugoslavia.svg",
+    "emblemDescription": "Seis tochas ardentes unindo-se em uma única chama (representando as seis repúblicas federadas) cercadas por feixes de trigo com a data 29.XI.1943 sob estrela vermelha orlada de ouro.",
+    "fallbackColors": [
+      "#1d4ed8",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "SRB",
+      "HRV",
+      "BIH",
+      "SVN",
+      "MKD",
+      "MNE",
+      "XKX"
+    ],
+    "customGeoJsonPath": "/geo/historical/iugoslavia.geo.json",
+    "historicalRivals": [
+      "Potências do Eixo (guerrilha Partisan 1941–1945)",
+      "Tensões com o Bloco Soviético após a ruptura Tito-Stalin de 1948"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia (1918–1941) e República Socialista Federativa de seis repúblicas (1945–1992)",
+      "currencyPt": "Dinar iugoslavo (YUD)"
+    },
+    "landmark": {
+      "namePt": "Palácio da Federação em Nova Belgrado e Monumentos Brutalistas (Spomeniks)",
+      "descriptionPt": "Arquitetura modernista balcânica da capital federal na confluência do Sava e do Danúbio.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Palace_of_Serbia_New_Belgrade.jpg/800px-Palace_of_Serbia_New_Belgrade.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a Iugoslávia?",
+        "optionsPt": [
+          "Incluía a Bulgária e a Albânia como suas repúblicas.",
+          "Nunca sediou Jogos Olímpicos de Inverno (sediou Sarajevo 1984!).",
+          "Seu nome significa literalmente \"Terra dos Eslavos do Sul\"; sob o marechal Josip Broz Tito rompeu com Stalin em 1948, mantendo autonomia própria fora do Pacto de Varsóvia e liderando o Movimento dos Países Não Alinhados.",
+          "Fazia parte integrante do Pacto de Varsóvia durante toda a Guerra Fria."
+        ],
+        "correctIndex": 2
+      },
+      "general": {
+        "questionPt": "Quais eram as seis repúblicas constituintes que formavam a República Socialista Federativa da Iugoslávia entre 1945 e 1991?",
+        "optionsPt": [
+          "Bósnia, Dalmácia, Trácia, Valáquia, Sérvia e Kosovo",
+          "Sérvia, Croácia, Bósnia e Herzegovina, Eslovênia, Macedônia e Montenegro",
+          "Sérvia, Bulgária, Romênia, Albânia, Croácia e Grécia",
+          "Croácia, Eslováquia, Eslovênia, Hungria, Sérvia e Moldávia"
+        ],
+        "correctIndex": 1
+      },
+      "history": {
+        "questionPt": "Qual era o nome oficial do país entre sua fundação em dezembro de 1918 (após a Primeira Guerra Mundial) e a adoção oficial do nome \"Reino da Iugoslávia\" em 1929?",
+        "optionsPt": [
+          "República Ilíria",
+          "Reino dos Sérvios, Croatas e Eslovenos",
+          "Confederação do Adriático",
+          "Império Balcânico"
+        ],
+        "correctIndex": 1
+      }
+    }
+  },
+  {
+    "id": "tchecoslovaquia",
+    "namePt": "Tchecoslováquia",
+    "aliases": [
+      "Checoslováquia",
+      "Československo",
+      "Tchecoslovaquia"
+    ],
+    "era": "Século XX",
+    "startYear": 1918,
+    "endYear": 1992,
+    "difficulty": "facil",
+    "centroid": [
+      49.3643,
+      16.9213
+    ],
+    "capital": "Praga",
+    "capitalCoords": [
+      50.0755,
+      14.4378
+    ],
+    "distractorPoints": [
+      [
+        48.6987,
+        21.0456
+      ],
+      [
+        49.6342,
+        18.0606
+      ],
+      [
+        48.231,
+        18.0606
+      ]
+    ],
+    "flagPath": "/flags/historical/tchecoslovaquia.svg",
+    "emblemPath": "/emblems/historical/tchecoslovaquia.svg",
+    "emblemDescription": "O Leão Branco coroado de duas caudas da Boêmia carregando no peito o escudo eslovaco com a cruz patriarcal sobre o Monte Kriváň.",
+    "fallbackColors": [
+      "#1d4ed8",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "CZE",
+      "SVK"
+    ],
+    "customGeoJsonPath": "/geo/historical/tchecoslovaquia.geo.json",
+    "historicalRivals": [
+      "Alemanha Nazista (Acordo de Munique e ocupação 1938–1945)",
+      "Intervenção do Pacto de Varsóvia em 1968"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Parlamentarista (1918–1938; 1990–1992) e República Socialista (1948–1989)",
+      "currencyPt": "Coroa tchecoslovaca (Kčs)"
+    },
+    "landmark": {
+      "namePt": "Praça Venceslau e Castelo de Praga",
+      "descriptionPt": "Avenida histórica de Praga que foi palco da Primavera de Praga em 1968 e das manifestações pacíficas da Revolução de Veludo em 1989.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Wenceslas_Square_Prague.jpg/800px-Wenceslas_Square_Prague.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a Tchecoslováquia?",
+        "optionsPt": [
+          "Separou-se por meio de uma guerra civil armada nos anos 1990.",
+          "Tinha Bratislava como única capital federal.",
+          "A bandeira tchecoslovaca foi abandonada por ambos os países sucessores (a Tchéquia manteve exatamente o mesmo desenho!).",
+          "Nascida em outubro de 1918 da dissolução do Império Austro-Húngaro sob Tomáš Garrigue Masaryk, foi a única democracia parlamentar ininterrupta da Europa Central no entreguerras e dissolveu-se pacificamente à meia-noite de 31 de dezembro de 1992."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Como ficou conhecido o movimento reformista de abertura política (\"socialismo com face humana\") liderado por Alexander Dubček em 1968, interrompido pelas tropas do Pacto de Varsóvia?",
+        "optionsPt": [
+          "Primavera de Praga",
+          "Outono da Boêmia",
+          "Abertura dos Tatras",
+          "Pacto de Brno"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Por que a bandeira atual da Tchéquia é visualmente idêntica à histórica bandeira da Tchecoslováquia (criada em 1920 com o triângulo azul representando a Eslováquia)?",
+        "optionsPt": [
+          "Embora o acordo de dissolução de 1992 vedasse que qualquer dos dois novos Estados usasse os símbolos comuns, a Tchéquia acabou mantendo a bandeira histórica enquanto a Eslováquia adotou seu próprio tricolor com brasão.",
+          "Porque a Eslováquia nunca fez parte da união.",
+          "Por exigência da ONU.",
+          "Porque o triângulo azul representava o Mar Báltico."
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "alemanha-oriental",
+    "namePt": "Alemanha Oriental (RDA)",
+    "aliases": [
+      "República Democrática Alemã",
+      "RDA",
+      "DDR"
+    ],
+    "era": "Século XX",
+    "startYear": 1949,
+    "endYear": 1990,
+    "difficulty": "facil",
+    "centroid": [
+      52.307,
+      12.4369
+    ],
+    "capital": "Berlim Oriental",
+    "capitalCoords": [
+      52.5219,
+      13.4132
+    ],
+    "distractorPoints": [
+      [
+        54.5168,
+        11.0498
+      ],
+      [
+        50.8097,
+        11.0597
+      ],
+      [
+        54.0898,
+        13.8753
+      ]
+    ],
+    "flagPath": "/flags/historical/alemanha-oriental.svg",
+    "emblemPath": "/emblems/historical/alemanha-oriental.svg",
+    "emblemDescription": "Um martelo (operários) e um compasso (intelectuais e engenheiros) dourados cercados por uma coroa de espigas de centeio (camponeses) envolta pela fita preta, vermelha e dourada.",
+    "fallbackColors": [
+      "#111827",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "DEU"
+    ],
+    "customGeoJsonPath": "/geo/historical/alemanha-oriental.geo.json",
+    "historicalRivals": [
+      "Alemanha Ocidental (RFA) e Bloco Ocidental da OTAN na Guerra Fria"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Socialista do Pacto de Varsóvia (Volkskammer e SED)",
+      "currencyPt": "Marco da Alemanha Oriental (Ostmark / DDM)"
+    },
+    "landmark": {
+      "namePt": "Torre de TV de Berlim (Fernsehturm) em Alexanderplatz e Portão de Brandemburgo",
+      "descriptionPt": "Torre de telecomunicações de 368 metros erguida pela RDA em 1969 em Berlim Oriental, até hoje a estrutura mais alta da Alemanha.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Berlin_Fernsehturm_Alexanderplatz.jpg/800px-Berlin_Fernsehturm_Alexanderplatz.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a Alemanha Oriental (RDA)?",
+        "optionsPt": [
+          "Existiu entre outubro de 1949 e outubro de 1990 na antiga zona de ocupação soviética; até 1959 usou a mesma bandeira tricolor da Alemanha Ocidental, adicionando depois o emblema do martelo, compasso e centeio no centro.",
+          "Ficava localizada na região do Reno e da Baviera.",
+          "Tinha Bonn como sua capital.",
+          "O Muro de Berlim foi erguido em 1945 e derrubado em 1975."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual compacto automóvel feito com carroceria de plástico duro reforçado com algodão (Duroplast) e motor de dois tempos tornou-se o ícone cotidiano mais famoso da Alemanha Oriental?",
+        "optionsPt": [
+          "Fusca de Wolfsburg",
+          "Fiat 500",
+          "Citroën 2CV",
+          "Trabant (\"Trabi\")"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "Em que noite histórica de 1989 os postos de passagem do Muro de Berlim (construído pela RDA em agosto de 1961) foram abertos à população, precipitando o fim da Guerra Fria e a reunificação alemã onze meses depois?",
+        "optionsPt": [
+          "1º de maio de 1985",
+          "25 de dezembro de 1991",
+          "17 de junho de 1953",
+          "9 de novembro de 1989"
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "imperio-etiope",
+    "namePt": "Império Etíope",
+    "aliases": [
+      "Abissínia",
+      "Império da Abissínia",
+      "Imperio Etiope"
+    ],
+    "era": "Século XX",
+    "startYear": 1270,
+    "endYear": 1974,
+    "difficulty": "medio",
+    "centroid": [
+      9.2791,
+      39.5371
+    ],
+    "capital": "Gondar / Adis Abeba",
+    "capitalCoords": [
+      9.032,
+      38.7469
+    ],
+    "distractorPoints": [
+      [
+        16.0869,
+        40.0604
+      ],
+      [
+        7.6123,
+        45.8395
+      ],
+      [
+        11.7692,
+        35.1397
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-etiope.svg",
+    "emblemPath": "/emblems/historical/imperio-etiope.svg",
+    "emblemDescription": "O Leão Conquistador da Tribo de Judá dourado usando a coroa imperial etíope e carregando um estandarte cruciforme com fitas verde, amarela e vermelha.",
+    "fallbackColors": [
+      "#15803d",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "ETH",
+      "ERI"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-etiope.geo.json",
+    "historicalRivals": [
+      "Reino da Itália (1895–1896 e invasão fascista 1935–1941)",
+      "Sultanato de Adal",
+      "Sudão Mahdista"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Salomônica (Negusa Nagast — \"Rei dos Reis\")",
+      "currencyPt": "Táler de Maria Teresa de prata e Dólar / Birr imperial etíope"
+    },
+    "landmark": {
+      "namePt": "Recinto Real de Fasil Ghebbi em Gondar",
+      "descriptionPt": "Conjunto de castelos e palácios amuralhados do século XVII fundado pelo imperador Fasilides ao norte do Lago Tana, apelidado de \"Camelot da África\".",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Fasil_Ghebbi_Gondar_Ethiopia.jpg/800px-Fasil_Ghebbi_Gondar_Ethiopia.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Etíope (Abissínia)?",
+        "optionsPt": [
+          "Nunca teve representação na Liga das Nações.",
+          "Foi abolido no século XVIII.",
+          "Governado pela Dinastia Salomônica de 1270 até 1974, foi o único Estado nativo africano (ao lado da Libéria) a resistir vitoriosamente à Partilha da África no século XIX e membro africano fundador da Liga das Nações e da ONU.",
+          "Foi uma colônia alemã até 1918."
+        ],
+        "correctIndex": 2
+      },
+      "general": {
+        "questionPt": "Qual foi o último imperador da Etiópia (coroado em 1930, nascido Tafari Makonnen), cujo discurso na Liga das Nações em 1936 tornou-se célebre e cujo título pré-coroação (\"Ras Tafari\") inspirou o movimento Rastafári na Jamaica?",
+        "optionsPt": [
+          "Lalibela",
+          "Haile Selassie I",
+          "Tewodros II",
+          "Yohannes IV"
+        ],
+        "correctIndex": 1
+      },
+      "history": {
+        "questionPt": "Quem fundou a nova capital Adis Abeba (\"Nova Flor\" em amárico) em 1886 e modernizou as comunicações e diplomacia do Império Etíope na virada para o século XX?",
+        "optionsPt": [
+          "Mengistu Haile Mariam",
+          "Imperador Menelik II e Imperatriz Taytu Betul",
+          "Rei Ezana",
+          "Zera Yacob"
+        ],
+        "correctIndex": 1
+      }
+    }
+  },
+  {
+    "id": "imperio-japones",
+    "namePt": "Império Japonês",
+    "aliases": [
+      "Império do Grande Japão",
+      "Dai Nippon Teikoku",
+      "Japão Imperial",
+      "Imperio Japones"
+    ],
+    "era": "Século XX",
+    "startYear": 1868,
+    "endYear": 1947,
+    "difficulty": "facil",
+    "centroid": [
+      37.7714,
+      133.4639
+    ],
+    "capital": "Tóquio",
+    "capitalCoords": [
+      35.6852,
+      139.7528
+    ],
+    "distractorPoints": [
+      [
+        22.4035,
+        120.6035
+      ],
+      [
+        49.4166,
+        143.8885
+      ],
+      [
+        40.517,
+        125.2527
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-japones.svg",
+    "emblemPath": "/emblems/historical/imperio-japones.svg",
+    "emblemDescription": "O Crisântemo Imperial dourado de dezesseis pétalas (Kikumon) combinado ao pavilhão militar e naval do Sol Nascente de dezesseis raios vermelhos.",
+    "fallbackColors": [
+      "#ffffff",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "JPN",
+      "KOR",
+      "PRK",
+      "TWN",
+      "RUS"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-japones.geo.json",
+    "historicalRivals": [
+      "Dinastia Qing (1894–1895)",
+      "Império Russo (1904–1905)",
+      "Aliados da Segunda Guerra Mundial (EUA, China, Reino Unido, URSS)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Constitucional Meiji / Militarismo Showa",
+      "currencyPt": "Iene imperial japonês (¥)"
+    },
+    "landmark": {
+      "namePt": "Palácio Imperial de Tóquio e Santuário Meiji",
+      "descriptionPt": "Antigo recinto do Castelo de Edo convertido na residência imperial após a transferência da corte de Quioto para Tóquio em 1868–1869.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Tokyo_Imperial_Palace_Nijubashi.jpg/800px-Tokyo_Imperial_Palace_Nijubashi.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Japonês (1868–1947)?",
+        "optionsPt": [
+          "Inaugurado pela Restauração Meiji, industrializou-se em poucas décadas, surpreendeu o mundo ao derrotar o Império Russo em 1905 e encerrou seu caráter imperial expansionista com a rendição de 1945 e a Constituição pacifista de 1947.",
+          "Lutou ao lado da Alemanha na Primeira Guerra Mundial (na verdade, lutou ao lado dos Aliados em 1914–1918!).",
+          "Nunca controlou Taiwan nem a Península Coreana.",
+          "Aboliu a figura do Imperador em 1947."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Quais foram os três sucessivos reinados imperiais (eras) que abrangeram o período do Império do Japão entre 1868 e 1947?",
+        "optionsPt": [
+          "Eras Edo, Heisei e Reiwa",
+          "Eras Nara, Heian e Muromachi",
+          "Eras Asuka e Azuchi",
+          "Eras Meiji, Taisho e primeira metade da Era Showa"
+        ],
+        "correctIndex": 3
+      },
+      "history": {
+        "questionPt": "Qual batalha naval de maio de 1905 sob o comando do Almirante Togo Heihachiro aniquilou a Frota Russa do Báltico, marcando a primeira vitória contemporânea de uma potência asiática sobre um grande império europeu?",
+        "optionsPt": [
+          "Batalha de Midway",
+          "Batalha do Mar de Coral",
+          "Batalha de Leyte",
+          "Batalha de Tsushima"
+        ],
+        "correctIndex": 3
+      }
+    }
+  },
+  {
+    "id": "vietna-do-sul",
+    "namePt": "Vietnã do Sul",
+    "aliases": [
+      "República do Vietnã",
+      "Vietname do Sul",
+      "Vietna do Sul"
+    ],
+    "era": "Século XX",
+    "startYear": 1955,
+    "endYear": 1975,
+    "difficulty": "medio",
+    "centroid": [
+      12.5027,
+      107.4042
+    ],
+    "capital": "Saigon (atual Cidade de Ho Chi Minh)",
+    "capitalCoords": [
+      10.7769,
+      106.7009
+    ],
+    "distractorPoints": [
+      [
+        15.7976,
+        108.0126
+      ],
+      [
+        10.3147,
+        103.9153
+      ],
+      [
+        13.3929,
+        108.7296
+      ]
+    ],
+    "flagPath": "/flags/historical/vietna-do-sul.svg",
+    "emblemPath": "/emblems/historical/vietna-do-sul.svg",
+    "emblemDescription": "Escudo dourado com três faixas vermelhas verticais (as três regiões históricas Tonquim, Annam e Cochinchina) envolto pelo dragão azul imperial entre nuvens.",
+    "fallbackColors": [
+      "#facc15",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "VNM"
+    ],
+    "customGeoJsonPath": "/geo/historical/vietna-do-sul.geo.json",
+    "historicalRivals": [
+      "Vietnã do Norte (República Democrática do Vietnã) e Frente Nacional de Libertação (Viet Cong)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Presidencialista Anticomunista",
+      "currencyPt": "Dong sul-vietnamita"
+    },
+    "landmark": {
+      "namePt": "Palácio da Independência (Palácio da Reunificação) em Saigon",
+      "descriptionPt": "Edifício modernista projetado pelo arquiteto Ngô Viết Thụ em Saigon, sede presidencial da República do Vietnã até abril de 1975.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Independence_Palace_Saigon_Vietnam.jpg/800px-Independence_Palace_Saigon_Vietnam.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Vietnã do Sul (1955–1975)?",
+        "optionsPt": [
+          "Tinha Hanói como sua capital.",
+          "Unificou-se pacificamente sem conflito militar em 1960.",
+          "Situado ao sul da zona desmilitarizada do Paralelo 17° Norte após os Acordos de Genebra de 1954, tinha capital em Saigon e usava a bandeira amarela com três listras horizontais vermelhas.",
+          "Ficava ao norte do Paralelo 17, fazendo fronteira com a China."
+        ],
+        "correctIndex": 2
+      },
+      "general": {
+        "questionPt": "O que simbolizavam originalmente as três finas listras vermelhas sobre o campo amarelo da bandeira adotada pelo Estado/República do Vietnã?",
+        "optionsPt": [
+          "As três colinas de Saigon.",
+          "O sangue comum unindo as três regiões históricas do Vietnã: Norte (Tonquim), Centro (Annam) e Sul (Cochinchina).",
+          "Os três rios da Tailândia.",
+          "As três dinastias francesas."
+        ],
+        "correctIndex": 1
+      },
+      "history": {
+        "questionPt": "Em que data ocorreu a Queda de Saigon, encerrando a Guerra do Vietnã e levando à reunificação formal do país no ano seguinte?",
+        "optionsPt": [
+          "9 de novembro de 1989",
+          "30 de abril de 1975",
+          "2 de setembro de 1945",
+          "7 de maio de 1954"
+        ],
+        "correctIndex": 1
+      }
+    }
+  },
+  {
+    "id": "republica-arabe-unida",
+    "namePt": "República Árabe Unida",
+    "aliases": [
+      "RAU",
+      "União Egito-Síria",
+      "Republica Arabe Unida"
+    ],
+    "era": "Século XX",
+    "startYear": 1958,
+    "endYear": 1971,
+    "difficulty": "dificil",
+    "centroid": [
+      27.8283,
+      31.1234
+    ],
+    "capital": "Cairo",
+    "capitalCoords": [
+      30.0444,
+      31.2357
+    ],
+    "distractorPoints": [
+      [
+        36.5857,
+        41.4176
+      ],
+      [
+        23.3742,
+        26.44
+      ],
+      [
+        23.3742,
+        35.1315
+      ]
+    ],
+    "flagPath": "/flags/historical/republica-arabe-unida.svg",
+    "emblemPath": "/emblems/historical/republica-arabe-unida.svg",
+    "emblemDescription": "A Águia Dourada de Saladino trazendo no peito o escudo tricolor vermelho, branco e preto com duas estrelas verdes verticais representando Egito e Síria.",
+    "fallbackColors": [
+      "#dc2626",
+      "#15803d"
+    ],
+    "successorCountryIds": [
+      "EGY",
+      "SYR"
+    ],
+    "customGeoJsonPath": "/geo/historical/republica-arabe-unida.geo.json",
+    "historicalRivals": [
+      "Israel",
+      "Monarquias Conservadoras Regionais na Guerra Fria Árabe"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Presidencialista Pan-Arabista Unitária sob Gamal Abdel Nasser",
+      "currencyPt": "Libra egípcia (Região Sul) e Libra síria (Região Norte)"
+    },
+    "landmark": {
+      "namePt": "Torre do Cairo e Alta Barragem de Assuã",
+      "descriptionPt": "Torre em treliça de lótus de 187 metros inaugurada em 1961 na ilha de Gezira, símbolo arquitetônico da era Nasser e da República Árabe Unida.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cairo_Tower_Egypt.jpg/800px-Cairo_Tower_Egypt.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a República Árabe Unida (RAU)?",
+        "optionsPt": [
+          "Uniu a Arábia Saudita, o Omã e o Catar.",
+          "Tinha Beirute como capital federal.",
+          "Existiu antes da Primeira Guerra Mundial.",
+          "Proclamada em fevereiro de 1958 como união política soberana entre o Egito e a Síria no auge do pan-arabismo nasserista; mesmo após a saída da Síria em 1961, o Egito manteve oficialmente o nome \"República Árabe Unida\" até 1971."
+        ],
+        "correctIndex": 3
+      },
+      "general": {
+        "questionPt": "Qual país readotou em 1980 (até 2024) exatamente a bandeira vermelha, branca e preta com duas estrelas verdes criada originalmente para a República Árabe Unida em 1958?",
+        "optionsPt": [
+          "Síria",
+          "Marrocos",
+          "Tunísia",
+          "Argélia"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual crise internacional de 1956, desencadeada pela nacionalização de uma via marítima vital, elevou enormemente o prestígio de Gamal Abdel Nasser no mundo árabe dois anos antes da criação da RAU?",
+        "optionsPt": [
+          "Crise de Suez (nacionalização do Canal de Suez)",
+          "Guerra Irã-Iraque",
+          "Revolta Árabe de 1916",
+          "Acordos de Camp David"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "iemen-do-sul",
+    "namePt": "Iêmen do Sul",
+    "aliases": [
+      "República Democrática Popular do Iêmen",
+      "Iémen do Sul",
+      "RDPI"
+    ],
+    "era": "Século XX",
+    "startYear": 1967,
+    "endYear": 1990,
+    "difficulty": "dificil",
+    "centroid": [
+      15.8599,
+      47.8584
+    ],
+    "capital": "Áden",
+    "capitalCoords": [
+      12.7855,
+      45.0187
+    ],
+    "distractorPoints": [
+      [
+        12.602,
+        54.3392
+      ],
+      [
+        18.0834,
+        50.1375
+      ],
+      [
+        17.1707,
+        45.7173
+      ]
+    ],
+    "flagPath": "/flags/historical/iemen-do-sul.svg",
+    "emblemPath": "/emblems/historical/iemen-do-sul.svg",
+    "emblemDescription": "A Águia de Saladino trazendo no peito o escudo tricolor com o chevron azul-celeste e estrela vermelha da Revolução de Áden.",
+    "fallbackColors": [
+      "#38bdf8",
+      "#dc2626"
+    ],
+    "successorCountryIds": [
+      "YEM"
+    ],
+    "customGeoJsonPath": "/geo/historical/iemen-do-sul.geo.json",
+    "historicalRivals": [
+      "Iêmen do Norte (conflitos fronteiriços de 1972 e 1979 antes da unificação)",
+      "Sultanato de Omã (Rebelião de Dhofar)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Socialista de Partido Único",
+      "currencyPt": "Dinar sul-iemenita"
+    },
+    "landmark": {
+      "namePt": "Cisternas de Tawila na Cratera de Áden e Shibam em Hadramaute",
+      "descriptionPt": "Antigo sistema hidráulico escavado na rocha vulcânica acima do porto estratégico de Áden, escala histórica entre Suez e Bombaim.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Shibam_Wadi_Hadhramaut_Yemen.jpg/800px-Shibam_Wadi_Hadhramaut_Yemen.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Iêmen do Sul (1967–1990)?",
+        "optionsPt": [
+          "Não possuía acesso ao mar nem ilhas.",
+          "Nascido do fim do domínio colonial britânico em Áden em 1967, foi o único Estado oficialmente marxista-leninista da história do mundo árabe, unificando-se com o Iêmen do Norte em maio de 1990.",
+          "Ficava localizado no norte da Península Arábica, fazendo fronteira com o Iraque.",
+          "Tinha Sanaa como capital."
+        ],
+        "correctIndex": 1
+      },
+      "general": {
+        "questionPt": "Por que o porto natural de Áden, capital do Iêmen do Sul, teve enorme importância estratégica global entre 1839 e 1967?",
+        "optionsPt": [
+          "Controlava o Estreito de Gibraltar.",
+          "Sediava o Parlamento Otomano.",
+          "Servia como principal estação de abastecimento naval de carvão e combustível na rota marítima entre a Europa (via Canal de Suez) e a Índia/Ásia.",
+          "Era o único porto exportador de diamantes da Arábia."
+        ],
+        "correctIndex": 2
+      },
+      "history": {
+        "questionPt": "Em qual ano (o mesmo ano da reunificação da Alemanha!) o Iêmen do Sul e a República Árabe do Iêmen (Iêmen do Norte) fundiram-se para formar a atual República do Iêmen?",
+        "optionsPt": [
+          "2003",
+          "1962",
+          "1990 (22 de maio de 1990)",
+          "1975"
+        ],
+        "correctIndex": 2
+      }
+    }
+  }
+]
