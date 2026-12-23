@@ -1,141 +1,435 @@
-import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
-  Activity,
+  AlertCircle,
+  Archive,
   Calendar,
   Crown,
   Globe2,
-  Layers,
+  RotateCcw,
   Sparkles,
 } from 'lucide-react';
-import { COUNTRIES, HISTORICAL_TERRITORIES } from '../data';
-import { SilhouetteSVG } from '../components/visuals/SilhouetteSVG';
-import { AutocompleteInput } from '../components/ui/AutocompleteInput';
+import type {
+  CardinalDirection,
+  DailyRoundId,
+  Difficulty,
+  GameMode,
+} from '../types/game';
 import {
-  calculateProximityPercent,
-  formatHistoricalPeriodPt,
-  getCardinalArrow,
-  haversineDistanceKm,
-} from '../utils/geo';
-import type { GameMode } from '../types/game';
+  getLocalDateKey,
+  isValidDateKey,
+} from '../utils/dailySeed';
+import {
+  DAILY_ROUND_ORDER,
+  advanceToNextRound,
+  calculateDailySessionXp,
+  getOrCreateDailySession,
+  giveUpRound,
+  goToRound,
+  isRoundUnlocked,
+  submitCapitalLocateGuess,
+  submitCapitalNameGuess,
+  submitCurrencyGuess,
+  submitEconomyOrGovGuess,
+  submitEmblemGuess,
+  submitFlagGuess,
+  submitLandmarkGuess,
+  submitLanguageOrRivalChoice,
+  submitNeighborGuess,
+  submitOrientationGuess,
+  submitPhraseLanguageGuess,
+  submitPopulationOrPeriodGuess,
+  submitPopulousCityGuess,
+  submitPrimaryEntityGuess,
+  submitTerritorySizeGuess,
+  submitTriviaGuess,
+  syncDailySessionToStore,
+  type DailyGameSession,
+  type RoundActionResult,
+} from '../utils/dailyRoundsEngine';
+import { RoundNavigator } from '../components/daily/RoundNavigator';
+import { RoundPrimaryView } from '../components/daily/RoundPrimaryView';
+import { RoundNeighborsView } from '../components/daily/RoundNeighborsView';
+import { RoundCapitalView } from '../components/daily/RoundCapitalView';
+import { RoundOrientationView } from '../components/daily/RoundOrientationView';
+import { RoundVisualQuizView } from '../components/daily/RoundVisualQuizView';
+import {
+  RoundDualChoiceView,
+  RoundLanguagesView,
+  RoundSingleChoiceView,
+  RoundTriviaView,
+} from '../components/daily/RoundTriviaAndChoiceViews';
+import { RoundSummaryView } from '../components/daily/RoundSummaryView';
 
-const DAILY_ROUNDS_PREVIEW_PT = [
-  '1. País / Território',
-  '2. Vizinhos / Sucessores',
-  '3. Capital (Nome & Localizar)',
-  '4. Orientação',
-  '5. Bandeira',
-  '6. Trivia (Fatos, Geral, História)',
-  '7. Marco Histórico / Natural',
-  '8. Emblema / Brasão',
-  '9. Línguas & Frase',
-  '10. PIB / Governo',
-  '11. População & Moeda',
-  '12. Cidades Populosas',
-  '13. Tamanho Territorial',
-  '14. Resumo Final',
-];
+const DIFFICULTY_LABELS_PT: Record<
+  Difficulty,
+  { label: string; className: string }
+> = {
+  facil: {
+    label: 'Fácil',
+    className: 'border-[#22c55e]/40 bg-[#22c55e]/15 text-[#84cc16]',
+  },
+  medio: {
+    label: 'Médio',
+    className: 'border-[#f59e0b]/40 bg-[#f59e0b]/15 text-[#f59e0b]',
+  },
+  dificil: {
+    label: 'Difícil',
+    className: 'border-[#ef4444]/40 bg-[#ef4444]/15 text-[#ef4444]',
+  },
+};
+
+function formatDateKeyPt(dateKey: string): string {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(dt);
+}
 
 export const DailyChallengePage: React.FC = () => {
-  const [mode, setMode] = useState<GameMode>('modern');
-  const [lastGuessId, setLastGuessId] = useState<string | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const todayKey = useMemo(() => getLocalDateKey(), []);
 
-  const todayStr = useMemo(
-    () =>
-      new Intl.DateTimeFormat('pt-BR', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric',
-      }).format(new Date()),
-    []
+  const modeParam = searchParams.get('mode');
+  const activeMode: GameMode =
+    modeParam === 'historical' ? 'historical' : 'modern';
+
+  const rawDateParam = searchParams.get('date');
+  const hasInvalidDateParam = Boolean(
+    rawDateParam && (!isValidDateKey(rawDateParam) || rawDateParam > todayKey)
   );
+  const activeDate =
+    rawDateParam && isValidDateKey(rawDateParam) && rawDateParam <= todayKey
+      ? rawDateParam
+      : todayKey;
+  const isArchiveReplay = activeDate !== todayKey;
 
-  // Amostra determinística de demonstração da silhueta e autocomplete da Fase 1
-  const targetModern = useMemo(
-    () => COUNTRIES.find((c) => c.id === 'BRA') ?? COUNTRIES[0],
-    []
+  const [session, setSession] = useState<DailyGameSession>(() =>
+    getOrCreateDailySession(activeDate, activeMode, { isArchiveReplay })
   );
-  const targetHistorical = useMemo(
-    () =>
-      HISTORICAL_TERRITORIES.find((h) => h.id === 'imperio-romano') ??
-      HISTORICAL_TERRITORIES[0],
-    []
-  );
+  const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
 
-  const activeTarget = mode === 'modern' ? targetModern : targetHistorical;
-
-  const autocompleteItems = useMemo(() => {
-    if (mode === 'modern') {
-      return COUNTRIES.map((c) => ({
-        id: c.id,
-        namePt: c.namePt,
-        aliases: c.aliases,
-        subtitlePt: c.continent,
-        centroid: c.centroid,
-      }));
+  useEffect(() => {
+    if (session.date !== activeDate || session.mode !== activeMode) {
+      setSession(
+        getOrCreateDailySession(activeDate, activeMode, { isArchiveReplay })
+      );
+      setFeedbackMsg(null);
     }
-    return HISTORICAL_TERRITORIES.map((h) => ({
-      id: h.id,
-      namePt: h.namePt,
-      aliases: h.aliases,
-      subtitlePt: `${h.era} (${formatHistoricalPeriodPt(h.startYear, h.endYear)})`,
-      centroid: h.centroid,
-    }));
-  }, [mode]);
+  }, [activeDate, activeMode, isArchiveReplay, session.date, session.mode]);
 
-  const guessFeedback = useMemo(() => {
-    if (!lastGuessId) return null;
-    const guessed = autocompleteItems.find((item) => item.id === lastGuessId);
-    if (!guessed) return null;
-    const distKm = haversineDistanceKm(guessed.centroid, activeTarget.centroid);
-    const arrow = getCardinalArrow(guessed.centroid, activeTarget.centroid);
-    const proximity = calculateProximityPercent(distKm);
-    const isCorrect = guessed.id === activeTarget.id;
-    return { guessed, distKm, arrow, proximity, isCorrect };
-  }, [lastGuessId, autocompleteItems, activeTarget]);
+  const applyAction = (result: RoundActionResult) => {
+    if (!result.accepted) {
+      setFeedbackMsg(result.reasonPt ?? 'Não foi possível concluir esta ação.');
+      return;
+    }
+    setFeedbackMsg(null);
+    const synced = syncDailySessionToStore(result.session);
+    setSession(synced.session);
+  };
+
+  const handleModeChange = (nextMode: GameMode) => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('mode', nextMode);
+    if (isArchiveReplay) {
+      nextParams.set('date', activeDate);
+    } else {
+      nextParams.delete('date');
+    }
+    setSearchParams(nextParams);
+  };
+
+  const handleReturnToToday = () => {
+    const nextParams = new URLSearchParams();
+    if (activeMode === 'historical') {
+      nextParams.set('mode', 'historical');
+    }
+    setSearchParams(nextParams);
+  };
+
+  const handleSelectRound = (roundId: DailyRoundId) => {
+    applyAction(goToRound(session, roundId));
+  };
+
+  const handlePrevRound = () => {
+    const idx = DAILY_ROUND_ORDER.indexOf(session.currentRoundId);
+    if (idx <= 0) return;
+    const prevId = DAILY_ROUND_ORDER[idx - 1];
+    if (isRoundUnlocked(session, prevId)) {
+      applyAction(goToRound(session, prevId));
+    }
+  };
+
+  const handleNextRound = () => {
+    applyAction(advanceToNextRound(session));
+  };
+
+  const sessionXp = calculateDailySessionXp(session);
+  const diffBadge = DIFFICULTY_LABELS_PT[session.difficulty];
+
+  const renderActiveRound = () => {
+    switch (session.currentRoundId) {
+      case 'pais':
+        return (
+          <RoundPrimaryView
+            mode={session.mode}
+            targetId={session.targetId}
+            spec={session.specs.pais}
+            state={session.rounds.pais}
+            onGuess={(entityId) =>
+              applyAction(submitPrimaryEntityGuess(session, entityId))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'pais'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'vizinhos':
+        return (
+          <RoundNeighborsView
+            mode={session.mode}
+            targetId={session.targetId}
+            spec={session.specs.vizinhos}
+            state={session.rounds.vizinhos}
+            onGuessCountry={(countryId) =>
+              applyAction(submitNeighborGuess(session, countryId))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'vizinhos'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'capital':
+        return (
+          <RoundCapitalView
+            mode={session.mode}
+            targetId={session.targetId}
+            targetNamePt={session.specs.pais.targetNamePt}
+            spec={session.specs.capital}
+            state={session.rounds.capital}
+            onGuessName={(name) =>
+              applyAction(submitCapitalNameGuess(session, name))
+            }
+            onGuessPoint={(pointId) =>
+              applyAction(submitCapitalLocateGuess(session, pointId))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'capital'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'orientacao':
+        return (
+          <RoundOrientationView
+            mode={session.mode}
+            targetId={session.targetId}
+            spec={session.specs.orientacao}
+            state={session.rounds.orientacao}
+            onGuessDirection={(dir: CardinalDirection) =>
+              applyAction(submitOrientationGuess(session, dir))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'orientacao'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'bandeira':
+        return (
+          <RoundVisualQuizView
+            kind="bandeira"
+            mode={session.mode}
+            spec={session.specs.bandeira}
+            state={session.rounds.bandeira}
+            onSelectEntity={(entityId) =>
+              applyAction(submitFlagGuess(session, entityId))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'bandeira'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'trivia':
+        return (
+          <RoundTriviaView
+            spec={session.specs.trivia}
+            state={session.rounds.trivia}
+            onSelectOption={(optIdx) =>
+              applyAction(submitTriviaGuess(session, optIdx))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'trivia'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'marco':
+        return (
+          <RoundVisualQuizView
+            kind="marco"
+            mode={session.mode}
+            spec={session.specs.marco}
+            state={session.rounds.marco}
+            onSelectEntity={(entityId) =>
+              applyAction(submitLandmarkGuess(session, entityId))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'marco'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'emblema':
+        return (
+          <RoundVisualQuizView
+            kind="emblema"
+            mode={session.mode}
+            spec={session.specs.emblema}
+            state={session.rounds.emblema}
+            onSelectEntity={(entityId) =>
+              applyAction(submitEmblemGuess(session, entityId))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'emblema'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'linguas':
+        return (
+          <RoundLanguagesView
+            mode={session.mode}
+            targetId={session.targetId}
+            spec={session.specs.linguas}
+            state={session.rounds.linguas}
+            onSelectPrimary={(choice) =>
+              applyAction(submitLanguageOrRivalChoice(session, choice))
+            }
+            onSelectPhraseLanguage={(lang) =>
+              applyAction(submitPhraseLanguageGuess(session, lang))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'linguas'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'economia':
+        return (
+          <RoundSingleChoiceView
+            spec={session.specs.economia}
+            state={session.rounds.economia}
+            onSelectOption={(optIdx) =>
+              applyAction(submitEconomyOrGovGuess(session, optIdx))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'economia'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'populacao':
+        return (
+          <RoundDualChoiceView
+            spec={session.specs.populacao}
+            state={session.rounds.populacao}
+            onSelectPart1={(optIdx) =>
+              applyAction(submitPopulationOrPeriodGuess(session, optIdx))
+            }
+            onSelectPart2={(optIdx) =>
+              applyAction(submitCurrencyGuess(session, optIdx))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'populacao'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'cidades':
+        return (
+          <RoundSingleChoiceView
+            spec={session.specs.cidades}
+            state={session.rounds.cidades}
+            onSelectOption={(optIdx) =>
+              applyAction(submitPopulousCityGuess(session, optIdx))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'cidades'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'tamanho':
+        return (
+          <RoundSingleChoiceView
+            spec={session.specs.tamanho}
+            state={session.rounds.tamanho}
+            onSelectOption={(optIdx) =>
+              applyAction(submitTerritorySizeGuess(session, optIdx))
+            }
+            onGiveUp={() => applyAction(giveUpRound(session, 'tamanho'))}
+            onNextRound={handleNextRound}
+          />
+        );
+
+      case 'resumo':
+        return (
+          <RoundSummaryView
+            session={session}
+            onJumpToRound={handleSelectRound}
+            onSwitchMode={handleModeChange}
+          />
+        );
+    }
+  };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      {/* Cabeçalho e Seletor de Modo */}
-      <section className="rounded-2xl border border-[#2a3852] bg-[#162032] p-5 shadow-xl">
+    <div className="mx-auto max-w-3xl space-y-5">
+      {/* Cabeçalho do Desafio Diário */}
+      <section className="rounded-2xl border border-[#2a3852] bg-[#162032] p-4 shadow-xl sm:p-5">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#2a3852] bg-[#0f172a] px-3 py-1 text-xs font-medium text-slate-300">
-              <Calendar className="h-3.5 w-3.5 text-[#84cc16]" />
-              <span className="tabular-nums">{todayStr}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2a3852] bg-[#0f172a] px-3 py-1 text-xs font-medium text-slate-300">
+                <Calendar className="h-3.5 w-3.5 text-[#84cc16]" />
+                <span className="tabular-nums">
+                  {formatDateKeyPt(activeDate)}
+                </span>
+              </span>
+
+              <span
+                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${diffBadge.className}`}
+              >
+                {diffBadge.label}
+              </span>
+
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#2a3852] bg-[#0f172a] px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#84cc16]">
+                <Sparkles className="h-3 w-3 text-[#f59e0b]" />
+                <span>+{sessionXp.toLocaleString('pt-BR')} XP</span>
+              </span>
             </div>
-            <h1 className="mt-2 text-2xl font-extrabold text-white">
-              Desafio Diário ChronoWorldle
+
+            <h1 className="mt-2 text-xl font-extrabold text-white sm:text-2xl">
+              Desafio Diário{' '}
+              <span
+                className={
+                  activeMode === 'modern' ? 'text-[#84cc16]' : 'text-[#f59e0b]'
+                }
+              >
+                {activeMode === 'modern' ? 'Mundo Atual' : 'Modo Histórico'}
+              </span>
             </h1>
-            <p className="mt-1 text-sm text-slate-300">
-              Base fundacional validada com{' '}
-              <strong className="tabular-nums text-[#84cc16]">
-                {COUNTRIES.length} países soberanos
-              </strong>{' '}
-              e{' '}
-              <strong className="tabular-nums text-[#f59e0b]">
-                {HISTORICAL_TERRITORIES.length} territórios históricos
-              </strong>
-              .
-            </p>
           </div>
 
           {/* Alternador Moderno vs Histórico */}
           <div
             role="tablist"
             aria-label="Modo de jogo"
-            className="inline-flex rounded-xl border border-[#2a3852] bg-[#0f172a] p-1"
+            className="inline-flex self-start rounded-xl border border-[#2a3852] bg-[#0f172a] p-1 sm:self-center"
           >
             <button
               type="button"
               role="tab"
-              aria-selected={mode === 'modern'}
-              onClick={() => {
-                setMode('modern');
-                setLastGuessId(null);
-              }}
+              aria-selected={activeMode === 'modern'}
+              onClick={() => handleModeChange('modern')}
               className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
-                mode === 'modern'
+                activeMode === 'modern'
                   ? 'bg-[#2563eb] text-white'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
@@ -146,13 +440,10 @@ export const DailyChallengePage: React.FC = () => {
             <button
               type="button"
               role="tab"
-              aria-selected={mode === 'historical'}
-              onClick={() => {
-                setMode('historical');
-                setLastGuessId(null);
-              }}
+              aria-selected={activeMode === 'historical'}
+              onClick={() => handleModeChange('historical')}
               className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
-                mode === 'historical'
+                activeMode === 'historical'
                   ? 'bg-[#ea580c] text-white'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
@@ -163,99 +454,62 @@ export const DailyChallengePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Prévia Interativa da Silhueta e Autocomplete da Fase 1 */}
-        <div className="mt-6 flex flex-col items-center rounded-2xl border border-[#2a3852] bg-[#0b1120] p-6">
-          <span className="rounded-full border border-[#2a3852] bg-[#162032] px-3 py-1 text-xs font-semibold text-slate-300">
-            Prévia Interativa da Fase 1 — Silhueta &amp; Cálculo Geodésico
-          </span>
-
-          <div className="my-4 flex h-64 w-64 items-center justify-center">
-            <SilhouetteSVG
-              mode={mode}
-              entityId={activeTarget.id}
-              width={260}
-              height={260}
-              ariaLabelPt="Silhueta geográfica para demonstração"
-              className="h-full w-full"
-            />
-          </div>
-
-          <div className="w-full max-w-md">
-            <AutocompleteInput
-              key={mode}
-              items={autocompleteItems}
-              clearOnSelect
-              placeholderPt={
-                mode === 'modern'
-                  ? 'Teste o autocomplete sem acentos (ex.: indonesia, brasil)...'
-                  : 'Teste o autocomplete histórico (ex.: imperio romano, urss)...'
-              }
-              ariaLabelPt="Palpite de território"
-              onSelect={(item) => setLastGuessId(item.id)}
-            />
-          </div>
-
-          {guessFeedback && (
-            <div className="mt-4 grid w-full max-w-md grid-cols-12 items-center gap-1.5 text-center text-sm font-bold">
-              <div className="col-span-5 truncate rounded-full border border-[#2a3852] bg-[#162032] px-3 py-1.5 text-slate-100">
-                {guessFeedback.guessed.namePt}
-              </div>
-              <div className="col-span-3 rounded-full border border-[#2a3852] bg-[#162032] px-2 py-1.5 tabular-nums text-slate-100">
-                {guessFeedback.distKm.toLocaleString('pt-BR')} km
-              </div>
-              <div
-                title={
-                  guessFeedback.isCorrect
-                    ? 'Território exato!'
-                    : `Direção: ${guessFeedback.arrow.labelPt}`
-                }
-                className="col-span-2 rounded-full border border-[#2a3852] bg-[#162032] px-2 py-1.5"
-              >
-                {guessFeedback.isCorrect ? '🎉' : guessFeedback.arrow.arrow}
-              </div>
-              <div
-                className={`col-span-2 rounded-full border px-2 py-1.5 tabular-nums ${
-                  guessFeedback.isCorrect
-                    ? 'border-[#22c55e] bg-[#22c55e]/20 text-[#84cc16]'
-                    : 'border-[#2a3852] bg-[#162032] text-[#f59e0b]'
-                }`}
-              >
-                {guessFeedback.proximity}%
-              </div>
+        {/* Selo do Modo Arquivo */}
+        {isArchiveReplay && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#f59e0b]/40 bg-[#f59e0b]/10 px-3.5 py-2 text-xs">
+            <div className="flex items-center gap-2 font-semibold text-[#f59e0b]">
+              <Archive className="h-4 w-4 shrink-0" />
+              <span>
+                Jogando desafio do arquivo ({activeDate}) — concede 50% de XP e
+                não altera sua sequência.
+              </span>
             </div>
-          )}
+            <button
+              type="button"
+              onClick={handleReturnToToday}
+              className="inline-flex items-center gap-1 rounded-lg bg-[#f59e0b] px-2.5 py-1 text-[11px] font-extrabold text-[#0b1120] hover:bg-amber-400"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>Voltar para hoje</span>
+            </button>
+          </div>
+        )}
+
+        {hasInvalidDateParam && (
+          <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#ef4444]/40 bg-[#ef4444]/10 px-3.5 py-2 text-xs font-semibold text-[#ef4444]">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>
+              A data informada na URL é inválida ou futura. Exibindo o desafio de
+              hoje.
+            </span>
+          </div>
+        )}
+
+        {/* Navegador das 14 Rodadas */}
+        <div className="mt-4 border-t border-[#2a3852] pt-4">
+          <RoundNavigator
+            session={session}
+            onSelectRound={handleSelectRound}
+            onPrevRound={handlePrevRound}
+            onNextRound={handleNextRound}
+          />
         </div>
       </section>
 
-      {/* Roteiro das 14 Rodadas (Fase 2) */}
-      <section className="rounded-2xl border border-[#2a3852] bg-[#162032] p-5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Layers className="h-5 w-5 text-[#2563eb]" />
-            <h2 className="text-base font-bold text-white">
-              Arquitetura Pronta para as 14 Rodadas (Fase 2)
-            </h2>
-          </div>
-          <Link
-            to="/diagnostico"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1e3a8a] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2563eb]"
-          >
-            <Activity className="h-3.5 w-3.5" />
-            <span>Inspecionar /diagnostico</span>
-          </Link>
+      {/* Mensagem de validação de ação */}
+      {feedbackMsg && (
+        <div
+          role="alert"
+          className="flex items-center gap-2 rounded-xl border border-[#f59e0b]/50 bg-[#f59e0b]/10 px-4 py-2.5 text-xs font-bold text-[#f59e0b]"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{feedbackMsg}</span>
         </div>
+      )}
 
-        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {DAILY_ROUNDS_PREVIEW_PT.map((roundLabel) => (
-            <div
-              key={roundLabel}
-              className="flex items-center gap-2 rounded-xl border border-[#2a3852]/80 bg-[#0f172a] px-3 py-2 text-xs font-medium text-slate-300"
-            >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#84cc16]" />
-              <span>{roundLabel}</span>
-            </div>
-          ))}
-        </div>
+      {/* Área Jogável da Rodada Atual */}
+      <section className="rounded-2xl border border-[#2a3852] bg-[#162032] p-4 shadow-xl sm:p-6">
+        {renderActiveRound()}
       </section>
     </div>
   );
