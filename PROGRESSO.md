@@ -9,8 +9,8 @@ Registro oficial de arquitetura, entregas, auditoria de dados, cobertura de test
 | Fase | Escopo Principal | Status |
 | :--- | :--- | :--- |
 | **Fase 1** | Fundação de Dados (197 países + 50 entidades históricas), Geometria `d3-geo`, Ativos SVG/GeoJSON, Store/`localStorage`/Backup, Shell de Rotas, `/diagnostico` e Suíte Vitest | **Concluída (100%)** |
-| **Fase 2** | Motor Completo do Desafio Diário (Modos Mundo Atual & Histórico, Semente Diária Determinística e Fluxo das 14 Rodadas Bônus) | Pronta para iniciar |
-| **Fase 3** | Arquivo Interativo (Calendário + Replay), Estatísticas Completas (Gráficos/Heatmap) e Modo Treino Jogável (Pares entre 11 Assuntos & Fichas) | Planejada |
+| **Fase 2** | Motor Completo do Desafio Diário (2A: Semente Diária & Engine das 14 Rodadas; 2B: UI Completa do Desafio Diário em `/`; 2C: Arquivo & Estatísticas em `/arquivo`) | **Concluída (100%)** |
+| **Fase 3** | Modo Treino Jogável em `/treino` (Pares entre 11 Assuntos, Fila `needsReview`, Fichas de Estudo & Progresso na Store) | Pronta para iniciar |
 | **Fase 4** | Mapa de Conhecimento Interativo com Leaflet, Filtros por Dimensão/Era, Polimento Final de Acessibilidade e Performance | Planejada |
 
 ---
@@ -109,36 +109,46 @@ Registro oficial de arquitetura, entregas, auditoria de dados, cobertura de test
 
 ---
 
-## Gancho e Instruções para a Fase 2 — Motor do Desafio Diário (14 Rodadas)
+## Fase 2 — Motor do Desafio Diário, 14 Rodadas e Arquivo & Estatísticas (Concluída)
 
-Na **Fase 2**, toda a fundação de dados, projeções e persistência já está pronta e testada. **Não reescreva os datasets nem quebre os contratos existentes** (`GameStoreState`, `ChronoWorldleBackup`, rotas ou componentes visuais).
+A **Fase 2** foi concluída integralmente em três fatias (**2A + 2B + 2C**), mantendo 100% de compatibilidade com os contratos de `schemaVersion: 1` (`chronoworldle:store:v1`) e com a base de 247 entidades (197 países + 50 territórios históricos).
 
-### O que implementar na Fase 2:
+### 1. Fatia 2A — Semente Determinística e Motor das 14 Rodadas
+- **`src/utils/dailySeed.ts`:** Semente diária determinística baseada em chave UTC `YYYY-MM-DD`, hash FNV-1a 32-bit, PRNG Mulberry32 e particionamento em 4 blocos disjuntos (cobertura de 100% do pool por ciclo e distância mínima estrita entre repetições: `≥ 148 dias` no Moderno e `≥ 38 dias` no Histórico).
+- **`src/utils/dailyRoundsEngine.ts`:** Máquina de estados completa das 14 rodadas (`pais`, `vizinhos`, `capital`, `orientacao`, `bandeira`, `trivia`, `marco`, `emblema`, `linguas`, `economia`, `populacao`, `cidades`, `tamanho`, `resumo`) para os modos **Mundo Atual** e **Modo Histórico**, com persistência de sessão parcial em `chronoworldle:daily-session:v1`, cálculo de XP com multiplicador de dificuldade e regra de 50% no replay de Arquivo, atualização idempotente em `recordDailyGame` e atualização progressiva das 6 dimensões de `knowledgeById`.
+- **Testes:** `src/__tests__/daily-seed.test.ts` (9 testes) e `src/__tests__/daily-rounds-engine.test.ts` (10 testes, incluindo auditoria de todas as 247 entidades).
 
-1. **Seleção Diária Determinística (`src/utils/dailySeed.ts`):**
-   - Gerar o alvo diário determinístico a partir de uma chave de data `YYYY-MM-DD` (fuso local do jogador, preparado também para receber uma data arbitrária do Arquivo na Fase 3) tanto para `mode: 'modern'` (entre os 197 países de `COUNTRIES`) quanto para `mode: 'historical'` (entre as 50 entidades de `HISTORICAL_TERRITORIES`), evitando repetições em janelas consecutivas.
+### 2. Fatia 2B — Interface Completa do Desafio Diário (`/`)
+- **`src/pages/DailyChallengePage.tsx` e `src/components/daily/`:**
+  - `RoundNavigator.tsx`, `RoundPrimaryView.tsx`, `RoundNeighborsView.tsx`, `RoundCapitalView.tsx`, `RoundOrientationView.tsx`, `RoundVisualQuizView.tsx`, `RoundTriviaAndChoiceViews.tsx`, `RoundFooterActions.tsx` e `RoundSummaryView.tsx`.
+  - Alternância fluida entre **Mundo Atual** e **Modo Histórico**, suporte a parâmetros de replay `/?date=YYYY-MM-DD&mode=modern|historical`, bloqueio das rodadas `2..13` até conclusão da Rodada 1, compartilhamento em PT-BR e 100% de conformidade visual Dark Mode.
+- **Testes:** `src/__tests__/daily-challenge-ui.test.tsx` (3 testes).
 
-2. **Estado de Sessão Diária em Andamento:**
-   - Persistir o progresso parcial da partida do dia em `localStorage` (ex.: `chronoworldle:daily-session:v1`, separado de `chronoworldle:store:v1` para não quebrar o schema v1 de backup!) permitindo recarregar a página no meio das 14 rodadas sem perder os palpites já feitos.
-   - Ao concluir ou desistir da Rodada 1 e avançar pelas rodadas bônus, registrar/atualizar o resultado consolidado via `recordDailyGame` e atualizar as 6 dimensões correspondentes de `knowledgeById` via `updateEntityKnowledge`.
+### 3. Fatia 2C — Arquivo & Estatísticas (`/arquivo`)
+- **`src/pages/ArchiveStatsPage.tsx` e `src/components/archive/`:**
+  - **Visão Consolidada de XP & Nível:** Card superior conectado a `calculatePlayerLevel(xp)` com nível, título em PT-BR, XP total e barra de progresso para o próximo nível.
+  - **Alternância de Modo e Período:** Filtros de modo (`Todos os modos`, `Mundo Atual`, `Modo Histórico`) e período (`7 dias`, `30 dias`, `3 meses`, `Todo o período`) com métricas em `tabular-nums` (partidas/vitórias, taxa de acerto, acertos de 1ª, média de tentativas, sequências atuais/recordes, média de distância e jogos de arquivo).
+  - **`StatsBreakdown.tsx`:** Gráfico horizontal de distribuição de palpites da Rodada 1 (`1ª` a `6ª tentativa` + `Derrotas`) e resumo de desempenho por **Continente** (6 continentes no Moderno) e por **Era Histórica** (5 eras no Histórico).
+  - **`ArchiveCalendar.tsx`:** Calendário/Heatmap mensal com navegação entre meses, indicadores visuais de status (Acerto de 1ª, Concluído, Derrota, Não jogado, Data futura bloqueada) e clique em qualquer data passada/hoje abrindo `/?date=YYYY-MM-DD&mode=modern|historical`.
+  - **Últimos Desafios Concluídos:** Lista ordenada por data decrescente com atalho de abertura para replay e estado vazio amigável em PT-BR quando não há partidas.
+- **Testes:** `src/__tests__/archive-stats-ui.test.tsx` (3 testes).
 
-3. **Fluxo Completo das 14 Rodadas em `DailyChallengePage.tsx` (e subcomponentes em `src/components/game/`):**
-   - Seguir fielmente o layout em `Refs/` (`refs02-rodadas.png`, `refs03-silhueta.png`, `refs05-vizinhos.png`, `refs06-emblema.png`, `refs07-linguas.png`, `refs14-trivia.png`, `refs15-marco.png`, `refs16-capital-nome.png`, `refs17-capital-localizar.png`, `refs18-bandeira.png`) e 100% em PT-BR:
-     1. **País / Território Principal:** até 6 tentativas via `AutocompleteInput` sobre `SilhouetteSVG`, exibindo distância (`km` com `tabular-nums`), seta direcional (`getCardinalArrow`) e `%` de proximidade (`calculateProximityPercent`), além de opção de dica/desistência.
-     2. **Vizinhos (Moderno) / Países Sucessores Atuais (Histórico):** identificação dos vizinhos (`country.neighbors`, com tratamento gracioso/rodada adaptada para países insulares sem vizinhos) ou países atuais sucessores (`territory.successorCountryIds`).
-     3. **Capital (Duas Sub-etapas — `1. NOME` e `2. LOCALIZAR`):** escolha/digitação do nome da capital seguida pelo clique sobre um dos 4 pontos em `SilhouetteSVG` gerados por `getCapitalClickablePoints(mode, entityId)` (embaralhados de forma determinística).
-     4. **Orientação / Direção Cardeal (ou Rivais Históricos):** localizar direção/alvo relativo conforme modo.
-     5. **Bandeira:** quiz visual com `FlagImage` entre 4 opções plausíveis do mesmo continente/era.
-     6. **Trivia em 3 Camadas (`Fatos`, `Geral`, `História`):** usando `entity.trivia.facts`, `entity.trivia.general` e `entity.trivia.history`.
-     7. **Marco Histórico / Natural:** exibição resiliente com `LandmarkImage` + pergunta contextual.
-     8. **Emblema / Brasão:** identificação visual com `EmblemImage` e `emblemDescription`.
-     9. **Línguas & Frase de Exemplo (Moderno) / Rivais & Contexto Cultural (Histórico):** `topLanguages` + `samplePhrase` / `historicalRivals`.
-     10. **PIB per Capita (Moderno) / Forma de Governo (Histórico):** faixas comparativas ou múltipla escolha (`gdpPerCapita` vs. `governmentAndCurrency.governmentPt`).
-     11. **População & Moeda (Moderno) / Período Histórico & Moeda (Histórico):** `population` + `currency` vs. `startYear`/`endYear` (`a.C.`/`d.C.`) + `governmentAndCurrency.currencyPt`.
-     12. **Cidade Mais Populosa / Principais Cidades:** validar `topCities[0]` / capitais e centros históricos.
-     13. **Tamanho Territorial / Extensão:** comparação de `areaKm2` (ou extensão em países sucessores no modo histórico).
-     14. **Resumo Final da Partida:** placar visual das rodadas, XP ganho, sequência atualizada, botão **Compartilhar Resultado** (texto em PT-BR com emojis para a área de transferência) e atalhos para alternar entre **Mundo Atual** e **Modo Histórico**.
+### 4. Validação Final da Fase 2
+- `npm run test`: **7 suítes aprovadas, 113/113 testes passando**.
+- `npm run build`: **`tsc -b && vite build` concluído sem erros**.
 
-4. **Qualidade e Não-Regressão na Fase 2:**
-   - Adicionar testes Vitest dedicados para a semente diária determinística e para a máquina de estados das 14 rodadas.
-   - Garantir `npm run test` e `npm run build` 100% verdes e atualizar este `PROGRESSO.md` ao encerrar a Fase 2.
+---
+
+## Gancho e Instruções para a Fase 3 — Modo Treino em `/treino`
+
+Na **Fase 3**, o foco é transformar `src/pages/PracticePage.tsx` no **Modo Treino** completo e jogável, mantendo intactos `dailySeed.ts`, `dailyRoundsEngine.ts`, `useGameStore.ts` e `schemaVersion: 1`.
+
+### O que implementar na Fase 3:
+1. **Seleção de Pares entre os 11 Assuntos & Filtros (`src/pages/PracticePage.tsx` e `src/components/practice/`):**
+   - Permitir combinar livremente pares de estímulo → resposta entre os 11 assuntos da base (ex.: `Silhueta → País/Território`, `Bandeira → País/Território`, `País/Território → Capital`, `Capital → País/Território`, `Emblema → País/Território`, `Marco → País/Território`, `Moeda/Língua → País/Território`, `Sucessores/Vizinhos`, etc.), com filtro por modo (**Mundo Atual** / **Modo Histórico**), continente/era e dificuldade.
+2. **Fila Prioritária de Revisão (`needsReview`):**
+   - Integrar diretamente com `knowledgeById` da store para priorizar entidades marcadas com `needsReview: true` e atualizar as dimensões correspondentes via `updateEntityKnowledge` e `addXp` (sem alterar `streak` diário).
+3. **Sessão de Treino & Fichas de Estudo:**
+   - Rodadas rápidas de treino com feedback imediato em PT-BR, placar da sessão e modo de consulta/fichas das entidades com silhueta, bandeira, emblema, marco e curiosidades.
+4. **Testes e Validação:**
+   - Adicionar testes de integração em `src/__tests__/` cobrindo geração de sessões de treino, fila `needsReview` e atualização da store, validando `npm run test` e `npm run build` ao final.
