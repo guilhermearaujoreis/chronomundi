@@ -88,7 +88,7 @@ export const FlagImage: React.FC<FlagImageProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-lg border border-[#2a3852] bg-[#0f172a] ${className}`}
+      className={`relative overflow-hidden rounded-lg border border-[#2a3852] ring-1 ring-white/15 bg-[#0f172a] ${className}`}
     >
       {status === 'loading' && (
         <div

@@ -435,7 +435,7 @@
     ],
     "flagPath": "/flags/historical/egito-ptolomaico.svg",
     "emblemPath": "/emblems/historical/egito-ptolomaico.svg",
-    "emblemDescription": "A Águia Dourada de Zeus pousada sobre um raio fulminante, insígnia real cunhada nas moedas da dinastia greco-macedônica de Ptolomeu I Sóter.",
+    "emblemDescription": "A coroa dupla real (Pschent), unindo a coroa branca do Alto Egito e a coroa vermelha do Baixo Egito, adotada pelos monarcas ptolomaicos.",
     "fallbackColors": [
       "#1e3a8a",
       "#facc15"
@@ -730,7 +730,7 @@
     ],
     "flagPath": "/flags/historical/imperio-mauria.svg",
     "emblemPath": "/emblems/historical/imperio-mauria.svg",
-    "emblemDescription": "A Roda da Lei (Dharmachakra) dourada de 24 raios dos pilares monumentais esculpidos do imperador Ashoka sobre campo açafrão.",
+    "emblemDescription": "Capitel dos Quatro Leões de Ashoka em Sarnath apoiado sobre o ábaco com o Dharmachakra (Roda da Lei) de 24 raios.",
     "fallbackColors": [
       "#d97706",
       "#fef08a"
@@ -917,7 +917,7 @@
     ],
     "flagPath": "/flags/historical/reino-de-axum.svg",
     "emblemPath": "/emblems/historical/reino-de-axum.svg",
-    "emblemDescription": "Cruz axumita dourada inscrita em disco solar ladeado por duas espigas de trigo (motivo clássico cunhado nas moedas de ouro do rei Ezana).",
+    "emblemDescription": "Cruz processional tradicional da tradição cristã axumita e etíope antiga, herdeira da conversão do rei Ezana no século IV.",
     "fallbackColors": [
       "#15803d",
       "#eab308"
@@ -1217,7 +1217,7 @@
     ],
     "flagPath": "/flags/historical/califado-abassida.svg",
     "emblemPath": "/emblems/historical/califado-abassida.svg",
-    "emblemDescription": "O Estandarte Negro (Al-Raya al-Sawda) adornado com estrela octogonal dourada e medalhão caligráfico cúfico.",
+    "emblemDescription": "Estrela octogonal islâmica clássica (Rub el Hizb), motivo geométrico tradicional de manuscritos, moedas e arquitetura do período abássida.",
     "fallbackColors": [
       "#111827",
       "#eab308"
@@ -1318,7 +1318,7 @@
     ],
     "flagPath": "/flags/historical/imperio-mali.svg",
     "emblemPath": "/emblems/historical/imperio-mali.svg",
-    "emblemDescription": "Estandarte imperial carmesim com retângulo dourado central e coroa real do Mansa (conforme documentado no Atlas Catalão de 1375).",
+    "emblemDescription": "Escudo heráldico histórico de Bamako (tradição mandinka do coração do Mali, 'Bama-ko' ou rio dos crocodilos), com três crocodilos dourados sobre campo vermelho.",
     "fallbackColors": [
       "#b91c1c",
       "#facc15"
@@ -1513,7 +1513,7 @@
     ],
     "flagPath": "/flags/historical/califado-omiada.svg",
     "emblemPath": "/emblems/historical/califado-omiada.svg",
-    "emblemDescription": "Estandarte branco puro dinástico de Muawiya adornado com crescente verde-esmeralda de Damasco e moldura geométrica.",
+    "emblemDescription": "Caligrafia árabe clássica de 'Allah', expressão da identidade religiosa e cultural do califado centrado em Damasco.",
     "fallbackColors": [
       "#f8fafc",
       "#15803d"
@@ -1617,7 +1617,7 @@
     ],
     "flagPath": "/flags/historical/imperio-carolingio.svg",
     "emblemPath": "/emblems/historical/imperio-carolingio.svg",
-    "emblemDescription": "Oriflama real azul e vermelha carregada com a cruz dourada e o monograma cruciforme \"Karolus\" de Carlos Magno.",
+    "emblemDescription": "Monograma imperial cruciforme \"Karolus\" utilizado nos diplomas e selos oficiais de Carlos Magno.",
     "fallbackColors": [
       "#1e3a8a",
       "#dc2626"
@@ -1820,7 +1820,7 @@
     ],
     "flagPath": "/flags/historical/imperio-khmer.svg",
     "emblemPath": "/emblems/historical/imperio-khmer.svg",
-    "emblemDescription": "Silhueta dourada das três torres em botão de lótus de Angkor Wat sobre campo vermelho-real com moldura de ouro.",
+    "emblemDescription": "Silhueta das três torres em botão de lótus do complexo monumental de Angkor Wat, símbolo arquitetônico do império.",
     "fallbackColors": [
       "#991b1b",
       "#eab308"
@@ -2213,7 +2213,7 @@
     ],
     "flagPath": "/flags/historical/imperio-asteca.svg",
     "emblemPath": "/emblems/historical/imperio-asteca.svg",
-    "emblemDescription": "Águia real mexica sobre o cacto florido (tenochtli) na ilhota do Lago Texcoco em ouro e turquesa.",
+    "emblemDescription": "Glifo pictográfico de Tenochtitlan (pedra e cacto tenochtli) inspirado nos códices mexicas do século XVI.",
     "fallbackColors": [
       "#0f766e",
       "#dc2626"
@@ -2703,7 +2703,7 @@
     ],
     "flagPath": "/flags/historical/imperio-mogol.svg",
     "emblemPath": "/emblems/historical/imperio-mogol.svg",
-    "emblemDescription": "Estandarte imperial verde-musgo (Alam) estampando um leão dourado reclinado diante do sol radiante nascente.",
+    "emblemDescription": "Selo Imperial Mogol (Tughra e medalhão caligráfico dinástico) com a linhagem timúrida dos imperadores de Delhi e Agra.",
     "fallbackColors": [
       "#15803d",
       "#facc15"

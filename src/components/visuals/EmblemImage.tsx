@@ -9,6 +9,18 @@ export interface EmblemImageProps {
   className?: string;
 }
 
+const DARK_MONOCHROME_EMBLEM_SLUGS = [
+  'imperio-mauria',
+  'reino-de-axum',
+  'califado-abassida',
+] as const;
+
+function isDarkMonochromeEmblem(src: string): boolean {
+  return DARK_MONOCHROME_EMBLEM_SLUGS.some((slug) =>
+    src.includes(`/${slug}.svg`)
+  );
+}
+
 function getEmblemInitials(label: string, explicit?: string): string {
   if (explicit && explicit.trim()) return explicit.trim().slice(0, 3).toUpperCase();
   const clean = label
@@ -47,6 +59,7 @@ export const EmblemImage: React.FC<EmblemImageProps> = ({
   }, [src, status]);
 
   const monogram = getEmblemInitials(altPt, initials);
+  const darkMonochrome = isDarkMonochromeEmblem(src);
 
   if (!src || status === 'error') {
     return (
@@ -100,7 +113,9 @@ export const EmblemImage: React.FC<EmblemImageProps> = ({
   return (
     <div
       title={descriptionPt}
-      className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-[#2a3852] bg-[#162032] p-2 ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-[#2a3852] ${
+        darkMonochrome ? 'bg-slate-100/95 p-1.5' : 'bg-[#162032] p-2'
+      } ${className}`}
     >
       {status === 'loading' && (
         <div

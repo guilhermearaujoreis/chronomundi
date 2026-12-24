@@ -42,7 +42,7 @@ export const HISTORICAL_ASSETS = {
   },
   'egito-ptolomaico': {
     flagFile: 'File:Eagle rising holding a bundle of lightning.svg',
-    emblemFile: 'File:Coat of Arms - Alexandria, Egypt.svg',
+    emblemFile: 'File:Pschent.svg',
   },
   'antigo-egito': {
     flagFile: 'File:Ancient Egypt Wings.svg',
@@ -53,43 +53,43 @@ export const HISTORICAL_ASSETS = {
     emblemFile: 'File:Vergina Sun.svg',
   },
   'imperio-mauria': {
-    flagFile: 'File:Ashoka Chakra Y.svg',
-    emblemFile: 'File:Emblem of India (gold).svg',
+    flagFile: 'File:Ashoka_Chakra.svg',
+    emblemFile: 'File:Emblem_of_India_(without_motto).svg',
   },
   'dinastia-han': {
     flagFile: 'File:Han Chinese flag.svg',
     emblemFile: 'File:King of Na gold seal imprint.svg',
   },
   'reino-de-axum': {
-    flagFile: 'File:P lion of judah yellow.svg',
-    emblemFile: 'File:Lion of Judah emblem of the Ethiopian Empire.svg',
+    flagFile: 'File:Coptic_cross.svg',
+    emblemFile: 'File:Krest_Lalibeli.svg',
   },
   'imperio-bizantino': {
     flagFile: 'File:Flag of Palaeologus Dynasty.svg',
-    emblemFile: 'File:Byzantine imperial flag, 14th century, square.svg',
+    emblemFile: 'File:Byzantine_Palaiologos_Eagle.svg',
   },
   'imperio-mongol': {
     flagFile: 'File:Flag of the Mongol Empire.svg',
     emblemFile: 'File:Soyombo yellow1939.svg',
   },
   'califado-abassida': {
-    flagFile: 'File:Black Standard.svg',
-    emblemFile: 'File:Muhammad Seal.svg',
+    flagFile: 'File:Abbasid_banner.svg',
+    emblemFile: 'File:Rub_El_Hizb.svg',
   },
   'imperio-mali': {
     flagFile: 'File:Flag of the Mali Empire.svg',
-    emblemFile: 'File:Coat of arms of Mali.svg',
+    emblemFile: 'File:Blason ville ml Bamako (Mali).svg',
   },
   'republica-de-veneza': {
     flagFile: 'File:Flag of Republic of Venice (1659-1675).svg',
     emblemFile: 'File:Coat of arms of Republic of Venice.svg',
   },
   'califado-omiada': {
-    flagFile: 'File:Allah-green.svg',
+    flagFile: 'File:Umayyad_Flag.svg',
     emblemFile: 'File:Allah Masjid an-Nabawi Calligraphy.svg',
   },
   'imperio-carolingio': {
-    flagFile: 'File:Oriflamme.svg',
+    flagFile: 'File:Carolingian_Banner.svg',
     emblemFile: 'File:Imperial Monogram of Charlemagne, Holy Roman Emperor.svg',
   },
   'sacro-imperio-romano-germanico': {
@@ -113,8 +113,8 @@ export const HISTORICAL_ASSETS = {
     emblemFile: 'File:Sun of May (Peru, 1822-1825).svg',
   },
   'imperio-asteca': {
-    flagFile: 'File:Glyphs for the member States of the Aztec Triple Alliance.svg',
-    emblemFile: 'File:Coat of arms of Mexico.svg',
+    flagFile: 'File:Aztec_ritual_banner_3.svg',
+    emblemFile: 'File:Tenochtitlan_Glyph_ZP.svg',
   },
   'imperio-portugues': {
     flagFile: 'File:Flag of Portugal (1830).svg',
@@ -133,8 +133,8 @@ export const HISTORICAL_ASSETS = {
     emblemFile: 'File:Coat of arms of the Polish-Lithuanian Commonwealth.svg',
   },
   'imperio-mogol': {
-    flagFile: 'File:Flag of the Mughal Empire.svg',
-    emblemFile: 'File:Alam of the Mughal Empire.svg',
+    flagFile: 'File:Alam_of_the_Mughal_Empire.svg',
+    emblemFile: 'File:Imperial_Seal_of_the_Mughal_Empire.svg',
   },
   'xogunato-tokugawa': {
     flagFile: 'File:Flag of the Tokugawa Shogunate.svg',
@@ -324,9 +324,9 @@ async function main() {
     const emblemOut = resolve(EMBLEMS_DIR, `${slug}.svg`);
 
     try {
-      await downloadAsset(slug, 'flag', flagFile, flagOut);
+      const flagUrl = await downloadAsset(slug, 'flag', flagFile, flagOut);
       okFlags++;
-      console.log(`[OK][FLAG]   ${slug} <- ${flagFile}`);
+      console.log(`[OK][FLAG]   ${slug} <- ${flagFile} (${flagUrl})`);
     } catch (err) {
       failures.push({ slug, kind: 'flag', fileTitle: flagFile, error: err.message });
       console.error(`[FAIL][FLAG] ${slug} <- ${flagFile}: ${err.message}`);
@@ -335,9 +335,9 @@ async function main() {
     await sleep(REQUEST_DELAY_MS);
 
     try {
-      await downloadAsset(slug, 'emblem', emblemFile, emblemOut);
+      const emblemUrl = await downloadAsset(slug, 'emblem', emblemFile, emblemOut);
       okEmblems++;
-      console.log(`[OK][EMBLEM] ${slug} <- ${emblemFile}`);
+      console.log(`[OK][EMBLEM] ${slug} <- ${emblemFile} (${emblemUrl})`);
     } catch (err) {
       failures.push({ slug, kind: 'emblem', fileTitle: emblemFile, error: err.message });
       console.error(`[FAIL][EMBLEM] ${slug} <- ${emblemFile}: ${err.message}`);
