@@ -12,6 +12,7 @@ Registro oficial de arquitetura, entregas, auditoria de dados, cobertura de test
 | **Fase 2** | Motor Completo do Desafio Diário (2A: Semente Diária & Engine das 14 Rodadas; 2B: UI Completa do Desafio Diário em `/`; 2C: Arquivo & Estatísticas em `/arquivo`) | **Concluída (100%)** |
 | **Fase 3** | Modo Treino Jogável em `/treino` (3A: Motor de Pares, Fichas & Priorização `needsReview`; 3B: UI Completa de Configurador, Pares, Fichas & URL Params) | **Concluída (100%)** |
 | **Fase 4** | Mapa de Conhecimento Interativo em `/mapa` (4A: Motor de Classificação, Agregações & Deep-Links; 4B: Mapa SVG Choropleth `d3-geo`, Busca/Filtros, Inspeção das 6 Dimensões & Cards de Progresso) | **Concluída (100%)** |
+| **Polimento Técnico** | Code Splitting (`React.lazy` + `manualChunks`), `ErrorBoundary`, Higiene HTML/Acessibilidade/Mobile 360px+ | **Concluída (100%)** |
 
 ---
 
@@ -181,3 +182,27 @@ A **Fase 4** foi concluída integralmente em duas fatias (**4A + 4B**), encerran
 ### 3. Validação Final das 4 Fases Centrais
 - `npm run test`: **11 suítes aprovadas, 141/141 testes passando**.
 - `npm run build`: **`tsc -b && vite build` concluído sem erros**.
+
+---
+
+## Polimento Técnico e Otimização (Pré-Bilíngue — Concluída)
+
+Passada de otimização e resiliência concluída antes do início do suporte bilíngue (PT-BR / EN), preservando 100% das regras de jogo, sementes diárias (`dailySeed.ts`), motores (`dailyRoundsEngine.ts`, `practiceEngine.ts`, `knowledgeMapEngine.ts`), ativos em `public/` e o contrato `schemaVersion: 1` da store.
+
+### 1. Code Splitting e Otimização de Bundle
+- **`src/App.tsx`:** Rotas principais (`/`, `/arquivo`, `/treino`, `/mapa`, `/diagnostico`) convertidas para carregamento sob demanda via `React.lazy` + `Suspense` com fallback escuro discreto em PT-BR (`PageLoader`), evitando flash branco.
+- **`vite.config.ts`:** Configuração de `build.rollupOptions.output.manualChunks` separando `vendor-react`, `vendor-geo` (`d3-geo`, `topojson-client`, `world-atlas`), `vendor-leaflet`, `vendor-icons` (`lucide-react`), `data-entities` (`countries.json`, `historical.json`, `supplemental-countries.json`) e `data-historical-geo` (`historical-polygons.json`).
+- **Comparação do tamanho do bundle (antes vs. depois):**
+  - **Antes:** chunk único `index-*.js` de **5.752,16 kB** (`gzip: 1.946,82 kB`).
+  - **Depois:** chunk de entrada `index-*.js` reduzido para **29,18 kB** (`gzip: 9,42 kB`), com páginas sob demanda (`19,64 kB` a `82,04 kB`) e chunks dedicados para bibliotecas e dados (`vendor-react` `263,36 kB`, `data-entities` `694,34 kB`, `vendor-geo` `787,59 kB`, `data-historical-geo` `3.745,09 kB`).
+
+### 2. Resiliência, HTML, Acessibilidade e Mobile (360px+)
+- **`src/components/common/ErrorBoundary.tsx`:** Limite de erro global envolvendo a árvore principal em `src/App.tsx`, exibindo tela amigável em PT-BR no tema escuro com botões de recarregar/voltar ao início e garantia explícita de que o progresso salvo no navegador permanece protegido.
+- **`index.html` e `src/index.css`:** Adicionado `<meta name="theme-color" content="#0b1120" />` e estilos globais de `focus-visible` para navegação por teclado.
+- **`src/components/layout/AppShell.tsx`:** Ajustes pontuais para telas de 360px+ (`overflow-x-clip`, `min-w-0` na marca, espaçamento compacto no cabeçalho e alvos de toque `min-h-[44px]` na barra móvel). Zero `console.log` residuais em `src/`.
+
+### 3. Testes e Próxima Etapa
+- **`src/__tests__/error-boundary.test.tsx`:** 3 novos testes cobrindo `ErrorBoundary` e carregamento lazy em `App` com `Suspense`.
+- `npm run test`: **12 suítes aprovadas, 144/144 testes passando**.
+- `npm run build`: **`tsc -b && vite build` concluído sem erros**.
+- **Próximo passo:** Implementação do suporte bilíngue (**PT-BR / EN**), partindo desta base modularizada e otimizada.

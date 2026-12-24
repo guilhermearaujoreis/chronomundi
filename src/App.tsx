@@ -1,12 +1,49 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
-import { Compass } from 'lucide-react';
+import { Compass, Loader2 } from 'lucide-react';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { AppShell } from './components/layout/AppShell';
-import { DailyChallengePage } from './pages/DailyChallengePage';
-import { ArchiveStatsPage } from './pages/ArchiveStatsPage';
-import { PracticePage } from './pages/PracticePage';
-import { KnowledgeMapPage } from './pages/KnowledgeMapPage';
-import { DiagnosticsPage } from './pages/DiagnosticsPage';
+
+const DailyChallengePage = lazy(() =>
+  import('./pages/DailyChallengePage').then((m) => ({
+    default: m.DailyChallengePage,
+  }))
+);
+
+const ArchiveStatsPage = lazy(() =>
+  import('./pages/ArchiveStatsPage').then((m) => ({
+    default: m.ArchiveStatsPage,
+  }))
+);
+
+const PracticePage = lazy(() =>
+  import('./pages/PracticePage').then((m) => ({
+    default: m.PracticePage,
+  }))
+);
+
+const KnowledgeMapPage = lazy(() =>
+  import('./pages/KnowledgeMapPage').then((m) => ({
+    default: m.KnowledgeMapPage,
+  }))
+);
+
+const DiagnosticsPage = lazy(() =>
+  import('./pages/DiagnosticsPage').then((m) => ({
+    default: m.DiagnosticsPage,
+  }))
+);
+
+const PageLoader: React.FC = () => (
+  <div
+    role="status"
+    aria-live="polite"
+    className="mx-auto flex min-h-[45vh] max-w-md flex-col items-center justify-center gap-3 rounded-2xl border border-[#2a3852] bg-[#162032]/70 p-8 text-center"
+  >
+    <Loader2 className="h-7 w-7 animate-spin text-[#2563eb]" />
+    <p className="text-sm font-medium text-slate-300">Carregando página...</p>
+  </div>
+);
 
 const NotFoundPage: React.FC = () => (
   <div className="mx-auto max-w-md rounded-2xl border border-[#2a3852] bg-[#162032] p-8 text-center shadow-xl">
@@ -26,16 +63,20 @@ const NotFoundPage: React.FC = () => (
 );
 
 const App: React.FC = () => (
-  <Routes>
-    <Route element={<AppShell />}>
-      <Route index element={<DailyChallengePage />} />
-      <Route path="arquivo" element={<ArchiveStatsPage />} />
-      <Route path="treino" element={<PracticePage />} />
-      <Route path="mapa" element={<KnowledgeMapPage />} />
-      <Route path="diagnostico" element={<DiagnosticsPage />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Route>
-  </Routes>
+  <ErrorBoundary>
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route element={<AppShell />}>
+          <Route index element={<DailyChallengePage />} />
+          <Route path="arquivo" element={<ArchiveStatsPage />} />
+          <Route path="treino" element={<PracticePage />} />
+          <Route path="mapa" element={<KnowledgeMapPage />} />
+          <Route path="diagnostico" element={<DiagnosticsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </Suspense>
+  </ErrorBoundary>
 );
 
 export default App;

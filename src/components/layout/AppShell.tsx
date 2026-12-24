@@ -55,20 +55,20 @@ export const AppShell: React.FC = () => {
   const activeStreak = Math.max(streak.modern.current, streak.historical.current);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0b1120] text-slate-100">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#0b1120] text-slate-100">
       {/* Cabeçalho principal */}
       <header className="sticky top-0 z-30 border-b border-[#2a3852] bg-[#0f172a]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
           {/* Marca ChronoWorldle */}
           <NavLink
             to="/"
-            className="flex items-center gap-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563eb]"
+            className="flex min-w-0 items-center gap-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2563eb] sm:gap-2.5"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] shadow-md shadow-blue-950/50">
-              <Globe2 className="h-5 w-5 text-white" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] shadow-md shadow-blue-950/50 sm:h-9 sm:w-9">
+              <Globe2 className="h-4 w-4 text-white sm:h-5 sm:w-5" />
             </div>
-            <div>
-              <span className="text-base font-extrabold tracking-tight text-white sm:text-lg">
+            <div className="min-w-0">
+              <span className="block truncate text-sm font-extrabold tracking-tight text-white sm:text-lg">
                 CHRONO<span className="text-[#84cc16]">WORLD</span>
                 <span className="text-[#f59e0b]">LE</span>
               </span>
@@ -132,7 +132,7 @@ export const AppShell: React.FC = () => {
               type="button"
               onClick={() => setIsBackupOpen(true)}
               aria-label="Exportar ou importar backup em JSON"
-              className="flex items-center gap-1.5 rounded-xl border border-[#2a3852] bg-[#1e3a8a] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2563eb]"
+              className="flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#2a3852] bg-[#1e3a8a] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2563eb] sm:px-3"
             >
               <DatabaseBackup className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Backup</span>
@@ -154,7 +154,7 @@ export const AppShell: React.FC = () => {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+                    `flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-1.5 text-[11px] font-semibold transition-colors ${
                       isActive
                         ? 'bg-[#2563eb] text-white'
                         : 'text-slate-400 hover:bg-[#162032] hover:text-slate-200'
