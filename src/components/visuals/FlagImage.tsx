@@ -11,6 +11,7 @@ export interface FlagImageProps {
 const DARK_MONOCHROME_FLAG_SLUGS = [
   'imperio-hitita',
   'imperio-chola',
+  'dinastia-qin',
 ] as const;
 
 function isDarkMonochromeFlag(src: string): boolean {

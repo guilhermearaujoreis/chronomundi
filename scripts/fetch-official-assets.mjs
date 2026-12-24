@@ -391,8 +391,8 @@ export const HISTORICAL_ASSETS = {
     emblemFile: 'File:Coat of arms of Bavaria.svg',
   },
   'republica-federal-da-america-central': {
-    flagFile: 'File:Flag of the Federal Republic of Central America.svg',
-    emblemFile: 'File:Coat of arms of the Federal Republic of Central America.svg',
+    flagFile: 'File:Flag of Honduras (1839-1866).svg',
+    emblemFile: 'File:Phrygian cap.svg',
   },
   'califado-de-sokoto': {
     flagFile: 'File:Flag of the Sokoto Caliphate.svg',

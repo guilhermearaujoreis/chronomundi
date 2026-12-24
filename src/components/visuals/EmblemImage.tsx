@@ -18,6 +18,8 @@ const DARK_MONOCHROME_EMBLEM_SLUGS = [
   'dinastia-qin',
   'imperio-chola',
   'imperio-ashanti',
+  'imperio-marata',
+  'sultanato-de-deli',
 ] as const;
 
 function isDarkMonochromeEmblem(src: string): boolean {
