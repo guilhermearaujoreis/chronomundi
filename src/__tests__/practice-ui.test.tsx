@@ -37,10 +37,10 @@ describe('PracticePage UI (Fatia 3B)', () => {
     }) as HTMLOptionElement;
     expect(nameOptionInSubject2.disabled).toBe(true);
 
-    // Alternar para Modo Histórico atualiza contagem para 75 e remove assuntos exclusivos de Mundo Atual
+    // Alternar para Modo Histórico atualiza contagem para 100 e remove assuntos exclusivos de Mundo Atual
     fireEvent.click(screen.getByRole('tab', { name: 'Modo Histórico' }));
     expect(screen.getByTestId('eligible-count')).toHaveTextContent(
-      '75 territórios históricos'
+      '100 territórios históricos'
     );
     expect(screen.getByLabelText('Era Histórica')).toBeInTheDocument();
     expect(
@@ -69,7 +69,7 @@ describe('PracticePage UI (Fatia 3B)', () => {
       (screen.getByLabelText('Era Histórica') as HTMLSelectElement).value
     ).toBe('Antiguidade');
     expect(screen.getByTestId('eligible-count')).toHaveTextContent(
-      '15 territórios históricos'
+      '20 territórios históricos'
     );
   });
 

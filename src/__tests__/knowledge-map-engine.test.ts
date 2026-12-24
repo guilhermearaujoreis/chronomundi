@@ -171,7 +171,7 @@ describe('knowledgeMapEngine — Agregações por Continente (197) e Era (75)', 
     expect(overall.exploredCount).toBe(3);
   });
 
-  it('agrega todas as 75 entidades históricas nas 5 eras com contagens consistentes', () => {
+  it('agrega todas as 100 entidades históricas nas 5 eras com contagens consistentes', () => {
     const knowledgeById: Record<string, EntityKnowledge> = {
       'imperio-romano': makeKnowledge({
         silhouette: 90,

@@ -15,6 +15,9 @@ const DARK_MONOCHROME_EMBLEM_SLUGS = [
   'califado-abassida',
   'imperio-hitita',
   'dinastia-ming',
+  'dinastia-qin',
+  'imperio-chola',
+  'imperio-ashanti',
 ] as const;
 
 function isDarkMonochromeEmblem(src: string): boolean {

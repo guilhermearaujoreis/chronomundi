@@ -200,9 +200,9 @@ describe('integridade: países soberanos', () => {
 });
 
 describe('integridade: entidades históricas', () => {
-  it('contém exatamente 75 entidades com IDs únicos em kebab-case', () => {
-    expect(HISTORICAL_TERRITORIES).toHaveLength(75);
-    expect(HISTORICAL_BY_ID.size).toBe(75);
+  it('contém exatamente 100 entidades com IDs únicos em kebab-case', () => {
+    expect(HISTORICAL_TERRITORIES).toHaveLength(100);
+    expect(HISTORICAL_BY_ID.size).toBe(100);
     for (const h of HISTORICAL_TERRITORIES) {
       expect(h.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     }

@@ -7247,5 +7247,2359 @@
     "flagPath": "/flags/historical/reino-do-laos.svg",
     "emblemPath": "/emblems/historical/reino-do-laos.svg",
     "customGeoJsonPath": "/geo/historical/reino-do-laos.geo.json"
+  },
+  {
+    "id": "dinastia-qin",
+    "namePt": "Dinastia Qin",
+    "aliases": [
+      "Império Qin",
+      "Dinastia Ch'in",
+      "Dinastia Qin (221–206 a.C.)"
+    ],
+    "era": "Antiguidade",
+    "startYear": -221,
+    "endYear": -206,
+    "difficulty": "medio",
+    "centroid": [
+      32.2963,
+      109.3488
+    ],
+    "capital": "Xianyang",
+    "capitalCoords": [
+      34.3416,
+      108.7089
+    ],
+    "distractorPoints": [
+      [
+        20.0198,
+        110.7526
+      ],
+      [
+        29.9896,
+        122.2734
+      ],
+      [
+        26.4738,
+        101.7857
+      ]
+    ],
+    "flagPath": "/flags/historical/dinastia-qin.svg",
+    "emblemPath": "/emblems/historical/dinastia-qin.svg",
+    "emblemDescription": "Caracteres chineses antigos em escrita de selo gravados sobre fundo claro, representando a autoridade imperial unificada.",
+    "fallbackColors": [
+      "#1e293b",
+      "#b91c1c"
+    ],
+    "successorCountryIds": [
+      "CHN"
+    ],
+    "customGeoJsonPath": "/geo/historical/dinastia-qin.geo.json",
+    "historicalRivals": [
+      "Estados Combatentes",
+      "Xiongnu"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Centralizada Legalista",
+      "currencyPt": "Moeda Ban Liang de bronze com furo quadrado central"
+    },
+    "landmark": {
+      "namePt": "Exército de Terracota de Xi'an",
+      "descriptionPt": "Milhares de estátuas de guerreiros e cavalos em terracota em tamanho real enterradas para guardar o mausoléu do primeiro imperador.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Terracotta_Army%2C_View_of_Pit_1.jpg/800px-Terracotta_Army%2C_View_of_Pit_1.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a Dinastia Qin (221–206 a.C.)?",
+        "optionsPt": [
+          "Foi a primeira dinastia a unificar a China imperial, padronizando escrita, pesos, medidas e eixos de carroças.",
+          "Durou mais de quatrocentos anos sob governo democrático.",
+          "Adotou o alfabeto latino como sistema oficial de escrita.",
+          "Teve sua capital situada na ilha de Taiwan."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual obra monumental de defesa começou a ser conectada e expandida em larga escala durante o reinado de Qin Shi Huang?",
+        "optionsPt": [
+          "Grande Muralha da China",
+          "Muralha de Adriano",
+          "Canal do Panamá",
+          "Aqueduto de Segóvia"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual filosofia política orientou a administração centralizada e os códigos de leis rigorosos da Dinastia Qin?",
+        "optionsPt": [
+          "Estoicismo",
+          "Legalismo",
+          "Epicurismo",
+          "Escolástica"
+        ],
+        "correctIndex": 1
+      }
+    }
+  },
+  {
+    "id": "reino-de-cuxe",
+    "namePt": "Reino de Cuxe",
+    "aliases": [
+      "Cuxe",
+      "Kush",
+      "Reino de Kush",
+      "Núbia Meroítica"
+    ],
+    "era": "Antiguidade",
+    "startYear": -1070,
+    "endYear": 350,
+    "difficulty": "dificil",
+    "centroid": [
+      16.7286,
+      30.0892
+    ],
+    "capital": "Meroé",
+    "capitalCoords": [
+      16.9381,
+      33.7486
+    ],
+    "distractorPoints": [
+      [
+        10.5989,
+        24.2228
+      ],
+      [
+        24.142,
+        29.0714
+      ],
+      [
+        18.3346,
+        24.2228
+      ]
+    ],
+    "flagPath": "/flags/historical/reino-de-cuxe.svg",
+    "emblemPath": "/emblems/historical/reino-de-cuxe.svg",
+    "emblemDescription": "Figura sagrada com cabeça de leão coroada pelo disco solar e serpentes uraei, divindade guerreira venerada nos templos do Alto Nilo.",
+    "fallbackColors": [
+      "#ca8a04",
+      "#1e293b"
+    ],
+    "successorCountryIds": [
+      "SDN",
+      "EGY"
+    ],
+    "customGeoJsonPath": "/geo/historical/reino-de-cuxe.geo.json",
+    "historicalRivals": [
+      "Império Novo do Egito",
+      "Império Romano",
+      "Reino de Axum"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Sagrada Núbia (com rainhas-mães Candaces)",
+      "currencyPt": "Escambo em ouro, marfim e moedas egípcias/romanas importadas"
+    },
+    "landmark": {
+      "namePt": "Pirâmides de Meroé",
+      "descriptionPt": "Necrópole real com dezenas de pirâmides íngremes de arenito erguidas para reis e rainhas cuxitas no deserto sudanês.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Meroe_pyramids.jpg/800px-Meroe_pyramids.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Reino de Cuxe (1070 a.C.–350 d.C.)?",
+        "optionsPt": [
+          "Seus governantes conquistaram o Egito no século VIII a.C., formando a XXV Dinastia de faraós núbios.",
+          "Nunca construiu pirâmides nem templos em pedra.",
+          "Estava localizado exclusivamente na Península Ibérica.",
+          "Foi fundado por navegadores fenícios no século I d.C."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Como eram chamadas as poderosas rainhas e rainhas-mães que governaram Meroé e lideraram exércitos contra Roma?",
+        "optionsPt": [
+          "Candaces (Kandake)",
+          "Czarinas",
+          "Dogaresas",
+          "Sultanas"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual reino etíope-eritreio invadiu e acelerou o colapso final de Meroé por volta de 350 d.C.?",
+        "optionsPt": [
+          "Reino de Axum",
+          "Cartago",
+          "Império Hitita",
+          "Império Mauria"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "imperio-seleucida",
+    "namePt": "Império Selêucida",
+    "aliases": [
+      "Imperio Seleucida",
+      "Reino Selêucida",
+      "Império dos Selêucidas"
+    ],
+    "era": "Antiguidade",
+    "startYear": -312,
+    "endYear": -63,
+    "difficulty": "dificil",
+    "centroid": [
+      34.5009,
+      52.166
+    ],
+    "capital": "Antioquia",
+    "capitalCoords": [
+      36.2021,
+      36.1606
+    ],
+    "distractorPoints": [
+      [
+        31.0714,
+        66.5
+      ],
+      [
+        40.2538,
+        53.0519
+      ],
+      [
+        27.6269,
+        53.0519
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-seleucida.svg",
+    "emblemPath": "/emblems/historical/imperio-seleucida.svg",
+    "emblemDescription": "Elefante de guerra em marcha, símbolo do poder militar helenístico nas campanhas da Ásia Ocidental e Central.",
+    "fallbackColors": [
+      "#475569",
+      "#eab308"
+    ],
+    "successorCountryIds": [
+      "SYR",
+      "IRQ",
+      "IRN",
+      "LBN",
+      "JOR",
+      "TKM",
+      "AFG",
+      "TUR"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-seleucida.geo.json",
+    "historicalRivals": [
+      "Egito Ptolomaico",
+      "Império Parta",
+      "República Romana",
+      "Império Mauria"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Helenística Diadoca",
+      "currencyPt": "Tetradracma de prata no padrão ático com efígie real"
+    },
+    "landmark": {
+      "namePt": "Ruínas de Apameia na Síria",
+      "descriptionPt": "Grande cidade helenística fundada por Seleuco I Nicátor com famosa colunata monumental no vale do Orontes.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Apamea_01.jpg/800px-Apamea_01.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Selêucida (312–63 a.C.)?",
+        "optionsPt": [
+          "Surgiu da partilha do império de Alexandre, o Grande, estendendo-se da Anatólia e Síria até a Pérsia e a Báctria.",
+          "Foi fundado por generais romanos após a queda de Cartago.",
+          "Limitava-se exclusivamente às ilhas do Mar Egeu.",
+          "Nunca utilizou a língua grega em sua administração."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual símbolo marítimo e dinástico aparecia com frequência nas moedas dos reis selêucidas?",
+        "optionsPt": [
+          "Uma âncora invertida",
+          "Uma flor-de-lis",
+          "Um trevo de quatro folhas",
+          "Uma cruz maltesa"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual general romano anexou o que restava do território selêucida na Síria como província romana em 63 a.C.?",
+        "optionsPt": [
+          "Pompeu Magno",
+          "Marco Aurélio",
+          "Trajano",
+          "Constantino"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "reino-da-armenia",
+    "namePt": "Reino da Armênia (Artáxida)",
+    "aliases": [
+      "Reino da Armênia",
+      "Armênia Artáxida",
+      "Reino Artáxida",
+      "Reino da Armenia"
+    ],
+    "era": "Antiguidade",
+    "startYear": -189,
+    "endYear": 12,
+    "difficulty": "dificil",
+    "centroid": [
+      38.9544,
+      42.0715
+    ],
+    "capital": "Artaxata",
+    "capitalCoords": [
+      39.9539,
+      44.5444
+    ],
+    "distractorPoints": [
+      [
+        35.9871,
+        36.9571
+      ],
+      [
+        40.4571,
+        39.4
+      ],
+      [
+        37.7429,
+        41.2
+      ]
+    ],
+    "flagPath": "/flags/historical/reino-da-armenia.svg",
+    "emblemPath": "/emblems/historical/reino-da-armenia.svg",
+    "emblemDescription": "Duas águias afrontadas ladeando uma estrela ou roseta solar dourada em relevo heráldico real do Cáucaso.",
+    "fallbackColors": [
+      "#7b0633",
+      "#eab308"
+    ],
+    "successorCountryIds": [
+      "ARM",
+      "TUR",
+      "AZE",
+      "SYR"
+    ],
+    "customGeoJsonPath": "/geo/historical/reino-da-armenia.geo.json",
+    "historicalRivals": [
+      "República Romana",
+      "Império Parta",
+      "Reino do Ponto"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Helenística Caucasiana",
+      "currencyPt": "Tetradracmas de prata cunhadas por Tigranes II com tiara real"
+    },
+    "landmark": {
+      "namePt": "Templo de Garni",
+      "descriptionPt": "Templo colunado de estilo greco-romano preservado nos desfiladeiros da Armênia, testemunho da herança clássica do Cáucaso.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Garni_Temple_2019.jpg/800px-Garni_Temple_2019.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Reino da Armênia Artáxida (189 a.C.–12 d.C.)?",
+        "optionsPt": [
+          "Sob Tigranes, o Grande, alcançou seu apogeu territorial estendendo-se do Mar Cáspio até a Síria e o Mediterrâneo.",
+          "Ficava situado na Península Escandinava.",
+          "Foi fundado após as Cruzadas do século XII.",
+          "Não possuía cidades nem cunhagem própria de moedas."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual adorno real distintivo — adornado com estrela e águias — identificava Tigranes II em suas moedas?",
+        "optionsPt": [
+          "A tiara armênia pontuda",
+          "O cocar de penas asteca",
+          "O capacete coríntio espartano",
+          "A coroa de ferro lombarda"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual rei do Ponto foi aliado e sogro de Tigranes, o Grande, nas guerras contra a República Romana?",
+        "optionsPt": [
+          "Mitrídates VI Eupátor",
+          "Aníbal Barca",
+          "Ptolomeu I",
+          "Ciro, o Grande"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "atenas-classica",
+    "namePt": "Atenas Clássica (Liga de Delos)",
+    "aliases": [
+      "Atenas Clássica",
+      "Liga de Delos",
+      "Império Ateniense",
+      "Atenas Classica"
+    ],
+    "era": "Antiguidade",
+    "startYear": -478,
+    "endYear": -404,
+    "difficulty": "facil",
+    "centroid": [
+      39.2091,
+      25.6754
+    ],
+    "capital": "Atenas",
+    "capitalCoords": [
+      37.9838,
+      23.7275
+    ],
+    "distractorPoints": [
+      [
+        39.8857,
+        27.7278
+      ],
+      [
+        37.3143,
+        27.4557
+      ],
+      [
+        40.5211,
+        23.3077
+      ]
+    ],
+    "flagPath": "/flags/historical/atenas-classica.svg",
+    "emblemPath": "/emblems/historical/atenas-classica.svg",
+    "emblemDescription": "Coruja estilizada em perfil com grandes olhos dourados, ave sagrada associada à deusa da sabedoria e cunhada nas moedas de prata áticas.",
+    "fallbackColors": [
+      "#1e3a8a",
+      "#eab308"
+    ],
+    "successorCountryIds": [
+      "GRC",
+      "TUR"
+    ],
+    "customGeoJsonPath": "/geo/historical/atenas-classica.geo.json",
+    "historicalRivals": [
+      "Esparta (Liga do Peloponeso)",
+      "Império Persa Aquemênida",
+      "Siracusa"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Democracia Direta e Talassocracia Marítima",
+      "currencyPt": "Dracma e Tetradracma de prata ática (\"corujas\")"
+    },
+    "landmark": {
+      "namePt": "Partenon na Acrópole",
+      "descriptionPt": "Templo dórico de mármore erguido no século V a.C. em homenagem à deusa protetora da pólis, símbolo do apogeu clássico.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/The_Parthenon_in_Athens.jpg/800px-The_Parthenon_in_Athens.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre Atenas Clássica e a Liga de Delos (478–404 a.C.)?",
+        "optionsPt": [
+          "Nasceu como aliança naval contra a Pérsia e transformou-se em império marítimo financiado pelo tesouro da liga.",
+          "Era uma monarquia hereditária sem assembleias de cidadãos.",
+          "Nunca possuiu frota de trirremes no Mar Egeu.",
+          "Foi derrotada pela Dinastia Han na Guerra do Peloponeso."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual estadista liderou o apogeu cultural e político de Atenas no século V a.C., impulsionando as obras da Acrópole?",
+        "optionsPt": [
+          "Péricles",
+          "Leônidas",
+          "Pirro",
+          "Nero"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual conflito prolongado (431–404 a.C.) opôs Atenas e a Liga de Delos a Esparta e seus aliados?",
+        "optionsPt": [
+          "Guerra do Peloponeso",
+          "Guerras Púnicas",
+          "Guerra dos Cem Anos",
+          "Guerra da Crimeia"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "califado-fatimida",
+    "namePt": "Califado Fatímida",
+    "aliases": [
+      "Califado Fatimida",
+      "Império Fatímida",
+      "Fatímidas"
+    ],
+    "era": "Idade Média",
+    "startYear": 909,
+    "endYear": 1171,
+    "difficulty": "medio",
+    "centroid": [
+      27.961,
+      25.3102
+    ],
+    "capital": "Cairo",
+    "capitalCoords": [
+      30.0444,
+      31.2357
+    ],
+    "distractorPoints": [
+      [
+        33.8633,
+        10.7669
+      ],
+      [
+        20.9286,
+        40.5176
+      ],
+      [
+        22.0451,
+        22.4336
+      ]
+    ],
+    "flagPath": "/flags/historical/califado-fatimida.svg",
+    "emblemPath": "/emblems/historical/califado-fatimida.svg",
+    "emblemDescription": "Estandarte heráldico com leão rampante estilizado sobre campo bicolor, símbolo de poder dinástico medieval no Mediterrâneo islâmico.",
+    "fallbackColors": [
+      "#006e00",
+      "#eab308"
+    ],
+    "successorCountryIds": [
+      "EGY",
+      "TUN",
+      "LBY",
+      "SYR",
+      "LBN",
+      "JOR",
+      "ISR",
+      "PSE",
+      "SAU",
+      "ITA"
+    ],
+    "customGeoJsonPath": "/geo/historical/califado-fatimida.geo.json",
+    "historicalRivals": [
+      "Califado Abássida",
+      "Império Bizantino",
+      "Reino de Jerusalém (Cruzados)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Califado Islâmico Xiita Ismaelita",
+      "currencyPt": "Dinar de ouro fatímida (célebre por sua alta pureza)"
+    },
+    "landmark": {
+      "namePt": "Mesquita e Universidade de Al-Azhar",
+      "descriptionPt": "Fundada em 970 no Cairo, tornou-se um dos mais antigos e influentes centros de ensino islâmico do mundo.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Al-Azhar_Mosque_2019.jpg/800px-Al-Azhar_Mosque_2019.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Califado Fatímida (909–1171)?",
+        "optionsPt": [
+          "Fundou a cidade do Cairo (Al-Qahira) em 969 e governou grande parte do Norte da África, Sicília, Levante e Hejaz.",
+          "Era um califado budista sediado no Tibete.",
+          "Nunca controlou o Egito nem o Mar Vermelho.",
+          "Foi fundado pelos vikings após a conquista da Normandia."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual cor era associada ao estandarte dinástico dos fatímidas em contraste com o negro dos abássidas?",
+        "optionsPt": [
+          "Verde (e branco)",
+          "Roxo neon",
+          "Cinza metálico",
+          "Laranja fluorescente"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual líder militar e sultão aboliu o Califado Fatímida em 1171, instaurando a dinastia aiúbida no Egito?",
+        "optionsPt": [
+          "Saladino (Salah al-Din)",
+          "Gêngis Khan",
+          "Tamerlão",
+          "Solimão, o Magnífico"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "imperio-chola",
+    "namePt": "Império Chola",
+    "aliases": [
+      "Imperio Chola",
+      "Dinastia Chola",
+      "Cholas"
+    ],
+    "era": "Idade Média",
+    "startYear": 848,
+    "endYear": 1279,
+    "difficulty": "dificil",
+    "centroid": [
+      15.4264,
+      78.6827
+    ],
+    "capital": "Thanjavur",
+    "capitalCoords": [
+      10.787,
+      79.1378
+    ],
+    "distractorPoints": [
+      [
+        18.7255,
+        83.0714
+      ],
+      [
+        16.9509,
+        76.2143
+      ],
+      [
+        6.5017,
+        81.5652
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-chola.svg",
+    "emblemPath": "/emblems/historical/imperio-chola.svg",
+    "emblemDescription": "Tigre em perfil estilizado dentro de moldura octogonal, emblema heráldico real da dinastia tâmil do sul da Índia.",
+    "fallbackColors": [
+      "#b91c1c",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "IND",
+      "LKA"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-chola.geo.json",
+    "historicalRivals": [
+      "Império Pala",
+      "Chalukyas Ocidentais",
+      "Império Srivijaya"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Imperial Tâmil com Autonomia de Aldeias",
+      "currencyPt": "Kasu e Mada de ouro e prata"
+    },
+    "landmark": {
+      "namePt": "Templo Brihadeeswarar em Thanjavur",
+      "descriptionPt": "Obra-prima da arquitetura dravidiana em granito erguida por Rajaraja Chola I por volta de 1010, com torre monumental.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Brihadeeswarar_Temple_Thanjavur.jpg/800px-Brihadeeswarar_Temple_Thanjavur.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Chola (848–1279)?",
+        "optionsPt": [
+          "Construiu uma poderosa marinha que projetou influência pelo Oceano Índico até o Sudeste Asiático (Srivijaya).",
+          "Era um estado sem litoral situado nos Alpes suíços.",
+          "Proibiu a fundição de esculturas em bronze e a construção de templos.",
+          "Adotou o francês como idioma oficial da corte."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual arte em metal atingiu excelência mundial no período Chola, destacando-se pela escultura de Shiva Nataraja?",
+        "optionsPt": [
+          "Escultura em bronze por cera perdida",
+          "Porcelana azul Ming",
+          "Vitrais góticos",
+          "Mosaicos bizantinos em vidro"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual imperador Chola liderou a expedição naval ultramarina de 1025 contra o Império Srivijaya no Estreito de Malaca?",
+        "optionsPt": [
+          "Rajendra Chola I",
+          "Ashoka",
+          "Akbar",
+          "Shivaji"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "imperio-majapahit",
+    "namePt": "Império Majapahit",
+    "aliases": [
+      "Imperio Majapahit",
+      "Reino de Majapahit"
+    ],
+    "era": "Idade Média",
+    "startYear": 1293,
+    "endYear": 1527,
+    "difficulty": "dificil",
+    "centroid": [
+      -0.6759,
+      111.326
+    ],
+    "capital": "Trowulan",
+    "capitalCoords": [
+      -7.5542,
+      112.3828
+    ],
+    "distractorPoints": [
+      [
+        3.9811,
+        96.7585
+      ],
+      [
+        6.1144,
+        116.4825
+      ],
+      [
+        -1.4765,
+        123.3905
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-majapahit.svg",
+    "emblemPath": "/emblems/historical/imperio-majapahit.svg",
+    "emblemDescription": "Sol radiante dourado com oito raios cardeais e intercardeais envolto por coroa ornamental hindu-javanesa.",
+    "fallbackColors": [
+      "#dc2626",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "IDN",
+      "MYS"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-majapahit.geo.json",
+    "historicalRivals": [
+      "Dinastia Yuan",
+      "Reino de Sunda",
+      "Sultanato de Malaca"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Império Talassocrático Hindu-Budista Javanês",
+      "currencyPt": "Moedas de ouro/prata Gobog e moedas chinesas importadas"
+    },
+    "landmark": {
+      "namePt": "Portal Bajang Ratu em Trowulan",
+      "descriptionPt": "Portão cerimonial em tijolo vermelho de estilo paduraksa preservado na antiga capital imperial no leste de Java.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Gapura_Bajang_Ratu.jpg/800px-Gapura_Bajang_Ratu.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Majapahit (1293–1527)?",
+        "optionsPt": [
+          "Com base em Java, foi o último grande império hindu-budista do arquipélago indonésio, controlando rotas de especiarias.",
+          "Localizava-se na costa oeste da África.",
+          "Foi fundado por colonizadores portugueses no século XVII.",
+          "Jamais manteve comércio marítimo com a China."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual famoso primeiro-ministro (Mahapatih) juramentou unificar o arquipélago (Nusantara) sob o governo de Majapahit?",
+        "optionsPt": [
+          "Gajah Mada",
+          "Zheng He",
+          "Kublai Khan",
+          "Jayavarman VII"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "As forças de qual império estrangeiro foram repelidas por Raden Wijaya em 1293 na fundação de Majapahit?",
+        "optionsPt": [
+          "Dinastia Yuan (Império Mongol)",
+          "Império Otomano",
+          "Império Espanhol",
+          "Império Britânico"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "sultanato-de-deli",
+    "namePt": "Sultanato de Délhi",
+    "aliases": [
+      "Sultanato de Deli",
+      "Sultanato de Delhi"
+    ],
+    "era": "Idade Média",
+    "startYear": 1206,
+    "endYear": 1526,
+    "difficulty": "medio",
+    "centroid": [
+      25.9654,
+      76.9836
+    ],
+    "capital": "Délhi",
+    "capitalCoords": [
+      28.6139,
+      77.209
+    ],
+    "distractorPoints": [
+      [
+        21.5385,
+        91.9462
+      ],
+      [
+        25.6503,
+        63.1577
+      ],
+      [
+        19.9286,
+        82.0707
+      ]
+    ],
+    "flagPath": "/flags/historical/sultanato-de-deli.svg",
+    "emblemPath": "/emblems/historical/sultanato-de-deli.svg",
+    "emblemDescription": "Crescente e estrela de cinco pontas em verde sobre fundo neutro, símbolo tradicional da herança islâmica no norte da Índia.",
+    "fallbackColors": [
+      "#475569",
+      "#16a34a"
+    ],
+    "successorCountryIds": [
+      "IND",
+      "PAK",
+      "BGD"
+    ],
+    "customGeoJsonPath": "/geo/historical/sultanato-de-deli.geo.json",
+    "historicalRivals": [
+      "Império Mongol",
+      "Reinos Rajputs",
+      "Império Vijayanagara",
+      "Império Timúrida"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Sultanato Islâmico Turco-Afegão (Cinco Dinastias)",
+      "currencyPt": "Tanka de prata e Jital de cobre padronizados"
+    },
+    "landmark": {
+      "namePt": "Qutb Minar em Délhi",
+      "descriptionPt": "Minarete de arenito vermelho e mármore com 72,5 metros de altura, marco fundador da arquitetura indo-islâmica.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Qutb_Minar_2011.jpg/500px-Qutb_Minar_2011.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Sultanato de Délhi (1206–1526)?",
+        "optionsPt": [
+          "Foi governado por cinco dinastias sucessivas e repeliu diversas invasões mongóis ao norte da Índia.",
+          "Nunca controlou a planície indo-gangética.",
+          "Teve sua capital situada em Calcutá durante toda a sua existência.",
+          "Foi fundado pela Companhia Britânica das Índias Orientais."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Quem foi a única mulher a governar como sultana soberana do Sultanato de Délhi (1236–1240)?",
+        "optionsPt": [
+          "Razia Sultana",
+          "Cleópatra VII",
+          "Noor Jahan",
+          "Rani Lakshmibai"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual batalha de 1526 pôs fim ao Sultanato de Délhi e deu início ao Império Mogol na Índia?",
+        "optionsPt": [
+          "Primeira Batalha de Panipat",
+          "Batalha de Plassey",
+          "Batalha de Manzikert",
+          "Batalha de Talikota"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "grao-ducado-da-lituania",
+    "namePt": "Grão-Ducado da Lituânia",
+    "aliases": [
+      "Grao-Ducado da Lituania",
+      "Lituânia Medieval"
+    ],
+    "era": "Idade Média",
+    "startYear": 1236,
+    "endYear": 1795,
+    "difficulty": "medio",
+    "centroid": [
+      50.8709,
+      29.4754
+    ],
+    "capital": "Vilnius",
+    "capitalCoords": [
+      54.6872,
+      25.2797
+    ],
+    "distractorPoints": [
+      [
+        48.4272,
+        37.3866
+      ],
+      [
+        48.4272,
+        26.4939
+      ],
+      [
+        51.6204,
+        31.9403
+      ]
+    ],
+    "flagPath": "/flags/historical/grao-ducado-da-lituania.svg",
+    "emblemPath": "/emblems/historical/grao-ducado-da-lituania.svg",
+    "emblemDescription": "Escudo vermelho com cavaleiro armado em corcel branco empunhando espada e escudo com cruz dupla dourada (Vytis / Pogoń).",
+    "fallbackColors": [
+      "#b91c1c",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "LTU",
+      "BLR",
+      "UKR",
+      "POL"
+    ],
+    "customGeoJsonPath": "/geo/historical/grao-ducado-da-lituania.geo.json",
+    "historicalRivals": [
+      "Ordem Teutônica",
+      "Grão-Principado de Moscou",
+      "Canato da Crimeia"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Grão-Ducado Monárquico (depois em União Real com a Polônia)",
+      "currencyPt": "Groschen lituano e Lingotes de prata (izroys)"
+    },
+    "landmark": {
+      "namePt": "Castelo da Ilha de Trakai",
+      "descriptionPt": "Castelo gótico em tijolo vermelho erguido sobre uma ilha do Lago Galvė no século XIV, residência dos grão-duques.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Trakai_Castle_Lithuania.jpg/800px-Trakai_Castle_Lithuania.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Grão-Ducado da Lituânia (1236–1795)?",
+        "optionsPt": [
+          "No século XV, foi o maior Estado da Europa em extensão territorial, indo do Mar Báltico até as proximidades do Mar Negro.",
+          "Nunca teve acesso ao Mar Báltico nem fronteiras na Europa Oriental.",
+          "Adotou o islamismo como religião oficial no século XIII.",
+          "Foi fundado por navegadores venezianos no Mediterrâneo."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual grão-duque liderou a expansão máxima do Grão-Ducado no início do século XV e comandou a vitória em Grunwald (1410)?",
+        "optionsPt": [
+          "Vitautas, o Grande (Vytautas)",
+          "Ivan, o Terrível",
+          "Gustavo Adolfo",
+          "Carlos Magno"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual tratado de 1569 uniu formalmente o Grão-Ducado da Lituânia e o Reino da Polônia na República das Duas Nações?",
+        "optionsPt": [
+          "União de Lublin",
+          "Paz de Vestfália",
+          "Tratado de Tordesilhas",
+          "Tratado de Brest-Litovsk"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "imperio-marata",
+    "namePt": "Império Marata",
+    "aliases": [
+      "Imperio Marata",
+      "Confederação Marata",
+      "Império Maratha"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1674,
+    "endYear": 1818,
+    "difficulty": "medio",
+    "centroid": [
+      22.2968,
+      77.8396
+    ],
+    "capital": "Pune",
+    "capitalCoords": [
+      18.5204,
+      73.8567
+    ],
+    "distractorPoints": [
+      [
+        25.9286,
+        83.5
+      ],
+      [
+        28.7143,
+        73.5
+      ],
+      [
+        17.5714,
+        81
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-marata.svg",
+    "emblemPath": "/emblems/historical/imperio-marata.svg",
+    "emblemDescription": "Selo octogonal vermelho-carmim com inscrições em sânscrito em escrita devanágari, símbolo da soberania de Chhatrapati Shivaji.",
+    "fallbackColors": [
+      "#ea580c",
+      "#b91c1c"
+    ],
+    "successorCountryIds": [
+      "IND"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-marata.geo.json",
+    "historicalRivals": [
+      "Império Mogol",
+      "Império Durrani",
+      "Companhia Britânica das Índias Orientais"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Confederação Monárquica liderada pelos Peshwas",
+      "currencyPt": "Rúpia marata de prata e Hon de ouro"
+    },
+    "landmark": {
+      "namePt": "Forte de Raigad",
+      "descriptionPt": "Fortaleza montanhosa nos Gates Ocidentais onde Shivaji Maharaj foi coroado em 1674 como soberano independente.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Raigad_Fort_Maharashtra.jpg/800px-Raigad_Fort_Maharashtra.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Marata (1674–1818)?",
+        "optionsPt": [
+          "Expandiu-se do Planalto do Decão para dominar grande parte do subcontinente indiano no século XVIII, encerrando a hegemonia mogol.",
+          "Ficava restrito à ilha de Sri Lanka.",
+          "Foi fundado por mercadores holandeses em Jacarta.",
+          "Nunca enfrentou os britânicos em conflito armado."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual estandarte triangular em tom açafrão-alaranjado simbolizava os exércitos maratas?",
+        "optionsPt": [
+          "Bhagwa Dhwaj",
+          "Union Jack",
+          "Tricolor jacobino",
+          "Estandarte do Dragão Qing"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Quem foi o fundador e primeiro Chhatrapati do Império Marata, coroado em Raigad em 1674?",
+        "optionsPt": [
+          "Shivaji Maharaj",
+          "Aurangzeb",
+          "Tipu Sultan",
+          "Ranjit Singh"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "republica-de-genova",
+    "namePt": "República de Gênova",
+    "aliases": [
+      "Republica de Genova",
+      "Sereníssima República de Gênova"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1005,
+    "endYear": 1797,
+    "difficulty": "medio",
+    "centroid": [
+      43.6174,
+      8.8571
+    ],
+    "capital": "Gênova",
+    "capitalCoords": [
+      44.4056,
+      8.9463
+    ],
+    "distractorPoints": [
+      [
+        41.6191,
+        9.2734
+      ],
+      [
+        42.7884,
+        9.4149
+      ],
+      [
+        43.9153,
+        7.8714
+      ]
+    ],
+    "flagPath": "/flags/historical/republica-de-genova.svg",
+    "emblemPath": "/emblems/historical/republica-de-genova.svg",
+    "emblemDescription": "Escudo branco com cruz vermelha de São Jorge sustentado por dois grifos dourados sob coroa ducal.",
+    "fallbackColors": [
+      "#be1622",
+      "#f8fafc"
+    ],
+    "successorCountryIds": [
+      "ITA",
+      "FRA"
+    ],
+    "customGeoJsonPath": "/geo/historical/republica-de-genova.geo.json",
+    "historicalRivals": [
+      "República de Veneza",
+      "República de Pisa",
+      "Reino da França"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Marítima Oligárquica (governada por Doges)",
+      "currencyPt": "Genovino de ouro e Lira genovesa"
+    },
+    "landmark": {
+      "namePt": "Lanterna de Gênova e Palazzo San Giorgio",
+      "descriptionPt": "Farol histórico do século XII (reconstruído em 1543) e palácio sede do primeiro grande banco público europeu.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Lanterna_di_Genova_2018.jpg/800px-Lanterna_di_Genova_2018.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a República de Gênova (1005–1797)?",
+        "optionsPt": [
+          "Foi uma das grandes repúblicas marítimas italianas, controlando a Córsega e entrepostos comerciais do Mediterrâneo ao Mar Negro.",
+          "Nunca possuiu portos no Mar Tirreno ou no Mar da Ligúria.",
+          "Foi governada por imperadores bizantinos até 1797.",
+          "Teve sua capital situada em Milão."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual instituição financeira fundada em Gênova em 1407 é considerada um dos primeiros bancos públicos da história?",
+        "optionsPt": [
+          "Banco de São Jorge (Casa di San Giorgio)",
+          "Banco da Inglaterra",
+          "Reserva Federal",
+          "Banco Medici de Florença"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Em 1768, pelo Tratado de Versalhes, a República de Gênova cedeu qual ilha mediterrânea à França?",
+        "optionsPt": [
+          "Córsega",
+          "Sardenha",
+          "Sicília",
+          "Creta"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "reino-de-ayutthaya",
+    "namePt": "Reino de Ayutthaya",
+    "aliases": [
+      "Ayutthaya",
+      "Reino do Sião (Ayutthaya)"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1351,
+    "endYear": 1767,
+    "difficulty": "dificil",
+    "centroid": [
+      15.1905,
+      102.2782
+    ],
+    "capital": "Ayutthaya",
+    "capitalCoords": [
+      14.3532,
+      100.5689
+    ],
+    "distractorPoints": [
+      [
+        6.5441,
+        99.6343
+      ],
+      [
+        11.9748,
+        106.1458
+      ],
+      [
+        19.5714,
+        103.4779
+      ]
+    ],
+    "flagPath": "/flags/historical/reino-de-ayutthaya.svg",
+    "emblemPath": "/emblems/historical/reino-de-ayutthaya.svg",
+    "emblemDescription": "Selo real antigo em traço vermelho representando a ave mítica Garuda de asas abertas, símbolo da realeza siamesa.",
+    "fallbackColors": [
+      "#a51931",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "THA",
+      "KHM",
+      "LAO"
+    ],
+    "customGeoJsonPath": "/geo/historical/reino-de-ayutthaya.geo.json",
+    "historicalRivals": [
+      "Dinastia Toungoo (Birmânia)",
+      "Império Khmer",
+      "Reino de Lan Xang"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Absoluta Devaraja (Realeza Sagrada Budista)",
+      "currencyPt": "Pod Duang (moedas esféricas de prata \"bala\")"
+    },
+    "landmark": {
+      "namePt": "Wat Chaiwatthanaram em Ayutthaya",
+      "descriptionPt": "Complexo de templos budistas com prang central em estilo khmer às margens do rio Chao Phraya.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Wat_Chaiwatthanaram_Ayutthaya.jpg/800px-Wat_Chaiwatthanaram_Ayutthaya.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Reino de Ayutthaya (1351–1767)?",
+        "optionsPt": [
+          "Foi uma potência cosmopolita do Sudeste Asiático que manteve embaixadas com a França de Luís XIV, Portugal, Japão e China.",
+          "Ficava localizado na costa do Mar Negro.",
+          "Nunca praticou o budismo teravada.",
+          "Foi fundado no século XX após a Segunda Guerra Mundial."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Como eram chamadas as peculiares moedas de prata em formato de esfera dobrada usadas em Ayutthaya?",
+        "optionsPt": [
+          "Pod Duang (\"moedas-bala\")",
+          "Ducatões venezianos",
+          "Rublos de platina",
+          "Dólares espanhóis"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual império vizinho destruiu e saqueou a capital Ayutthaya em 1767, encerrando o período?",
+        "optionsPt": [
+          "Dinastia Konbaung da Birmânia",
+          "Império Otomano",
+          "Império Espanhol",
+          "Império Russo"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "imperio-ashanti",
+    "namePt": "Império Ashanti",
+    "aliases": [
+      "Imperio Ashanti",
+      "Império Asante",
+      "Confederação Ashanti"
+    ],
+    "era": "Era Moderna",
+    "startYear": 1670,
+    "endYear": 1902,
+    "difficulty": "medio",
+    "centroid": [
+      7.8551,
+      -1.8772
+    ],
+    "capital": "Kumasi",
+    "capitalCoords": [
+      6.6885,
+      -1.6244
+    ],
+    "distractorPoints": [
+      [
+        10.2517,
+        0.3448
+      ],
+      [
+        8.8706,
+        -5.0725
+      ],
+      [
+        5.7236,
+        -4.645
+      ]
+    ],
+    "flagPath": "/flags/historical/imperio-ashanti.svg",
+    "emblemPath": "/emblems/historical/imperio-ashanti.svg",
+    "emblemDescription": "Símbolo tradicional Adinkra \"Gye Nyame\" em traços curvos estilizados, representando a supremacia divina na cultura Akan.",
+    "fallbackColors": [
+      "#16a34a",
+      "#eab308"
+    ],
+    "successorCountryIds": [
+      "GHA",
+      "CIV",
+      "TGO"
+    ],
+    "customGeoJsonPath": "/geo/historical/imperio-ashanti.geo.json",
+    "historicalRivals": [
+      "Confederação Fante",
+      "Reino de Denkyira",
+      "Império Britânico"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Confederação Monárquica Akan sob o Asantehene",
+      "currencyPt": "Pó de ouro pesado com pesos geométricos de latão (abrammuo)"
+    },
+    "landmark": {
+      "namePt": "Edifícios Tradicionais Asante em Kumasi",
+      "descriptionPt": "Santuários e palácios com paredes de barro esculpidas em relevos geométricos e simbólicos, patrimônio da África Ocidental.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Asante_Traditional_Buildings_2.jpg/800px-Asante_Traditional_Buildings_2.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Império Ashanti (1670–1902)?",
+        "optionsPt": [
+          "Construiu um estado altamente organizado na África Ocidental, famoso pelo comércio de ouro, tecidos Kente e resistência aos britânicos.",
+          "Ficava situado no sul da Península Arábica.",
+          "Nunca utilizou ouro em sua economia nem em sua corte.",
+          "Foi fundado por exploradores espanhóis no século XVI."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual objeto sagrado — jamais tocado pelo chão — simbolizava a alma e a unidade política da nação Ashanti?",
+        "optionsPt": [
+          "O Trono Dourado (Sika Dwa Kofi)",
+          "A Arca de Jade",
+          "A Espada de Damasco",
+          "O Cetro de Ônix"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Quem liderou a última grande guerra de resistência Ashanti contra os britânicos em 1900, conhecida como Guerra do Trono Dourado?",
+        "optionsPt": [
+          "Yaa Asantewaa (Rainha-Mãe de Ejisu)",
+          "Shaka Zulu",
+          "Mansa Musa",
+          "Menelik II"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "estados-papais",
+    "namePt": "Estados Papais",
+    "aliases": [
+      "Estados da Igreja",
+      "Patrimônio de São Pedro",
+      "Estado Pontifício"
+    ],
+    "era": "Era Moderna",
+    "startYear": 756,
+    "endYear": 1870,
+    "difficulty": "facil",
+    "centroid": [
+      42.9353,
+      12.5906
+    ],
+    "capital": "Roma",
+    "capitalCoords": [
+      41.9028,
+      12.4964
+    ],
+    "distractorPoints": [
+      [
+        44.3714,
+        11.6857
+      ],
+      [
+        43.3143,
+        13.6143
+      ],
+      [
+        43.3143,
+        12.0714
+      ]
+    ],
+    "flagPath": "/flags/historical/estados-papais.svg",
+    "emblemPath": "/emblems/historical/estados-papais.svg",
+    "emblemDescription": "Tiara tríplice dourada sobre duas chaves cruzadas — uma de ouro e outra de prata — atadas por cordão escarlate.",
+    "fallbackColors": [
+      "#de2719",
+      "#ffc500"
+    ],
+    "successorCountryIds": [
+      "ITA",
+      "VAT"
+    ],
+    "customGeoJsonPath": "/geo/historical/estados-papais.geo.json",
+    "historicalRivals": [
+      "República de Veneza",
+      "Reino da Sardenha",
+      "Primeiro Império Francês"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Eletiva Teocrática Soberana",
+      "currencyPt": "Scudo papal de prata e Lira pontifícia"
+    },
+    "landmark": {
+      "namePt": "Castelo de Santo Ângelo em Roma",
+      "descriptionPt": "Antigo mausoléu romano convertido em fortaleza e residência fortificada papal às margens do rio Tibre.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Castel_Sant%27Angelo_%28Rome%29_-_2022.jpg/800px-Castel_Sant%27Angelo_%28Rome%29_-_2022.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre os Estados Papais (756–1870)?",
+        "optionsPt": [
+          "Governaram o centro da Península Itálica por mais de um milênio até serem incorporados ao Reino da Itália durante o Risorgimento.",
+          "Abrangiam toda a Península Ibérica e a Irlanda.",
+          "Foram fundados em 1929 pelo Tratado de Latrão.",
+          "Tinham como capital a cidade de Nápoles."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Quais cores formavam o estandarte tradicional dos Estados Papais antes da reforma de 1808?",
+        "optionsPt": [
+          "Vermelho carmesim e dourado (amarelo)",
+          "Azul e preto",
+          "Verde e roxo",
+          "Branco e azul-turquesa"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual evento de 20 de setembro de 1870 marcou o fim territorial dos Estados Papais e a incorporação de Roma à Itália?",
+        "optionsPt": [
+          "Tomada de Roma (Brecha de Porta Pia)",
+          "Batalha de Lepanto",
+          "Paz de Augsburgo",
+          "Congresso de Viena"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "reino-da-baviera",
+    "namePt": "Reino da Baviera",
+    "aliases": [
+      "Baviera",
+      "Reino da Baviera (1805–1918)"
+    ],
+    "era": "Século XIX",
+    "startYear": 1805,
+    "endYear": 1918,
+    "difficulty": "medio",
+    "centroid": [
+      48.9954,
+      10.9946
+    ],
+    "capital": "Munique",
+    "capitalCoords": [
+      48.1351,
+      11.582
+    ],
+    "distractorPoints": [
+      [
+        50.0913,
+        9.6879
+      ],
+      [
+        49.6225,
+        12.4394
+      ],
+      [
+        48.6851,
+        9.6879
+      ]
+    ],
+    "flagPath": "/flags/historical/reino-da-baviera.svg",
+    "emblemPath": "/emblems/historical/reino-da-baviera.svg",
+    "emblemDescription": "Escudo esquartelado com losangos diagonais brancos e azul-celeste ao centro, sustentado por dois leões dourados sob coroa.",
+    "fallbackColors": [
+      "#0098d4",
+      "#f8fafc"
+    ],
+    "successorCountryIds": [
+      "DEU"
+    ],
+    "customGeoJsonPath": "/geo/historical/reino-da-baviera.geo.json",
+    "historicalRivals": [
+      "Reino da Prússia",
+      "Império Austríaco"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Constitucional sob a Casa de Wittelsbach",
+      "currencyPt": "Florim bávaro (Gulden) e Marco de ouro alemão"
+    },
+    "landmark": {
+      "namePt": "Castelo de Neuschwanstein",
+      "descriptionPt": "Palácio romântico do século XIX erguido nos Alpes Bávaros pelo rei Luís II em homenagem a Richard Wagner.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Schloss_Neuschwanstein_2013.jpg/800px-Schloss_Neuschwanstein_2013.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Reino da Baviera (1805–1918)?",
+        "optionsPt": [
+          "Foi elevado a reino durante as guerras napoleônicas e manteve autonomia militar e ferroviária dentro do Império Alemão a partir de 1871.",
+          "Ficava situado na costa do Mar do Norte.",
+          "Nunca participou da Confederação Germânica.",
+          "Foi governado pela dinastia Bourbon."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual festival anual inaugurado em Munique em 1810 para celebrar o casamento do príncipe herdeiro Luís tornou-se famoso mundialmente?",
+        "optionsPt": [
+          "Oktoberfest",
+          "Carnaval de Veneza",
+          "Festival de Cannes",
+          "La Tomatina"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual dinastia governou a Baviera por mais de sete séculos até a abdicação de Luís III em novembro de 1918?",
+        "optionsPt": [
+          "Casa de Wittelsbach",
+          "Casa de Habsburgo",
+          "Casa de Hohenzollern",
+          "Casa de Saboia"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "republica-federal-da-america-central",
+    "namePt": "República Federal da América Central",
+    "aliases": [
+      "Republica Federal da America Central",
+      "Províncias Unidas da América Central"
+    ],
+    "era": "Século XIX",
+    "startYear": 1823,
+    "endYear": 1841,
+    "difficulty": "medio",
+    "centroid": [
+      13.8097,
+      -86.8937
+    ],
+    "capital": "Cidade da Guatemala",
+    "capitalCoords": [
+      14.6349,
+      -90.5069
+    ],
+    "distractorPoints": [
+      [
+        9.4636,
+        -83.9464
+      ],
+      [
+        15.0327,
+        -83.9464
+      ],
+      [
+        12.2481,
+        -86.7092
+      ]
+    ],
+    "flagPath": "/flags/historical/republica-federal-da-america-central.svg",
+    "emblemPath": "/emblems/historical/republica-federal-da-america-central.svg",
+    "emblemDescription": "Triângulo equilátero dourado exibindo cinco vulcões banhados por dois oceanos sob barrete frígio vermelho e arco-íris.",
+    "fallbackColors": [
+      "#38bdf8",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "GTM",
+      "SLV",
+      "HND",
+      "NIC",
+      "CRI"
+    ],
+    "customGeoJsonPath": "/geo/historical/republica-federal-da-america-central.geo.json",
+    "historicalRivals": [
+      "Primeiro Império Mexicano",
+      "Império Britânico (Honduras Britânica)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Federal Presidencialista",
+      "currencyPt": "Real e Escudo da América Central (ouro e prata)"
+    },
+    "landmark": {
+      "namePt": "Catedral Metropolitana da Cidade da Guatemala",
+      "descriptionPt": "Templo neoclássico erguido na antiga praça maior que serviu de centro cívico da federação centro-americana.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Catedral_Metropolitana_Guatemala_2019.jpg/800px-Catedral_Metropolitana_Guatemala_2019.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a República Federal da América Central (1823–1841)?",
+        "optionsPt": [
+          "Reuniu Guatemala, El Salvador, Honduras, Nicarágua e Costa Rica após a separação do Primeiro Império Mexicano.",
+          "Incluía o Brasil, a Argentina e o Chile.",
+          "Foi uma monarquia absoluta governada de Madri.",
+          "Manteve a escravidão legalizada até o século XX."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "O que representam os cinco vulcões presentes no brasão da República Federal da América Central?",
+        "optionsPt": [
+          "Os cinco Estados-membros da federação banhados pelo Pacífico e pelo Caribe",
+          "As cinco ilhas das Grandes Antilhas",
+          "Cinco batalhas contra Portugal",
+          "Os cinco rios da Amazônia"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual general e estadista liberal hondurenho presidiu a federação e lutou até o fim pela sua unidade?",
+        "optionsPt": [
+          "Francisco Morazán",
+          "Simón Bolívar",
+          "José de San Martín",
+          "Benito Juárez"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "califado-de-sokoto",
+    "namePt": "Califado de Sokoto",
+    "aliases": [
+      "Califado de Socoto",
+      "Império Fulani de Sokoto"
+    ],
+    "era": "Século XIX",
+    "startYear": 1804,
+    "endYear": 1903,
+    "difficulty": "dificil",
+    "centroid": [
+      11.1218,
+      8.9162
+    ],
+    "capital": "Sokoto",
+    "capitalCoords": [
+      13.0059,
+      5.2476
+    ],
+    "distractorPoints": [
+      [
+        7.8571,
+        14.5313
+      ],
+      [
+        14.528,
+        12
+      ],
+      [
+        8.4104,
+        7.8077
+      ]
+    ],
+    "flagPath": "/flags/historical/califado-de-sokoto.svg",
+    "emblemPath": "/emblems/historical/califado-de-sokoto.svg",
+    "emblemDescription": "Caligrafia árabe clássica em traço branco elegante sobre fundo transparente, expressando a profissão de fé islâmica.",
+    "fallbackColors": [
+      "#008751",
+      "#f8fafc"
+    ],
+    "successorCountryIds": [
+      "NGA",
+      "NER",
+      "CMR"
+    ],
+    "customGeoJsonPath": "/geo/historical/califado-de-sokoto.geo.json",
+    "historicalRivals": [
+      "Império de Bornu",
+      "Império de Oyo",
+      "Império Britânico"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Califado Islâmico Confederado de Emirados",
+      "currencyPt": "Búzios (conchas cauris) e Táler de Maria Teresa em prata"
+    },
+    "landmark": {
+      "namePt": "Grande Mesquita do Sultão de Sokoto",
+      "descriptionPt": "Centro religioso e jurídico do antigo califado no norte da Nigéria, ligado ao legado literário e reformista de Usman dan Fodio.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Sokoto_Mosque.jpg/800px-Sokoto_Mosque.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Califado de Sokoto (1804–1903)?",
+        "optionsPt": [
+          "Foi um dos maiores Estados da África Ocidental no século XIX, articulando dezenas de emirados entre o norte da Nigéria, Níger e Camarões.",
+          "Era uma colônia portuguesa no Oceano Índico.",
+          "Ficava situado na bacia do Rio da Prata.",
+          "Não possuía tradição escrita nem escolas islâmicas."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual língua e escrita eram amplamente usadas na administração, poesia e tratados jurídicos de Sokoto além do árabe?",
+        "optionsPt": [
+          "Hauçá e Fula em escrita Ajami",
+          "Latim eclesiástico",
+          "Alfabeto cirílico",
+          "Silabário cherokee"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual estudioso e líder religioso fulani fundou o Califado de Sokoto em 1804 após uma revolução reformista?",
+        "optionsPt": [
+          "Usman dan Fodio",
+          "Samori Turé",
+          "Haile Selassie",
+          "Patrice Lumumba"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "reino-do-havai",
+    "namePt": "Reino do Havaí",
+    "aliases": [
+      "Reino do Havai",
+      "Monarquia Havaiana"
+    ],
+    "era": "Século XIX",
+    "startYear": 1795,
+    "endYear": 1893,
+    "difficulty": "facil",
+    "centroid": [
+      20.2509,
+      -156.3392
+    ],
+    "capital": "Honolulu",
+    "capitalCoords": [
+      21.3069,
+      -157.8583
+    ],
+    "distractorPoints": [
+      [
+        19.4827,
+        -154.9921
+      ],
+      [
+        22.131,
+        -159.7164
+      ],
+      [
+        20.7102,
+        -156.1879
+      ]
+    ],
+    "flagPath": "/flags/historical/reino-do-havai.svg",
+    "emblemPath": "/emblems/historical/reino-do-havai.svg",
+    "emblemDescription": "Escudo real esquartelado com listras das oito ilhas e símbolos tradicionais pulo'ulo'u, ladeado por dois chefes guerreiros com lança e kahili.",
+    "fallbackColors": [
+      "#012169",
+      "#c8102e"
+    ],
+    "successorCountryIds": [
+      "USA"
+    ],
+    "customGeoJsonPath": "/geo/historical/reino-do-havai.geo.json",
+    "historicalRivals": [
+      "Estados Unidos (anexionistas)",
+      "Império Britânico (episódio de 1843)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Constitucional Polinésia (após 1840)",
+      "currencyPt": "Dólar havaiano (Dala) de prata cunhado sob Kalākaua"
+    },
+    "landmark": {
+      "namePt": "Palácio ʻIolani em Honolulu",
+      "descriptionPt": "Único palácio real oficial em território dos Estados Unidos, inaugurado em 1882 com eletricidade antes mesmo da Casa Branca.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Iolani_Palace_front_2018.jpg/800px-Iolani_Palace_front_2018.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Reino do Havaí (1795–1893)?",
+        "optionsPt": [
+          "Unificou as ilhas do arquipélago polinésio sob Kamehameha I e alcançou reconhecimento diplomático internacional como Estado soberano.",
+          "Ficava localizado no Atlântico Sul.",
+          "Nunca teve constituição escrita nem tratado diplomático.",
+          "Foi fundado por navegadores portugueses em 1910."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "O que representam as oito listras horizontais alternadas da bandeira histórica (Ka Hae Hawaiʻi)?",
+        "optionsPt": [
+          "As oito principais ilhas habitadas do arquipélago",
+          "Oito dinastias europeias",
+          "Oito oceanos navegáveis",
+          "Oito vulcões do Japão"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Quem foi a última monarca soberana do Reino do Havaí, deposta por um golpe apoiado por empresários açucareiros em 1893?",
+        "optionsPt": [
+          "Rainha Liliʻuokalani",
+          "Rainha Vitória",
+          "Imperatriz Cixi",
+          "Rainha Ranavalona I"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "republica-do-transvaal",
+    "namePt": "República do Transvaal",
+    "aliases": [
+      "Republica do Transvaal",
+      "República Sul-Africana (ZAR)",
+      "Transvaal"
+    ],
+    "era": "Século XIX",
+    "startYear": 1852,
+    "endYear": 1902,
+    "difficulty": "medio",
+    "centroid": [
+      -25.2349,
+      28.7238
+    ],
+    "capital": "Pretória",
+    "capitalCoords": [
+      -25.7479,
+      28.2293
+    ],
+    "distractorPoints": [
+      [
+        -22.9105,
+        30.9571
+      ],
+      [
+        -25.9702,
+        30.9571
+      ],
+      [
+        -26.7351,
+        25.7429
+      ]
+    ],
+    "flagPath": "/flags/historical/republica-do-transvaal.svg",
+    "emblemPath": "/emblems/historical/republica-do-transvaal.svg",
+    "emblemDescription": "Escudo oval com leão, carroça de colonos e âncora, encimado por águia e cercado por bandeiras quadricolores sobre fita dourada.",
+    "fallbackColors": [
+      "#007a4d",
+      "#ce1126"
+    ],
+    "successorCountryIds": [
+      "ZAF"
+    ],
+    "customGeoJsonPath": "/geo/historical/republica-do-transvaal.geo.json",
+    "historicalRivals": [
+      "Império Britânico",
+      "Reino Zulu"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Bôer Presidencialista",
+      "currencyPt": "Libra sul-africana do Transvaal (Pond de ouro)"
+    },
+    "landmark": {
+      "namePt": "Casa de Paul Kruger e Praça da Igreja em Pretória",
+      "descriptionPt": "Conjunto histórico do século XIX ligado à presidência de Paul Kruger durante a corrida do ouro de Witwatersrand.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Kruger_House_Pretoria.jpg/800px-Kruger_House_Pretoria.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a República do Transvaal (1852–1902)?",
+        "optionsPt": [
+          "Foi uma república independente fundada por bôeres ao norte do rio Vaal, cuja descoberta de ouro em 1886 transformou a região.",
+          "Ficava situada na ilha de Madagascar.",
+          "Era uma monarquia ligada ao Império Russo.",
+          "Jamais entrou em guerra com o Império Britânico."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Como era apelidada a bandeira de quatro cores (verde, vermelho, branco e azul) adotada pelo Transvaal?",
+        "optionsPt": [
+          "Vierkleur (\"quatro cores\")",
+          "Tricolore",
+          "Estrelas e Listras",
+          "Bandeira do Sol Nascente"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual conflito (1899–1902) resultou na anexação da República do Transvaal e do Estado Livre de Orange pelo Império Britânico?",
+        "optionsPt": [
+          "Segunda Guerra dos Bôeres",
+          "Guerra da Crimeia",
+          "Guerra Russo-Japonesa",
+          "Guerra Hispano-Americana"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "reino-de-sikkim",
+    "namePt": "Reino de Sikkim",
+    "aliases": [
+      "Sikkim",
+      "Dremoshong"
+    ],
+    "era": "Século XX",
+    "startYear": 1642,
+    "endYear": 1975,
+    "difficulty": "dificil",
+    "centroid": [
+      27.5358,
+      88.4415
+    ],
+    "capital": "Gangtok",
+    "capitalCoords": [
+      27.3314,
+      88.6138
+    ],
+    "distractorPoints": [
+      [
+        27.9479,
+        88.2544
+      ],
+      [
+        27.8033,
+        88.7631
+      ],
+      [
+        27.514,
+        88.1272
+      ]
+    ],
+    "flagPath": "/flags/historical/reino-de-sikkim.svg",
+    "emblemPath": "/emblems/historical/reino-de-sikkim.svg",
+    "emblemDescription": "Selo circular com roda budista (Khorlo) alaranjada cercada por flor de lótus estilizada e conchas sagradas sobre fundo branco.",
+    "fallbackColors": [
+      "#fd241e",
+      "#facc15"
+    ],
+    "successorCountryIds": [
+      "IND"
+    ],
+    "customGeoJsonPath": "/geo/historical/reino-de-sikkim.geo.json",
+    "historicalRivals": [
+      "Reino do Nepal (Gurkhas)",
+      "Reino do Butão"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Budista do Himalaia (Chogyal)",
+      "currencyPt": "Rúpia indiana e moedas locais de cobre (Dheka)"
+    },
+    "landmark": {
+      "namePt": "Mosteiro de Rumtek próximo a Gangtok",
+      "descriptionPt": "Importante centro do budismo tibetano nos contrafortes do Himalaia com vista para o maciço do Kangchenjunga.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Rumtek_Monastery_Sikkim.jpg/800px-Rumtek_Monastery_Sikkim.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Reino de Sikkim (1642–1975)?",
+        "optionsPt": [
+          "Localizado no Himalaia entre o Nepal, o Butão e o Tibete, foi governado pela dinastia Namgyal até o referendo de 1975 que o integrou à Índia.",
+          "Era uma ilha vulcânica no Oceano Pacífico.",
+          "Tinha saída direta para o Mar da China Meridional.",
+          "Foi fundado por colonizadores franceses em 1950."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual título tradicional carregavam os reis budistas do Sikkim desde 1642?",
+        "optionsPt": [
+          "Chogyal (\"Rei do Dharma\")",
+          "Xogum",
+          "Grão-Cã",
+          "Marajá de Jaipur"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Em 1975, após um referendo popular, o Reino de Sikkim tornou-se o 22º estado de qual país?",
+        "optionsPt": [
+          "Índia",
+          "China",
+          "Nepal",
+          "Paquistão"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "estado-imperial-do-ira",
+    "namePt": "Estado Imperial do Irã (Pahlavi)",
+    "aliases": [
+      "Estado Imperial do Irã",
+      "Irã Pahlavi",
+      "Dinastia Pahlavi",
+      "Estado Imperial do Ira"
+    ],
+    "era": "Século XX",
+    "startYear": 1925,
+    "endYear": 1979,
+    "difficulty": "facil",
+    "centroid": [
+      32.5272,
+      54.4395
+    ],
+    "capital": "Teerã",
+    "capitalCoords": [
+      35.6892,
+      51.389
+    ],
+    "distractorPoints": [
+      [
+        27.1969,
+        60.5503
+      ],
+      [
+        35.5783,
+        60.5503
+      ],
+      [
+        29.2922,
+        52.2866
+      ]
+    ],
+    "flagPath": "/flags/historical/estado-imperial-do-ira.svg",
+    "emblemPath": "/emblems/historical/estado-imperial-do-ira.svg",
+    "emblemDescription": "Leão dourado empunhando espada diante do sol nascente sob a Coroa Pahlavi e ramos de louro e carvalho.",
+    "fallbackColors": [
+      "#007954",
+      "#b7312c"
+    ],
+    "successorCountryIds": [
+      "IRN"
+    ],
+    "customGeoJsonPath": "/geo/historical/estado-imperial-do-ira.geo.json",
+    "historicalRivals": [
+      "URSS (ocupação de 1941)",
+      "Iraque Baathista"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Monarquia Constitucional Autocrática (Xá Pahlavi)",
+      "currencyPt": "Rial iraniano"
+    },
+    "landmark": {
+      "namePt": "Torre Azadi (antiga Shahyad) em Teerã",
+      "descriptionPt": "Monumento em mármore branco inaugurado em 1971 para celebrar os 2.500 anos do Império Persa.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Azadi_Tower_Tehran.jpg/800px-Azadi_Tower_Tehran.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Estado Imperial do Irã sob a dinastia Pahlavi (1925–1979)?",
+        "optionsPt": [
+          "Substituiu a Dinastia Qajar em 1925, adotou oficialmente o nome \"Irã\" nas relações internacionais em 1935 e foi derrubado pela Revolução de 1979.",
+          "Foi uma república socialista ligada ao Pacto de Varsóvia.",
+          "Jamais possuiu reservas de petróleo nem indústria petroquímica.",
+          "Teve sua capital situada em Bagdá."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual símbolo tradicional figurava no centro da faixa branca da bandeira estatal do Irã durante o período Pahlavi?",
+        "optionsPt": [
+          "O Leão e o Sol empunhando uma espada",
+          "A Estrela de Davi",
+          "A Foice e o Martelo",
+          "A Folha de Bordo"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual primeiro-ministro nacionalista nacionalizou o petróleo iraniano em 1951 antes de ser deposto em 1953?",
+        "optionsPt": [
+          "Mohammad Mossadegh",
+          "Gamal Abdel Nasser",
+          "Mustafa Kemal Atatürk",
+          "Jawaharlal Nehru"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "dominio-de-terra-nova",
+    "namePt": "Domínio de Terra Nova",
+    "aliases": [
+      "Dominio de Terra Nova",
+      "Terra Nova (1907–1949)"
+    ],
+    "era": "Século XX",
+    "startYear": 1907,
+    "endYear": 1949,
+    "difficulty": "dificil",
+    "centroid": [
+      52.6168,
+      -62.2764
+    ],
+    "capital": "St. John's",
+    "capitalCoords": [
+      47.5615,
+      -52.7126
+    ],
+    "distractorPoints": [
+      [
+        58.7537,
+        -64.3351
+      ],
+      [
+        48.8715,
+        -67.2869
+      ],
+      [
+        54.0243,
+        -57.4053
+      ]
+    ],
+    "flagPath": "/flags/historical/dominio-de-terra-nova.svg",
+    "emblemPath": "/emblems/historical/dominio-de-terra-nova.svg",
+    "emblemDescription": "Escudo vermelho dividido por cruz prateada com leão e unicórnio, sustentado por dois guerreiros indígenas Beothuk sob um alce.",
+    "fallbackColors": [
+      "#c8102e",
+      "#012169"
+    ],
+    "successorCountryIds": [
+      "CAN"
+    ],
+    "customGeoJsonPath": "/geo/historical/dominio-de-terra-nova.geo.json",
+    "historicalRivals": [
+      "Império Alemão (Guerras Mundiais)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Domínio Parlamentar Autônomo do Império Britânico",
+      "currencyPt": "Dólar de Terra Nova (até 1949)"
+    },
+    "landmark": {
+      "namePt": "Signal Hill em St. John's",
+      "descriptionPt": "Promontório estratégico sobre o porto de St. John's onde Guglielmo Marconi recebeu o primeiro sinal de rádio transatlântico em 1901.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Cabot_Tower_Signal_Hill.jpg/800px-Cabot_Tower_Signal_Hill.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre o Domínio de Terra Nova (1907–1949)?",
+        "optionsPt": [
+          "Foi um domínio autônomo separado do Canadá até 1949, quando se tornou a 10ª província canadense.",
+          "Ficava localizado no Mar do Caribe.",
+          "Adotou o francês como única língua oficial desde 1907.",
+          "Tornou-se estado dos Estados Unidos em 1959."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual recurso natural sustentou historicamente a economia e as exportações de Terra Nova ao longo dos séculos?",
+        "optionsPt": [
+          "Pesca do bacalhau nos Grandes Bancos",
+          "Cultivo de café tropical",
+          "Extração de diamantes do deserto",
+          "Produção de seda natural"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Em 1934, durante a Grande Depressão, o governo de Terra Nova suspendeu a autonomia parlamentar para evitar a falência sob tutela de quem?",
+        "optionsPt": [
+          "Comissão de Governo nomeada pelo Reino Unido",
+          "Protetorado da França",
+          "Conselho Nórdico",
+          "Liga Hanseática"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "federacao-das-indias-ocidentais",
+    "namePt": "Federação das Índias Ocidentais",
+    "aliases": [
+      "Federacao das Indias Ocidentais",
+      "Federação Caribenha (1958–1962)"
+    ],
+    "era": "Século XX",
+    "startYear": 1958,
+    "endYear": 1962,
+    "difficulty": "dificil",
+    "centroid": [
+      15.6672,
+      -70.3256
+    ],
+    "capital": "Port of Spain",
+    "capitalCoords": [
+      10.6549,
+      -61.5019
+    ],
+    "distractorPoints": [
+      [
+        18.407,
+        -78.0624
+      ],
+      [
+        15.5716,
+        -61.457
+      ],
+      [
+        13.1362,
+        -59.459
+      ]
+    ],
+    "flagPath": "/flags/historical/federacao-das-indias-ocidentais.svg",
+    "emblemPath": "/emblems/historical/federacao-das-indias-ocidentais.svg",
+    "emblemDescription": "Escudo com sol dourado sobre ondas azuis e brancas, sustentado por dois pelicanos-pardos e encimado por tocha erguida.",
+    "fallbackColors": [
+      "#002d82",
+      "#ffa100"
+    ],
+    "successorCountryIds": [
+      "JAM",
+      "TTO",
+      "BRB",
+      "ATG",
+      "DMA",
+      "GRD",
+      "KNA",
+      "LCA",
+      "VCT"
+    ],
+    "customGeoJsonPath": "/geo/historical/federacao-das-indias-ocidentais.geo.json",
+    "historicalRivals": [
+      "Tensões internas separatistas (Jamaica e Trinidad)"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "Federação Parlamentar Britânica do Caribe",
+      "currencyPt": "Dólar das Índias Ocidentais Britânicas (BWI$)"
+    },
+    "landmark": {
+      "namePt": "Casa Vermelha (Red House) em Port of Spain",
+      "descriptionPt": "Edifício neorrenascentista em Trinidad que abrigou o parlamento da breve federação caribenha entre 1958 e 1962.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Red_House_Port_of_Spain.jpg/800px-Red_House_Port_of_Spain.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a Federação das Índias Ocidentais (1958–1962)?",
+        "optionsPt": [
+          "Uniu dez territórios caribenhos britânicos — incluindo Jamaica, Trinidad e Tobago e Barbados — antes de se dissolver em 1962.",
+          "Ficava localizada no Oceano Índico, próxima à Índia.",
+          "Durou mais de cem anos como país independente.",
+          "Tinha como capital a cidade de Havana, em Cuba."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual elemento central brilhava sobre quatro faixas brancas onduladas na bandeira azul da federação?",
+        "optionsPt": [
+          "Um círculo solar dourado/alaranjado",
+          "Uma estrela vermelha de cinco pontas",
+          "Uma coroa imperial russa",
+          "Um dragão alado"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "A saída de qual grande ilha após um referendo em 1961 precipitou a dissolução da federação em maio de 1962?",
+        "optionsPt": [
+          "Jamaica",
+          "Cuba",
+          "Porto Rico",
+          "Hispaniola"
+        ],
+        "correctIndex": 0
+      }
+    }
+  },
+  {
+    "id": "republica-de-biafra",
+    "namePt": "República de Biafra (1967–1970)",
+    "aliases": [
+      "Biafra",
+      "República de Biafra",
+      "Republica de Biafra"
+    ],
+    "era": "Século XX",
+    "startYear": 1967,
+    "endYear": 1970,
+    "difficulty": "medio",
+    "centroid": [
+      5.9335,
+      7.2059
+    ],
+    "capital": "Enugu",
+    "capitalCoords": [
+      6.4584,
+      7.5464
+    ],
+    "distractorPoints": [
+      [
+        4.6955,
+        5.9
+      ],
+      [
+        4.6955,
+        8.3
+      ],
+      [
+        6.7826,
+        5.9
+      ]
+    ],
+    "flagPath": "/flags/historical/republica-de-biafra.svg",
+    "emblemPath": "/emblems/historical/republica-de-biafra.svg",
+    "emblemDescription": "Escudo com sol dourado nascente de onze raios sobre fundo negro, sustentado por duas águias e ladeado por presas de elefante.",
+    "fallbackColors": [
+      "#dd2211",
+      "#009933"
+    ],
+    "successorCountryIds": [
+      "NGA"
+    ],
+    "customGeoJsonPath": "/geo/historical/republica-de-biafra.geo.json",
+    "historicalRivals": [
+      "Governo Federal da Nigéria"
+    ],
+    "governmentAndCurrency": {
+      "governmentPt": "República Secessionista Presidencialista em Estado de Guerra",
+      "currencyPt": "Libra de Biafra (emitida pelo Banco de Biafra em 1968)"
+    },
+    "landmark": {
+      "namePt": "Museu Nacional da Guerra em Umuahia",
+      "descriptionPt": "Memorial instalado próximo ao antigo bunker de comando em Umuahia preservando registros do conflito civil nigeriano.",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/National_War_Museum_Umuahia.jpg/800px-National_War_Museum_Umuahia.jpg"
+    },
+    "trivia": {
+      "facts": {
+        "questionPt": "Qual destas afirmações é VERDADEIRA sobre a República de Biafra (1967–1970)?",
+        "optionsPt": [
+          "Foi um Estado secessionista no sudeste da Nigéria cuja guerra civil provocou grave crise humanitária e foi encerrada com sua reintegração em 1970.",
+          "Ficava localizada no sudeste da Ásia.",
+          "Foi reconhecida como membro permanente do Conselho de Segurança da ONU.",
+          "Existiu apenas no século XIX."
+        ],
+        "correctIndex": 0
+      },
+      "general": {
+        "questionPt": "Qual astro dourado sobre barra negra destacava-se tanto na bandeira tricolor quanto no brasão de Biafra?",
+        "optionsPt": [
+          "Um meio-sol nascente com onze raios",
+          "Uma lua minguante prateada",
+          "O Cruzeiro do Sul",
+          "Um cometa verde"
+        ],
+        "correctIndex": 0
+      },
+      "history": {
+        "questionPt": "Qual oficial militar proclamou a independência da República de Biafra em 30 de maio de 1967?",
+        "optionsPt": [
+          "Chukwuemeka Odumegwu Ojukwu",
+          "Kwame Nkrumah",
+          "Julius Nyerere",
+          "Nelson Mandela"
+        ],
+        "correctIndex": 0
+      }
+    }
   }
 ]

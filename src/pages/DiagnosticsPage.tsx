@@ -36,7 +36,7 @@ import {
 import type { ClickablePoint, Continent, GameMode, HistoricalEra } from '../types/game';
 
 export const EXPECTED_COUNTRIES = 197;
-export const EXPECTED_HISTORICAL = 75;
+export const EXPECTED_HISTORICAL = 100;
 
 interface GalleryCase {
   mode: GameMode;
@@ -640,7 +640,7 @@ export const DiagnosticsPage: React.FC = () => {
           </div>
 
           <div className="rounded-xl border border-[#2a3852] bg-[#0f172a] p-4">
-            <h3 className="text-sm font-bold text-white">Auditoria completa (247 entidades)</h3>
+            <h3 className="text-sm font-bold text-white">Auditoria completa (297 entidades)</h3>
             <p className="mt-1 text-xs text-slate-400">
               Verifica se a capital e os 3 distratores de cada país e entidade histórica caem dentro
               do polígono renderizado.

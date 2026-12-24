@@ -61,7 +61,7 @@ beforeEach(() => {
   resetGameStore();
 });
 
-describe('auditoria de geração das 14 rodadas para todas as 272 entidades', () => {
+describe('auditoria de geração das 14 rodadas para todas as 297 entidades', () => {
   it('gera especificações determinísticas, sem alternativas duplicadas e sem resíduos em inglês para todos os 197 países e 50 territórios históricos', () => {
     const englishForbidden =
       /\b(GUESS|Show all|NEIGHBOU?R|All Time|AVG GUESSES)\b/;

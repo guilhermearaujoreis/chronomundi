@@ -5,7 +5,9 @@ const DATE_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MS_PER_DAY = 86_400_000;
 const BUCKET_COUNT = 4;
 const HISTORICAL_EXPANSION_CUTOFF_DATE = '2026-12-25';
+const HISTORICAL_BATCH2_CUTOFF_DATE = '2026-12-27';
 const LEGACY_HISTORICAL_COUNT = 50;
+const BATCH1_HISTORICAL_COUNT = 75;
 
 /**
  * Valida estritamente se `dateKey` está no formato `YYYY-MM-DD` e corresponde
@@ -161,6 +163,7 @@ function buildPartitionedPool<T extends { id: string }>(
 
 let modernPoolCache: PartitionedPool<Country> | null = null;
 let legacyHistoricalPoolCache: PartitionedPool<HistoricalTerritory> | null = null;
+let batch1HistoricalPoolCache: PartitionedPool<HistoricalTerritory> | null = null;
 let historicalPoolCache: PartitionedPool<HistoricalTerritory> | null = null;
 
 function getModernPartitionedPool(): PartitionedPool<Country> {
@@ -178,6 +181,16 @@ function getLegacyHistoricalPartitionedPool(): PartitionedPool<HistoricalTerrito
     );
   }
   return legacyHistoricalPoolCache;
+}
+
+function getBatch1HistoricalPartitionedPool(): PartitionedPool<HistoricalTerritory> {
+  if (!batch1HistoricalPoolCache) {
+    batch1HistoricalPoolCache = buildPartitionedPool(
+      HISTORICAL_TERRITORIES.slice(0, BATCH1_HISTORICAL_COUNT),
+      'historical'
+    );
+  }
+  return batch1HistoricalPoolCache;
 }
 
 function getHistoricalPartitionedPool(): PartitionedPool<HistoricalTerritory> {
@@ -238,7 +251,9 @@ export function getDailyHistoricalTerritory(
   const pool =
     dateKey < HISTORICAL_EXPANSION_CUTOFF_DATE
       ? getLegacyHistoricalPartitionedPool()
-      : getHistoricalPartitionedPool();
+      : dateKey < HISTORICAL_BATCH2_CUTOFF_DATE
+        ? getBatch1HistoricalPartitionedPool()
+        : getHistoricalPartitionedPool();
   return selectFromPartitionedPool(pool, dateKey, 'historical');
 }
 

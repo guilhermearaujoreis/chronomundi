@@ -325,6 +325,107 @@ export const HISTORICAL_ASSETS = {
     flagFile: 'File:Flag of Laos (1952–1975).svg',
     emblemFile: 'File:Royal Coat of Arms of Laos.svg',
   },
+  // Lote 2 (+25 entidades)
+  'dinastia-qin': {
+    flagFile: 'File:Inscription on Imperial Seal of China "受命於天 既壽永昌".svg',
+    emblemFile: 'File:始皇帝 (篆文).svg',
+  },
+  'reino-de-cuxe': {
+    flagFile: 'File:Ankh yellow.svg',
+    emblemFile: 'File:Apedemak.svg',
+  },
+  'imperio-seleucida': {
+    flagFile: 'File:Anchor.svg',
+    emblemFile: 'File:Elephant statant with wrinkles.svg',
+  },
+  'reino-da-armenia': {
+    flagFile: 'File:Standard of the Artaxiad dynasty.svg',
+    emblemFile: 'File:Artaxiad Dynasty Coat of Arms.svg',
+  },
+  'atenas-classica': {
+    flagFile: 'File:Hoplite helmet.svg',
+    emblemFile: 'File:Owl of Athena.svg',
+  },
+  'califado-fatimida': {
+    flagFile: 'File:Fatimid Flag.svg',
+    emblemFile: 'File:Fatimid Lion Standard.svg',
+  },
+  'imperio-chola': {
+    flagFile: 'File:Trishula.svg',
+    emblemFile: 'File:Tiger.svg',
+  },
+  'imperio-majapahit': {
+    flagFile: 'File:Naval flag of Majapahit Kingdom.svg',
+    emblemFile: 'File:Surya Majapahit Gold.svg',
+  },
+  'sultanato-de-deli': {
+    flagFile: 'File:Delhi Sultanate Flag.svg',
+    emblemFile: 'File:Star and Crescent.svg',
+  },
+  'grao-ducado-da-lituania': {
+    flagFile: 'File:Flag of the Grand Duchy of Lithuania (1403–1410).svg',
+    emblemFile: 'File:Coat of arms of the Grand Duchy of Lithuania.svg',
+  },
+  'imperio-marata': {
+    flagFile: 'File:Flag of the Maratha Empire.svg',
+    emblemFile: 'File:Seal of the Maratha Empire (Shivaji).svg',
+  },
+  'republica-de-genova': {
+    flagFile: 'File:Flag of Genoa.svg',
+    emblemFile: 'File:Coat of arms of Republic of Genoa.svg',
+  },
+  'reino-de-ayutthaya': {
+    flagFile: 'File:Flag of Thailand (Ayutthaya period).svg',
+    emblemFile: 'File:Garuda Seal of Siam (Ancient).svg',
+  },
+  'imperio-ashanti': {
+    flagFile: 'File:Flag of Ashanti.svg',
+    emblemFile: 'File:Gye Nyame (Adinkra Symbol).svg',
+  },
+  'estados-papais': {
+    flagFile: 'File:Flag of the Papal States (pre 1808).svg',
+    emblemFile: 'File:Simple papal tiara and keys.svg',
+  },
+  'reino-da-baviera': {
+    flagFile: 'File:Flag of Bavaria (lozengy).svg',
+    emblemFile: 'File:Coat of arms of Bavaria.svg',
+  },
+  'republica-federal-da-america-central': {
+    flagFile: 'File:Flag of the Federal Republic of Central America.svg',
+    emblemFile: 'File:Coat of arms of the Federal Republic of Central America.svg',
+  },
+  'califado-de-sokoto': {
+    flagFile: 'File:Flag of the Sokoto Caliphate.svg',
+    emblemFile: 'File:Al Shahada.svg',
+  },
+  'reino-do-havai': {
+    flagFile: 'File:Flag of Hawaii.svg',
+    emblemFile: 'File:Royal Coat of Arms of Hawaii.svg',
+  },
+  'republica-do-transvaal': {
+    flagFile: 'File:Flag of Transvaal.svg',
+    emblemFile: 'File:Coat of arms of the South African Republic.svg',
+  },
+  'reino-de-sikkim': {
+    flagFile: 'File:Flag of Sikkim (1967-1975).svg',
+    emblemFile: 'File:Seal of Sikkim.svg',
+  },
+  'estado-imperial-do-ira': {
+    flagFile: 'File:State flag of Iran (1964–1979) (variant).svg',
+    emblemFile: 'File:Imperial Emblem of the Pahlavi Dynasty (Lion and Sun).svg',
+  },
+  'dominio-de-terra-nova': {
+    flagFile: 'File:Flag of Newfoundland (1904–1949).svg',
+    emblemFile: 'File:Coat of Arms of Newfoundland and Labrador.svg',
+  },
+  'federacao-das-indias-ocidentais': {
+    flagFile: 'File:Flag of the West Indies Federation (1958–1962).svg',
+    emblemFile: 'File:Coat of arms of the West Indies Federation.svg',
+  },
+  'republica-de-biafra': {
+    flagFile: 'File:Flag of Biafra.svg',
+    emblemFile: 'File:Coat of arms of Biafra.svg',
+  },
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

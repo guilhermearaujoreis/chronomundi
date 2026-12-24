@@ -14909,6 +14909,1259 @@
           ]
         }
       }
+    },
+    "dinastia-qin": {
+      "name": "Qin Dynasty",
+      "aliases": [
+        "Qin Empire",
+        "Ch'in Dynasty"
+      ],
+      "capital": "Xianyang",
+      "emblemDescription": "Ancient Chinese seal-script characters carved on a plain background, representing unified imperial authority.",
+      "historicalRivals": [
+        "Warring States",
+        "Xiongnu"
+      ],
+      "governmentAndCurrency": {
+        "government": "Centralized Legalist Imperial Monarchy",
+        "currency": "Bronze Ban Liang coin with square center hole"
+      },
+      "landmark": {
+        "name": "Terracotta Army of Xi'an",
+        "description": "Thousands of life-sized terracotta warriors and horses buried to guard the mausoleum of China's first emperor."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Qin Dynasty (221–206 BCE)?",
+          "options": [
+            "It was the first dynasty to unify imperial China, standardizing script, weights, measures, and axle widths.",
+            "It lasted over four hundred years under democratic rule.",
+            "It adopted the Latin alphabet as its official writing system.",
+            "Its capital was located on the island of Taiwan."
+          ]
+        },
+        "general": {
+          "question": "Which monumental defensive structure began to be linked and expanded on a grand scale under Qin Shi Huang?",
+          "options": [
+            "Great Wall of China",
+            "Hadrian's Wall",
+            "Panama Canal",
+            "Aqueduct of Segovia"
+          ]
+        },
+        "history": {
+          "question": "Which political philosophy guided the centralized administration and strict legal codes of the Qin Dynasty?",
+          "options": [
+            "Stoicism",
+            "Legalism",
+            "Epicureanism",
+            "Scholasticism"
+          ]
+        }
+      }
+    },
+    "reino-de-cuxe": {
+      "name": "Kingdom of Kush",
+      "aliases": [
+        "Kush",
+        "Meroitic Nubia"
+      ],
+      "capital": "Meroë",
+      "emblemDescription": "Sacred lion-headed deity crowned with a solar disk and uraei serpents, revered as a warrior god in Upper Nile temples.",
+      "historicalRivals": [
+        "New Kingdom of Egypt",
+        "Roman Empire",
+        "Kingdom of Aksum"
+      ],
+      "governmentAndCurrency": {
+        "government": "Sacred Nubian Monarchy (with Kandake queen-mothers)",
+        "currency": "Gold and ivory barter alongside imported Egyptian and Roman coins"
+      },
+      "landmark": {
+        "name": "Pyramids of Meroë",
+        "description": "Royal necropolis of dozens of steep sandstone pyramids built for Kushite kings and queens in the Sudanese desert."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Kingdom of Kush (1070 BCE–350 CE)?",
+          "options": [
+            "Its rulers conquered Egypt in the 8th century BCE, forming the 25th Dynasty of Nubian pharaohs.",
+            "It never built stone pyramids or temples.",
+            "It was located exclusively on the Iberian Peninsula.",
+            "It was founded by Phoenician sailors in the 1st century CE."
+          ]
+        },
+        "general": {
+          "question": "What title was given to the powerful queens and queen-mothers who ruled Meroë and led armies against Rome?",
+          "options": [
+            "Kandake (Candace)",
+            "Tsarina",
+            "Dogaressa",
+            "Sultana"
+          ]
+        },
+        "history": {
+          "question": "Which neighboring East African kingdom invaded and hastened the final collapse of Meroë around 350 CE?",
+          "options": [
+            "Kingdom of Aksum",
+            "Carthage",
+            "Hittite Empire",
+            "Maurya Empire"
+          ]
+        }
+      }
+    },
+    "imperio-seleucida": {
+      "name": "Seleucid Empire",
+      "aliases": [
+        "Seleucid Kingdom"
+      ],
+      "capital": "Antioch",
+      "emblemDescription": "Marching war elephant, emblem of Hellenistic military power across Western and Central Asia.",
+      "historicalRivals": [
+        "Ptolemaic Egypt",
+        "Parthian Empire",
+        "Roman Republic",
+        "Maurya Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Hellenistic Diadochi Monarchy",
+        "currency": "Attic-standard silver tetradrachm bearing royal portraiture"
+      },
+      "landmark": {
+        "name": "Ruins of Apamea in Syria",
+        "description": "Major Hellenistic city founded by Seleucus I Nicator featuring a grand colonnaded avenue in the Orontes valley."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Seleucid Empire (312–63 BCE)?",
+          "options": [
+            "It emerged from the partition of Alexander the Great's empire, stretching from Anatolia and Syria to Persia and Bactria.",
+            "It was founded by Roman generals after the fall of Carthage.",
+            "It was confined exclusively to the Aegean islands.",
+            "It never used the Greek language in its administration."
+          ]
+        },
+        "general": {
+          "question": "Which dynastic symbol frequently appeared on coins struck by Seleucid kings?",
+          "options": [
+            "An inverted anchor",
+            "A fleur-de-lis",
+            "A four-leaf clover",
+            "A Maltese cross"
+          ]
+        },
+        "history": {
+          "question": "Which Roman general annexed the remaining Seleucid heartland in Syria as a Roman province in 63 BCE?",
+          "options": [
+            "Pompey the Great",
+            "Marcus Aurelius",
+            "Trajan",
+            "Constantine"
+          ]
+        }
+      }
+    },
+    "reino-da-armenia": {
+      "name": "Kingdom of Armenia (Artaxiad)",
+      "aliases": [
+        "Artaxiad Armenia",
+        "Kingdom of Armenia"
+      ],
+      "capital": "Artaxata",
+      "emblemDescription": "Two confronted eagles flanking a golden solar star in royal Caucasian heraldic relief.",
+      "historicalRivals": [
+        "Roman Republic",
+        "Parthian Empire",
+        "Kingdom of Pontus"
+      ],
+      "governmentAndCurrency": {
+        "government": "Caucasian Hellenistic Monarchy",
+        "currency": "Silver tetradrachms struck by Tigranes II depicting the royal tiara"
+      },
+      "landmark": {
+        "name": "Temple of Garni",
+        "description": "Greco-Roman colonnaded temple perched above a gorge in Armenia, preserving the region's classical heritage."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Artaxiad Kingdom of Armenia (189 BCE–12 CE)?",
+          "options": [
+            "Under Tigranes the Great, it reached its peak, stretching from the Caspian Sea to Syria and the Mediterranean.",
+            "It was located on the Scandinavian Peninsula.",
+            "It was founded after the 12th-century Crusades.",
+            "It had no cities or native coinage."
+          ]
+        },
+        "general": {
+          "question": "Which distinctive royal headgear—adorned with a star and eagles—identified Tigranes II on his coins?",
+          "options": [
+            "The peaked Armenian tiara",
+            "The Aztec feathered headdress",
+            "The Spartan Corinthian helmet",
+            "The Iron Crown of Lombardy"
+          ]
+        },
+        "history": {
+          "question": "Which King of Pontus was both ally and father-in-law to Tigranes the Great against the Roman Republic?",
+          "options": [
+            "Mithridates VI Eupator",
+            "Hannibal Barca",
+            "Ptolemy I",
+            "Cyrus the Great"
+          ]
+        }
+      }
+    },
+    "atenas-classica": {
+      "name": "Classical Athens (Delian League)",
+      "aliases": [
+        "Classical Athens",
+        "Delian League",
+        "Athenian Empire"
+      ],
+      "capital": "Athens",
+      "emblemDescription": "Stylized owl in profile with large golden eyes, sacred bird of the goddess of wisdom featured on Attic silver coins.",
+      "historicalRivals": [
+        "Sparta (Peloponnesian League)",
+        "Achaemenid Persian Empire",
+        "Syracuse"
+      ],
+      "governmentAndCurrency": {
+        "government": "Direct Democracy and Maritime Thalassocracy",
+        "currency": "Attic silver drachma and tetradrachm (\"owls\")"
+      },
+      "landmark": {
+        "name": "Parthenon on the Acropolis",
+        "description": "Doric marble temple built in the 5th century BCE honoring the city's patron goddess, icon of Classical Greece."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about Classical Athens and the Delian League (478–404 BCE)?",
+          "options": [
+            "It began as a naval alliance against Persia and evolved into a maritime empire funded by league tribute.",
+            "It was a hereditary monarchy without citizen assemblies.",
+            "It never possessed a fleet of triremes in the Aegean Sea.",
+            "It was defeated by the Han Dynasty in the Peloponnesian War."
+          ]
+        },
+        "general": {
+          "question": "Which statesman led Athens during its 5th-century BCE Golden Age, sponsoring the Acropolis building program?",
+          "options": [
+            "Pericles",
+            "Leonidas",
+            "Pyrrhus",
+            "Nero"
+          ]
+        },
+        "history": {
+          "question": "Which protracted conflict (431–404 BCE) pitted Athens and the Delian League against Sparta and its allies?",
+          "options": [
+            "Peloponnesian War",
+            "Punic Wars",
+            "Hundred Years' War",
+            "Crimean War"
+          ]
+        }
+      }
+    },
+    "califado-fatimida": {
+      "name": "Fatimid Caliphate",
+      "aliases": [
+        "Fatimid Empire",
+        "Fatimids"
+      ],
+      "capital": "Cairo",
+      "emblemDescription": "Heraldic banner bearing a stylized lion on a bicolor field, emblem of medieval dynastic power in the Islamic Mediterranean.",
+      "historicalRivals": [
+        "Abbasid Caliphate",
+        "Byzantine Empire",
+        "Kingdom of Jerusalem (Crusaders)"
+      ],
+      "governmentAndCurrency": {
+        "government": "Ismaili Shia Islamic Caliphate",
+        "currency": "Fatimid gold dinar (renowned for its high purity)"
+      },
+      "landmark": {
+        "name": "Al-Azhar Mosque and University",
+        "description": "Founded in 970 in Cairo, it became one of the oldest and most influential centers of Islamic learning in the world."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Fatimid Caliphate (909–1171)?",
+          "options": [
+            "It founded Cairo (Al-Qahira) in 969 and ruled much of North Africa, Sicily, the Levant, and the Hejaz.",
+            "It was a Buddhist caliphate centered in Tibet.",
+            "It never controlled Egypt or the Red Sea.",
+            "It was founded by Vikings after the conquest of Normandy."
+          ]
+        },
+        "general": {
+          "question": "Which color was associated with the Fatimid dynastic banner in contrast to Abbasid black?",
+          "options": [
+            "Green (and white)",
+            "Neon purple",
+            "Metallic gray",
+            "Fluorescent orange"
+          ]
+        },
+        "history": {
+          "question": "Which military leader and sultan abolished the Fatimid Caliphate in 1171, establishing the Ayyubid dynasty in Egypt?",
+          "options": [
+            "Saladin (Salah al-Din)",
+            "Genghis Khan",
+            "Timur",
+            "Suleiman the Magnificent"
+          ]
+        }
+      }
+    },
+    "imperio-chola": {
+      "name": "Chola Empire",
+      "aliases": [
+        "Chola Dynasty",
+        "Imperial Cholas"
+      ],
+      "capital": "Thanjavur",
+      "emblemDescription": "Stylized tiger within an octagonal frame, royal heraldic emblem of the Tamil dynasty of southern India.",
+      "historicalRivals": [
+        "Pala Empire",
+        "Western Chalukyas",
+        "Srivijaya Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Tamil Imperial Monarchy with Local Village Assemblies",
+        "currency": "Gold and silver Kasu and Mada coins"
+      },
+      "landmark": {
+        "name": "Brihadeeswarar Temple at Thanjavur",
+        "description": "Granite masterpiece of Dravidian architecture built by Rajaraja Chola I around 1010, crowned by a towering vimana."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Chola Empire (848–1279)?",
+          "options": [
+            "It built a powerful navy that projected influence across the Indian Ocean to Southeast Asia (Srivijaya).",
+            "It was a landlocked state in the Swiss Alps.",
+            "It banned bronze casting and temple construction.",
+            "It adopted French as its official court language."
+          ]
+        },
+        "general": {
+          "question": "Which metalwork tradition reached world-renowned heights under the Cholas, exemplified by Shiva Nataraja?",
+          "options": [
+            "Lost-wax bronze sculpture",
+            "Ming blue-and-white porcelain",
+            "Gothic stained glass",
+            "Byzantine glass mosaics"
+          ]
+        },
+        "history": {
+          "question": "Which Chola emperor launched the 1025 overseas naval expedition against Srivijaya in the Strait of Malacca?",
+          "options": [
+            "Rajendra Chola I",
+            "Ashoka",
+            "Akbar",
+            "Shivaji"
+          ]
+        }
+      }
+    },
+    "imperio-majapahit": {
+      "name": "Majapahit Empire",
+      "aliases": [
+        "Kingdom of Majapahit"
+      ],
+      "capital": "Trowulan",
+      "emblemDescription": "Golden radiant sun with eight cardinal and intercardinal rays framed by an ornate Hindu-Javanese motif.",
+      "historicalRivals": [
+        "Yuan Dynasty",
+        "Kingdom of Sunda",
+        "Malacca Sultanate"
+      ],
+      "governmentAndCurrency": {
+        "government": "Javanese Hindu-Buddhist Thalassocratic Empire",
+        "currency": "Gold and silver coins alongside imported Chinese cash coins"
+      },
+      "landmark": {
+        "name": "Bajang Ratu Gate at Trowulan",
+        "description": "Red-brick paduraksa ceremonial gateway preserved at the ancient imperial capital in East Java."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Majapahit Empire (1293–1527)?",
+          "options": [
+            "Based in Java, it was the last major Hindu-Buddhist empire of the Indonesian archipelago, dominating spice trade routes.",
+            "It was located on the west coast of Africa.",
+            "It was founded by Portuguese colonists in the 17th century.",
+            "It never engaged in maritime trade with China."
+          ]
+        },
+        "general": {
+          "question": "Which famous prime minister (Mahapatih) swore an oath to unite the archipelago (Nusantara) under Majapahit?",
+          "options": [
+            "Gajah Mada",
+            "Zheng He",
+            "Kublai Khan",
+            "Jayavarman VII"
+          ]
+        },
+        "history": {
+          "question": "Which foreign empire's expeditionary force did Raden Wijaya repel in 1293 when founding Majapahit?",
+          "options": [
+            "Yuan Dynasty (Mongol Empire)",
+            "Ottoman Empire",
+            "Spanish Empire",
+            "British Empire"
+          ]
+        }
+      }
+    },
+    "sultanato-de-deli": {
+      "name": "Delhi Sultanate",
+      "aliases": [
+        "Sultanate of Delhi"
+      ],
+      "capital": "Delhi",
+      "emblemDescription": "Green crescent and five-pointed star on a plain field, traditional symbol of Islamic heritage in northern India.",
+      "historicalRivals": [
+        "Mongol Empire",
+        "Rajput Kingdoms",
+        "Vijayanagara Empire",
+        "Timurid Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Turko-Afghan Islamic Sultanate (Five Dynasties)",
+        "currency": "Standardized silver Tanka and copper Jital"
+      },
+      "landmark": {
+        "name": "Qutb Minar in Delhi",
+        "description": "72.5-meter red sandstone and marble minaret, a foundational monument of Indo-Islamic architecture."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Delhi Sultanate (1206–1526)?",
+          "options": [
+            "It was ruled by five successive dynasties and successfully repelled multiple Mongol invasions of northern India.",
+            "It never controlled the Indo-Gangetic Plain.",
+            "Its capital was located in Calcutta throughout its existence.",
+            "It was founded by the British East India Company."
+          ]
+        },
+        "general": {
+          "question": "Who was the only woman to rule as sovereign of the Delhi Sultanate (1236–1240)?",
+          "options": [
+            "Razia Sultana",
+            "Cleopatra VII",
+            "Nur Jahan",
+            "Rani Lakshmibai"
+          ]
+        },
+        "history": {
+          "question": "Which 1526 battle ended the Delhi Sultanate and inaugurated the Mughal Empire in India?",
+          "options": [
+            "First Battle of Panipat",
+            "Battle of Plassey",
+            "Battle of Manzikert",
+            "Battle of Talikota"
+          ]
+        }
+      }
+    },
+    "grao-ducado-da-lituania": {
+      "name": "Grand Duchy of Lithuania",
+      "aliases": [
+        "Medieval Lithuania"
+      ],
+      "capital": "Vilnius",
+      "emblemDescription": "Red shield bearing an armored knight on a white charger wielding a sword and double-crossed shield (Vytis).",
+      "historicalRivals": [
+        "Teutonic Order",
+        "Grand Duchy of Moscow",
+        "Crimean Khanate"
+      ],
+      "governmentAndCurrency": {
+        "government": "Monarchical Grand Duchy (later in Real Union with Poland)",
+        "currency": "Lithuanian groschen and silver ingots"
+      },
+      "landmark": {
+        "name": "Trakai Island Castle",
+        "description": "14th-century red-brick Gothic castle built on an island in Lake Galvė, serving as a ducal residence."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Grand Duchy of Lithuania (1236–1795)?",
+          "options": [
+            "In the 15th century, it was the largest state in Europe by area, stretching from the Baltic Sea toward the Black Sea.",
+            "It never bordered the Baltic Sea or Eastern Europe.",
+            "It adopted Islam as its official state religion in the 13th century.",
+            "It was founded by Venetian navigators in the Mediterranean."
+          ]
+        },
+        "general": {
+          "question": "Which grand duke led Lithuania to its territorial peak in the early 15th century and fought at Grunwald (1410)?",
+          "options": [
+            "Vytautas the Great",
+            "Ivan the Terrible",
+            "Gustavus Adolphus",
+            "Charlemagne"
+          ]
+        },
+        "history": {
+          "question": "Which 1569 treaty formally united the Grand Duchy of Lithuania and the Kingdom of Poland into a single Commonwealth?",
+          "options": [
+            "Union of Lublin",
+            "Peace of Westphalia",
+            "Treaty of Tordesillas",
+            "Treaty of Brest-Litovsk"
+          ]
+        }
+      }
+    },
+    "imperio-marata": {
+      "name": "Maratha Empire",
+      "aliases": [
+        "Maratha Confederacy"
+      ],
+      "capital": "Pune",
+      "emblemDescription": "Octagonal crimson seal bearing Sanskrit Devanagari script, emblem of Chhatrapati Shivaji's sovereignty.",
+      "historicalRivals": [
+        "Mughal Empire",
+        "Durrani Empire",
+        "British East India Company"
+      ],
+      "governmentAndCurrency": {
+        "government": "Monarchical Confederacy led by the Peshwas",
+        "currency": "Silver Maratha rupee and gold Hon"
+      },
+      "landmark": {
+        "name": "Raigad Fort",
+        "description": "Hill fortress in the Western Ghats where Shivaji Maharaj was crowned sovereign in 1674."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Maratha Empire (1674–1818)?",
+          "options": [
+            "It expanded from the Deccan Plateau to dominate much of the Indian subcontinent in the 18th century, ending Mughal hegemony.",
+            "It was restricted to the island of Sri Lanka.",
+            "It was founded by Dutch merchants in Jakarta.",
+            "It never fought armed conflicts against the British."
+          ]
+        },
+        "general": {
+          "question": "What was the name of the saffron-orange swallowtail banner carried by Maratha armies?",
+          "options": [
+            "Bhagwa Dhwaj",
+            "Union Jack",
+            "Jacobin Tricolour",
+            "Qing Dragon Banner"
+          ]
+        },
+        "history": {
+          "question": "Who was the founder and first Chhatrapati of the Maratha Empire, crowned at Raigad in 1674?",
+          "options": [
+            "Shivaji Maharaj",
+            "Aurangzeb",
+            "Tipu Sultan",
+            "Ranjit Singh"
+          ]
+        }
+      }
+    },
+    "republica-de-genova": {
+      "name": "Republic of Genoa",
+      "aliases": [
+        "Most Serene Republic of Genoa"
+      ],
+      "capital": "Genoa",
+      "emblemDescription": "White shield bearing the red Cross of St. George supported by two golden griffins beneath a ducal crown.",
+      "historicalRivals": [
+        "Republic of Venice",
+        "Republic of Pisa",
+        "Kingdom of France"
+      ],
+      "governmentAndCurrency": {
+        "government": "Oligarchic Maritime Republic (governed by Doges)",
+        "currency": "Gold Genovino and Genoese lira"
+      },
+      "landmark": {
+        "name": "Lanterna of Genoa and Palazzo San Giorgio",
+        "description": "Historic lighthouse (rebuilt in 1543) and palace that housed one of Europe's earliest public banks."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Republic of Genoa (1005–1797)?",
+          "options": [
+            "It was a major Italian maritime republic that controlled Corsica and trading colonies from the Mediterranean to the Black Sea.",
+            "It never possessed ports on the Ligurian or Tyrrhenian seas.",
+            "It was ruled directly by Byzantine emperors until 1797.",
+            "Its capital was located in Milan."
+          ]
+        },
+        "general": {
+          "question": "Which financial institution founded in Genoa in 1407 is regarded as one of history's earliest public banks?",
+          "options": [
+            "Bank of Saint George (Casa di San Giorgio)",
+            "Bank of England",
+            "Federal Reserve",
+            "Medici Bank of Florence"
+          ]
+        },
+        "history": {
+          "question": "Under the 1768 Treaty of Versailles, which Mediterranean island did the Republic of Genoa cede to France?",
+          "options": [
+            "Corsica",
+            "Sardinia",
+            "Sicily",
+            "Crete"
+          ]
+        }
+      }
+    },
+    "reino-de-ayutthaya": {
+      "name": "Ayutthaya Kingdom",
+      "aliases": [
+        "Kingdom of Ayutthaya",
+        "Siam (Ayutthaya)"
+      ],
+      "capital": "Ayutthaya",
+      "emblemDescription": "Ancient red-line royal seal depicting the mythical bird Garuda with outspread wings, emblem of Siamese kingship.",
+      "historicalRivals": [
+        "Toungoo Dynasty (Burma)",
+        "Khmer Empire",
+        "Lan Xang"
+      ],
+      "governmentAndCurrency": {
+        "government": "Devaraja Absolute Monarchy (Sacred Buddhist Kingship)",
+        "currency": "Pod Duang (silver \"bullet\" coins)"
+      },
+      "landmark": {
+        "name": "Wat Chaiwatthanaram in Ayutthaya",
+        "description": "Buddhist temple complex featuring a Khmer-style central prang on the banks of the Chao Phraya River."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Ayutthaya Kingdom (1351–1767)?",
+          "options": [
+            "It was a cosmopolitan Southeast Asian power that exchanged embassies with Louis XIV's France, Portugal, Japan, and China.",
+            "It was located on the coast of the Black Sea.",
+            "It never practiced Theravada Buddhism.",
+            "It was founded in the 20th century after World War II."
+          ]
+        },
+        "general": {
+          "question": "What were the distinctive folded spherical silver coins used in Ayutthaya called?",
+          "options": [
+            "Pod Duang (\"bullet coins\")",
+            "Venetian ducats",
+            "Platinum rubles",
+            "Spanish dollars"
+          ]
+        },
+        "history": {
+          "question": "Which neighboring power besieged and sacked the capital of Ayutthaya in 1767, ending the kingdom?",
+          "options": [
+            "Konbaung Dynasty of Burma",
+            "Ottoman Empire",
+            "Spanish Empire",
+            "Russian Empire"
+          ]
+        }
+      }
+    },
+    "imperio-ashanti": {
+      "name": "Ashanti Empire",
+      "aliases": [
+        "Asante Empire",
+        "Asanteman"
+      ],
+      "capital": "Kumasi",
+      "emblemDescription": "Traditional Akan Adinkra symbol \"Gye Nyame\" in stylized curved lines, signifying divine supremacy.",
+      "historicalRivals": [
+        "Fante Confederacy",
+        "Denkyira",
+        "British Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Akan Monarchical Confederacy under the Asantehene",
+        "currency": "Gold dust weighed with cast brass weights (abrammuo)"
+      },
+      "landmark": {
+        "name": "Asante Traditional Buildings near Kumasi",
+        "description": "Clay-walled shrines and palaces adorned with intricate geometric bas-reliefs in West Africa."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Ashanti Empire (1670–1902)?",
+          "options": [
+            "It built a highly organized West African state renowned for gold trade, Kente weaving, and fierce resistance to British rule.",
+            "It was located in the southern Arabian Peninsula.",
+            "It never used gold in its economy or royal court.",
+            "It was founded by Spanish explorers in the 16th century."
+          ]
+        },
+        "general": {
+          "question": "Which sacred object—never allowed to touch the ground—embodied the soul and political unity of the Ashanti nation?",
+          "options": [
+            "The Golden Stool (Sika Dwa Kofi)",
+            "The Jade Ark",
+            "The Sword of Damascus",
+            "The Onyx Scepter"
+          ]
+        },
+        "history": {
+          "question": "Who led the final major Ashanti resistance against Britain in 1900, known as the War of the Golden Stool?",
+          "options": [
+            "Yaa Asantewaa (Queen Mother of Ejisu)",
+            "Shaka Zulu",
+            "Mansa Musa",
+            "Menelik II"
+          ]
+        }
+      }
+    },
+    "estados-papais": {
+      "name": "Papal States",
+      "aliases": [
+        "States of the Church",
+        "Patrimony of Saint Peter"
+      ],
+      "capital": "Rome",
+      "emblemDescription": "Golden triple tiara resting above crossed gold and silver keys bound by a scarlet cord.",
+      "historicalRivals": [
+        "Republic of Venice",
+        "Kingdom of Sardinia",
+        "First French Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Sovereign Elective Theocratic Monarchy",
+        "currency": "Silver Papal scudo and Papal lira"
+      },
+      "landmark": {
+        "name": "Castel Sant'Angelo in Rome",
+        "description": "Ancient Roman mausoleum converted into a papal fortress and refuge overlooking the Tiber River."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Papal States (756–1870)?",
+          "options": [
+            "They ruled central Italy for over a millennium until being absorbed into the Kingdom of Italy during the Risorgimento.",
+            "They encompassed the entire Iberian Peninsula and Ireland.",
+            "They were created in 1929 by the Lateran Treaty.",
+            "Their capital was the city of Naples."
+          ]
+        },
+        "general": {
+          "question": "Which colors formed the traditional banner of the Papal States prior to the 1808 reform?",
+          "options": [
+            "Crimson red and gold (yellow)",
+            "Blue and black",
+            "Green and purple",
+            "White and turquoise"
+          ]
+        },
+        "history": {
+          "question": "Which event on September 20, 1870 ended the territorial rule of the Papal States and united Rome with Italy?",
+          "options": [
+            "Capture of Rome (Breach of Porta Pia)",
+            "Battle of Lepanto",
+            "Peace of Augsburg",
+            "Congress of Vienna"
+          ]
+        }
+      }
+    },
+    "reino-da-baviera": {
+      "name": "Kingdom of Bavaria",
+      "aliases": [
+        "Bavaria"
+      ],
+      "capital": "Munich",
+      "emblemDescription": "Quartered shield bearing a central lozengy pattern in white and sky-blue, supported by two golden lions beneath a crown.",
+      "historicalRivals": [
+        "Kingdom of Prussia",
+        "Austrian Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Constitutional Monarchy under the House of Wittelsbach",
+        "currency": "Bavarian Gulden and German Goldmark"
+      },
+      "landmark": {
+        "name": "Neuschwanstein Castle",
+        "description": "19th-century Romantic Revival palace built in the Bavarian Alps by King Ludwig II."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Kingdom of Bavaria (1805–1918)?",
+          "options": [
+            "It was elevated to a kingdom during the Napoleonic Wars and retained military and railway autonomy within the German Empire from 1871.",
+            "It was located on the North Sea coast.",
+            "It never joined the German Confederation.",
+            "It was ruled by the House of Bourbon."
+          ]
+        },
+        "general": {
+          "question": "Which annual festival launched in Munich in 1810 to celebrate Crown Prince Ludwig's wedding became world-famous?",
+          "options": [
+            "Oktoberfest",
+            "Venice Carnival",
+            "Cannes Festival",
+            "La Tomatina"
+          ]
+        },
+        "history": {
+          "question": "Which dynasty ruled Bavaria for over seven centuries until Ludwig III abdicated in November 1918?",
+          "options": [
+            "House of Wittelsbach",
+            "House of Habsburg",
+            "House of Hohenzollern",
+            "House of Savoy"
+          ]
+        }
+      }
+    },
+    "republica-federal-da-america-central": {
+      "name": "Federal Republic of Central America",
+      "aliases": [
+        "United Provinces of Central America"
+      ],
+      "capital": "Guatemala City",
+      "emblemDescription": "Golden equilateral triangle depicting five volcanoes between two oceans beneath a red Phrygian cap and rainbow.",
+      "historicalRivals": [
+        "First Mexican Empire",
+        "British Empire (British Honduras)"
+      ],
+      "governmentAndCurrency": {
+        "government": "Federal Presidential Republic",
+        "currency": "Central American silver real and gold escudo"
+      },
+      "landmark": {
+        "name": "Metropolitan Cathedral of Guatemala City",
+        "description": "Neoclassical cathedral overlooking the central plaza that served as the civic heart of the Central American federation."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Federal Republic of Central America (1823–1841)?",
+          "options": [
+            "It united Guatemala, El Salvador, Honduras, Nicaragua, and Costa Rica after separating from the First Mexican Empire.",
+            "It included Brazil, Argentina, and Chile.",
+            "It was an absolute monarchy ruled from Madrid.",
+            "It kept slavery legal into the 20th century."
+          ]
+        },
+        "general": {
+          "question": "What do the five volcanoes on the coat of arms of the Federal Republic of Central America represent?",
+          "options": [
+            "The five member states flanked by the Pacific Ocean and Caribbean Sea",
+            "The five islands of the Greater Antilles",
+            "Five battles fought against Portugal",
+            "The five tributaries of the Amazon"
+          ]
+        },
+        "history": {
+          "question": "Which Honduran liberal general and statesman served as president and fought to preserve the federation's unity?",
+          "options": [
+            "Francisco Morazán",
+            "Simón Bolívar",
+            "José de San Martín",
+            "Benito Juárez"
+          ]
+        }
+      }
+    },
+    "califado-de-sokoto": {
+      "name": "Sokoto Caliphate",
+      "aliases": [
+        "Fulani Empire of Sokoto"
+      ],
+      "capital": "Sokoto",
+      "emblemDescription": "Classical Arabic calligraphy in crisp white strokes on a transparent field, expressing the Islamic declaration of faith.",
+      "historicalRivals": [
+        "Bornu Empire",
+        "Oyo Empire",
+        "British Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Confederated Islamic Caliphate of Emirates",
+        "currency": "Cowrie shells and silver Maria Theresa thalers"
+      },
+      "landmark": {
+        "name": "Sultan Bello Mosque in Sokoto",
+        "description": "Religious and scholarly center of the former caliphate in northern Nigeria, tied to the literary legacy of Usman dan Fodio."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Sokoto Caliphate (1804–1903)?",
+          "options": [
+            "It was one of the largest 19th-century states in West Africa, linking dozens of emirates across northern Nigeria, Niger, and Cameroon.",
+            "It was a Portuguese colony in the Indian Ocean.",
+            "It was located in the Río de la Plata basin.",
+            "It had no written tradition or Islamic schools."
+          ]
+        },
+        "general": {
+          "question": "Which languages and script were widely used in Sokoto administration, poetry, and legal treatises alongside Arabic?",
+          "options": [
+            "Hausa and Fula in Ajami script",
+            "Ecclesiastical Latin",
+            "Cyrillic alphabet",
+            "Cherokee syllabary"
+          ]
+        },
+        "history": {
+          "question": "Which Fulani scholar and religious leader founded the Sokoto Caliphate in 1804?",
+          "options": [
+            "Usman dan Fodio",
+            "Samori Ture",
+            "Haile Selassie",
+            "Patrice Lumumba"
+          ]
+        }
+      }
+    },
+    "reino-do-havai": {
+      "name": "Kingdom of Hawaii",
+      "aliases": [
+        "Hawaiian Kingdom"
+      ],
+      "capital": "Honolulu",
+      "emblemDescription": "Quartered royal shield with eight-island stripes and pulo'ulo'u emblems, flanked by twin chiefs holding a spear and kahili.",
+      "historicalRivals": [
+        "United States (annexationists)",
+        "British Empire (1843 Paulet affair)"
+      ],
+      "governmentAndCurrency": {
+        "government": "Polynesian Constitutional Monarchy (post-1840)",
+        "currency": "Hawaiian silver dollar (Dala)"
+      },
+      "landmark": {
+        "name": "ʻIolani Palace in Honolulu",
+        "description": "The only official royal palace in the United States, completed in 1882 with electric lighting installed before the White House."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Kingdom of Hawaii (1795–1893)?",
+          "options": [
+            "It unified the Polynesian archipelago under Kamehameha I and gained international diplomatic recognition as a sovereign state.",
+            "It was located in the South Atlantic.",
+            "It never had a written constitution or diplomatic treaties.",
+            "It was founded by Portuguese navigators in 1910."
+          ]
+        },
+        "general": {
+          "question": "What do the eight alternating horizontal stripes on the Hawaiian flag (Ka Hae Hawaiʻi) represent?",
+          "options": [
+            "The eight main inhabited islands of the archipelago",
+            "Eight European dynasties",
+            "Eight navigable oceans",
+            "Eight volcanoes in Japan"
+          ]
+        },
+        "history": {
+          "question": "Who was the last reigning monarch of the Kingdom of Hawaii, overthrown in 1893 by a coup backed by sugar planters?",
+          "options": [
+            "Queen Liliʻuokalani",
+            "Queen Victoria",
+            "Empress Dowager Cixi",
+            "Queen Ranavalona I"
+          ]
+        }
+      }
+    },
+    "republica-do-transvaal": {
+      "name": "Transvaal Republic",
+      "aliases": [
+        "South African Republic (ZAR)",
+        "Transvaal"
+      ],
+      "capital": "Pretoria",
+      "emblemDescription": "Oval shield depicting a lion, pioneer wagon, and anchor, crested by an eagle and draped with four-colored flags.",
+      "historicalRivals": [
+        "British Empire",
+        "Zulu Kingdom"
+      ],
+      "governmentAndCurrency": {
+        "government": "Boer Presidential Republic",
+        "currency": "South African Republic pound (gold Pond)"
+      },
+      "landmark": {
+        "name": "Kruger House and Church Square in Pretoria",
+        "description": "19th-century historic complex linked to President Paul Kruger during the Witwatersrand gold rush."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Transvaal Republic (1852–1902)?",
+          "options": [
+            "It was an independent Boer republic north of the Vaal River, transformed by the 1886 discovery of gold.",
+            "It was located on the island of Madagascar.",
+            "It was a monarchy aligned with the Russian Empire.",
+            "It never went to war with the British Empire."
+          ]
+        },
+        "general": {
+          "question": "What was the nickname of the four-colored flag (green, red, white, and blue) adopted by the Transvaal?",
+          "options": [
+            "Vierkleur (\"Four Colors\")",
+            "Tricolore",
+            "Stars and Stripes",
+            "Rising Sun Flag"
+          ]
+        },
+        "history": {
+          "question": "Which conflict (1899–1902) ended with the British annexation of the Transvaal and the Orange Free State?",
+          "options": [
+            "Second Boer War",
+            "Crimean War",
+            "Russo-Japanese War",
+            "Spanish-American War"
+          ]
+        }
+      }
+    },
+    "reino-de-sikkim": {
+      "name": "Kingdom of Sikkim",
+      "aliases": [
+        "Sikkim",
+        "Dremoshong"
+      ],
+      "capital": "Gangtok",
+      "emblemDescription": "Circular seal featuring an orange Buddhist prayer wheel (Khorlo) framed by a stylized lotus and sacred conches on white.",
+      "historicalRivals": [
+        "Kingdom of Nepal (Gurkhas)",
+        "Kingdom of Bhutan"
+      ],
+      "governmentAndCurrency": {
+        "government": "Himalayan Buddhist Monarchy (Chogyal)",
+        "currency": "Indian rupee and local copper coins"
+      },
+      "landmark": {
+        "name": "Rumtek Monastery near Gangtok",
+        "description": "Major Tibetan Buddhist center in the Himalayan foothills overlooking the Kangchenjunga massif."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Kingdom of Sikkim (1642–1975)?",
+          "options": [
+            "Located in the Himalayas between Nepal, Bhutan, and Tibet, it was ruled by the Namgyal dynasty until a 1975 referendum integrated it into India.",
+            "It was a volcanic island in the Pacific Ocean.",
+            "It had a direct coastline on the South China Sea.",
+            "It was founded by French colonists in 1950."
+          ]
+        },
+        "general": {
+          "question": "What traditional title did the Buddhist monarchs of Sikkim hold from 1642 onward?",
+          "options": [
+            "Chogyal (\"Dharma King\")",
+            "Shogun",
+            "Great Khan",
+            "Maharaja of Jaipur"
+          ]
+        },
+        "history": {
+          "question": "In 1975, following a referendum, the Kingdom of Sikkim became the 22nd state of which country?",
+          "options": [
+            "India",
+            "China",
+            "Nepal",
+            "Pakistan"
+          ]
+        }
+      }
+    },
+    "estado-imperial-do-ira": {
+      "name": "Imperial State of Iran (Pahlavi)",
+      "aliases": [
+        "Imperial State of Iran",
+        "Pahlavi Iran"
+      ],
+      "capital": "Tehran",
+      "emblemDescription": "Golden lion wielding a sword before a rising sun beneath the Pahlavi Crown and laurel-and-oak branches.",
+      "historicalRivals": [
+        "Soviet Union (1941 occupation)",
+        "Ba'athist Iraq"
+      ],
+      "governmentAndCurrency": {
+        "government": "Autocratic Constitutional Monarchy (Pahlavi Shah)",
+        "currency": "Iranian rial"
+      },
+      "landmark": {
+        "name": "Azadi Tower (formerly Shahyad) in Tehran",
+        "description": "White marble monument inaugurated in 1971 to commemorate 2,500 years of the Persian Empire."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Imperial State of Iran under the Pahlavi dynasty (1925–1979)?",
+          "options": [
+            "It replaced the Qajar dynasty in 1925, requested the international use of \"Iran\" in 1935, and fell in the 1979 Revolution.",
+            "It was a socialist republic in the Warsaw Pact.",
+            "It possessed no oil reserves or petrochemical industry.",
+            "Its capital was located in Baghdad."
+          ]
+        },
+        "general": {
+          "question": "Which traditional emblem appeared on the white central band of Iran's state flag during the Pahlavi era?",
+          "options": [
+            "The Lion and Sun wielding a sword",
+            "The Star of David",
+            "The Hammer and Sickle",
+            "The Maple Leaf"
+          ]
+        },
+        "history": {
+          "question": "Which nationalist prime minister nationalized Iran's oil industry in 1951 before being ousted in 1953?",
+          "options": [
+            "Mohammad Mosaddegh",
+            "Gamal Abdel Nasser",
+            "Mustafa Kemal Atatürk",
+            "Jawaharlal Nehru"
+          ]
+        }
+      }
+    },
+    "dominio-de-terra-nova": {
+      "name": "Dominion of Newfoundland",
+      "aliases": [
+        "Newfoundland (1907–1949)"
+      ],
+      "capital": "St. John's",
+      "emblemDescription": "Red shield quartered by a silver cross with lions and unicorns, supported by two Beothuk figures beneath an elk crest.",
+      "historicalRivals": [
+        "German Empire (World Wars)"
+      ],
+      "governmentAndCurrency": {
+        "government": "Self-Governing Parliamentary Dominion of the British Empire",
+        "currency": "Newfoundland dollar (until 1949)"
+      },
+      "landmark": {
+        "name": "Signal Hill in St. John's",
+        "description": "Strategic headland overlooking St. John's harbour where Guglielmo Marconi received the first transatlantic radio signal in 1901."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Dominion of Newfoundland (1907–1949)?",
+          "options": [
+            "It was a self-governing dominion separate from Canada until 1949, when it became Canada's 10th province.",
+            "It was located in the Caribbean Sea.",
+            "It adopted French as its sole official language in 1907.",
+            "It became a U.S. state in 1959."
+          ]
+        },
+        "general": {
+          "question": "Which natural resource historically formed the backbone of Newfoundland's economy and exports?",
+          "options": [
+            "Cod fishing on the Grand Banks",
+            "Tropical coffee cultivation",
+            "Desert diamond mining",
+            "Raw silk production"
+          ]
+        },
+        "history": {
+          "question": "In 1934, during the Great Depression, Newfoundland suspended self-government to avoid default under which arrangement?",
+          "options": [
+            "A UK-appointed Commission of Government",
+            "A French protectorate",
+            "The Nordic Council",
+            "The Hanseatic League"
+          ]
+        }
+      }
+    },
+    "federacao-das-indias-ocidentais": {
+      "name": "West Indies Federation",
+      "aliases": [
+        "Federation of the West Indies"
+      ],
+      "capital": "Port of Spain",
+      "emblemDescription": "Shield with a golden sun over blue-and-white waves, supported by two brown pelicans and topped by an upraised torch.",
+      "historicalRivals": [
+        "Internal separatist tensions (Jamaica and Trinidad)"
+      ],
+      "governmentAndCurrency": {
+        "government": "British Caribbean Parliamentary Federation",
+        "currency": "British West Indies dollar (BWI$)"
+      },
+      "landmark": {
+        "name": "Red House in Port of Spain",
+        "description": "Neo-Renaissance building in Trinidad that housed the parliament of the short-lived Caribbean federation (1958–1962)."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the West Indies Federation (1958–1962)?",
+          "options": [
+            "It united ten British Caribbean territories—including Jamaica, Trinidad and Tobago, and Barbados—before dissolving in 1962.",
+            "It was located in the Indian Ocean near India.",
+            "It lasted over a century as an independent nation.",
+            "Its capital was Havana, Cuba."
+          ]
+        },
+        "general": {
+          "question": "Which central motif shone over four wavy white bands on the federation's blue flag?",
+          "options": [
+            "A golden-orange solar disc",
+            "A five-pointed red star",
+            "A Russian imperial crown",
+            "A winged dragon"
+          ]
+        },
+        "history": {
+          "question": "The withdrawal of which large island following a 1961 referendum precipitated the federation's dissolution in May 1962?",
+          "options": [
+            "Jamaica",
+            "Cuba",
+            "Puerto Rico",
+            "Hispaniola"
+          ]
+        }
+      }
+    },
+    "republica-de-biafra": {
+      "name": "Republic of Biafra (1967–1970)",
+      "aliases": [
+        "Biafra",
+        "Republic of Biafra"
+      ],
+      "capital": "Enugu",
+      "emblemDescription": "Shield with a golden eleven-rayed rising sun on black, supported by two eagles and crossed elephant tusks.",
+      "historicalRivals": [
+        "Federal Military Government of Nigeria"
+      ],
+      "governmentAndCurrency": {
+        "government": "Wartime Secessionist Presidential Republic",
+        "currency": "Biafran pound (issued by the Bank of Biafra in 1968)"
+      },
+      "landmark": {
+        "name": "National War Museum in Umuahia",
+        "description": "Memorial museum near the former wartime command bunker in Umuahia preserving artifacts of the Nigerian Civil War."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Republic of Biafra (1967–1970)?",
+          "options": [
+            "It was a secessionist state in southeastern Nigeria whose civil war caused a severe humanitarian crisis before reintegration in 1970.",
+            "It was located in Southeast Asia.",
+            "It was a permanent member of the UN Security Council.",
+            "It existed only in the 19th century."
+          ]
+        },
+        "general": {
+          "question": "Which golden celestial motif on a black band stood out on both the tricolor flag and coat of arms of Biafra?",
+          "options": [
+            "A rising half-sun with eleven rays",
+            "A silver waning moon",
+            "The Southern Cross",
+            "A green comet"
+          ]
+        },
+        "history": {
+          "question": "Which military officer proclaimed the independence of the Republic of Biafra on May 30, 1967?",
+          "options": [
+            "Chukwuemeka Odumegwu Ojukwu",
+            "Kwame Nkrumah",
+            "Julius Nyerere",
+            "Nelson Mandela"
+          ]
+        }
+      }
     }
   }
 }

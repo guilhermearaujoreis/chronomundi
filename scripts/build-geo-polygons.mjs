@@ -990,6 +990,169 @@ function buildHistoricalGeometries() {
     out['reino-do-laos'] = simplifyGeom(mergeIsoCountries(['LAO']));
   }
 
+  // === LOTE 2 (+25 entidades) ===
+
+  // 76. Dinastia Qin (221 a.C.-206 a.C.)
+  {
+    out['dinastia-qin'] = simplifyGeom(clipBox(mergeIsoCountries(['CHN']), 98.0, 20.0, 124.5, 42.0), 0.04);
+  }
+
+  // 77. Reino de Cuxe (1070 a.C.-350 d.C.)
+  {
+    const sdn = mergeIsoCountries(['SDN']);
+    const lowerNubia = clipBox(mergeIsoCountries(['EGY']), 28.0, 21.8, 35.5, 24.5);
+    out['reino-de-cuxe'] = simplifyGeom(combineGeometries(sdn, lowerNubia), 0.04);
+  }
+
+  // 78. Império Selêucida (312 a.C.-63 a.C.)
+  {
+    const core = mergeIsoCountries(['SYR','IRQ','IRN','LBN','JOR','KWT','TKM']);
+    const anatolia = clipBox(mergeIsoCountries(['TUR']), 34.5, 36.0, 44.5, 40.5);
+    const bactria = clipBox(mergeIsoCountries(['AFG']), 60.5, 30.0, 67.5, 37.5);
+    out['imperio-seleucida'] = simplifyGeom(combineGeometries(core, anatolia, bactria), 0.04);
+  }
+
+  // 79. Reino da Armênia (Artáxida, 189 a.C.-12 d.C.)
+  {
+    const arm = mergeIsoCountries(['ARM']);
+    const sophene = clipBox(mergeIsoCountries(['TUR']), 38.5, 37.2, 44.8, 41.0);
+    const atropatene = clipBox(mergeIsoCountries(['AZE']), 44.7, 38.8, 48.2, 41.2);
+    const northSyria = clipBox(mergeIsoCountries(['SYR']), 36.2, 35.8, 41.5, 37.3);
+    out['reino-da-armenia'] = simplifyGeom(combineGeometries(arm, sophene, atropatene, northSyria));
+  }
+
+  // 80. Atenas Clássica / Liga de Delos (478 a.C.-404 a.C.)
+  {
+    const greece = clipBox(mergeIsoCountries(['GRC']), 22.8, 36.2, 26.8, 41.2);
+    const ionia = clipBox(mergeIsoCountries(['TUR']), 26.0, 36.8, 28.0, 40.4);
+    out['atenas-classica'] = simplifyGeom(combineGeometries(greece, ionia), 0.02);
+  }
+
+  // 81. Califado Fatímida (909-1171)
+  {
+    const core = mergeIsoCountries(['EGY','TUN','LBY','ISR','PSE','LBN','JOR','SYR']);
+    const hejaz = clipBox(mergeIsoCountries(['SAU']), 34.5, 19.5, 41.5, 29.5);
+    const sicily = clipBox(mergeIsoCountries(['ITA']), 12.2, 36.5, 15.8, 38.4);
+    out['califado-fatimida'] = simplifyGeom(combineGeometries(core, hejaz, sicily), 0.04);
+  }
+
+  // 82. Império Chola (848-1279)
+  {
+    const southIndia = clipBox(mergeIsoCountries(['IND']), 74.5, 8.0, 86.5, 20.5);
+    const lka = mergeIsoCountries(['LKA']);
+    out['imperio-chola'] = simplifyGeom(combineGeometries(southIndia, lka));
+  }
+
+  // 83. Império Majapahit (1293-1527)
+  {
+    const idn = clipBox(mergeIsoCountries(['IDN']), 95.0, -11.0, 132.0, 6.0);
+    const mys = mergeIsoCountries(['MYS']);
+    out['imperio-majapahit'] = simplifyGeom(combineGeometries(idn, mys), 0.04);
+  }
+
+  // 84. Sultanato de Délhi (1206-1526)
+  {
+    const core = mergeIsoCountries(['PAK','BGD']);
+    const northIndia = clipBox(mergeIsoCountries(['IND']), 68.0, 17.5, 92.5, 34.5);
+    out['sultanato-de-deli'] = simplifyGeom(combineGeometries(core, northIndia), 0.04);
+  }
+
+  // 85. Grão-Ducado da Lituânia (1236-1795)
+  {
+    const core = mergeIsoCountries(['LTU','BLR','UKR']);
+    const podlasie = clipBox(mergeIsoCountries(['POL']), 21.5, 50.0, 24.5, 54.5);
+    out['grao-ducado-da-lituania'] = simplifyGeom(combineGeometries(core, podlasie), 0.04);
+  }
+
+  // 86. Império Marata (1674-1818)
+  {
+    out['imperio-marata'] = simplifyGeom(clipBox(mergeIsoCountries(['IND']), 68.5, 12.0, 86.0, 31.5), 0.04);
+  }
+
+  // 87. República de Gênova (1005-1797)
+  {
+    const liguria = clipBox(mergeIsoCountries(['ITA']), 7.5, 43.7, 10.1, 44.8);
+    const corsica = clipBox(mergeIsoCountries(['FRA']), 8.5, 41.3, 9.6, 43.05);
+    out['republica-de-genova'] = simplifyGeom(combineGeometries(liguria, corsica), 0.02);
+  }
+
+  // 88. Reino de Ayutthaya (1351-1767)
+  {
+    const core = mergeIsoCountries(['THA','KHM']);
+    const lao = clipBox(mergeIsoCountries(['LAO']), 100.0, 14.0, 106.0, 20.5);
+    out['reino-de-ayutthaya'] = simplifyGeom(combineGeometries(core, lao));
+  }
+
+  // 89. Império Ashanti (1670-1902)
+  {
+    const core = mergeIsoCountries(['GHA','TGO']);
+    const eastCiv = clipBox(mergeIsoCountries(['CIV']), -5.5, 5.0, -2.5, 9.5);
+    out['imperio-ashanti'] = simplifyGeom(combineGeometries(core, eastCiv));
+  }
+
+  // 90. Estados Papais (756-1870)
+  {
+    out['estados-papais'] = simplifyGeom(clipBox(mergeIsoCountries(['ITA']), 11.3, 41.2, 14.0, 44.9), 0.02);
+  }
+
+  // 91. Reino da Baviera (1805-1918)
+  {
+    out['reino-da-baviera'] = simplifyGeom(clipBox(mergeIsoCountries(['DEU']), 9.0, 47.25, 13.85, 50.56), 0.02);
+  }
+
+  // 92. República Federal da América Central (1823-1841)
+  {
+    out['republica-federal-da-america-central'] = simplifyGeom(mergeIsoCountries(['GTM','SLV','HND','NIC','CRI']));
+  }
+
+  // 93. Califado de Sokoto (1804-1903)
+  {
+    const nga = clipBox(mergeIsoCountries(['NGA']), 2.7, 7.5, 14.7, 13.9);
+    const ner = clipBox(mergeIsoCountries(['NER']), 3.0, 11.5, 13.5, 15.0);
+    const cmr = clipBox(mergeIsoCountries(['CMR']), 11.5, 7.0, 15.0, 13.0);
+    out['califado-de-sokoto'] = simplifyGeom(combineGeometries(nga, ner, cmr));
+  }
+
+  // 94. Reino do Havaí (1795-1893)
+  {
+    const usa10 = features10.find((f) => f.id === '840');
+    const hawaii = clipBox(usa10.geometry, -160.6, 18.8, -154.7, 22.3);
+    out['reino-do-havai'] = simplifyGeom(hawaii, 0.015);
+  }
+
+  // 95. República do Transvaal (1852-1902)
+  {
+    out['republica-do-transvaal'] = simplifyGeom(clipBox(mergeIsoCountries(['ZAF']), 24.7, -27.5, 32.0, -22.1), 0.02);
+  }
+
+  // 96. Reino de Sikkim (1642-1975)
+  {
+    out['reino-de-sikkim'] = simplifyGeom(clipBox(mergeIsoCountries(['IND']), 88.0, 27.08, 88.95, 28.15), 0.01);
+  }
+
+  // 97. Estado Imperial do Irã (Pahlavi, 1925-1979)
+  {
+    out['estado-imperial-do-ira'] = simplifyGeom(mergeIsoCountries(['IRN']));
+  }
+
+  // 98. Domínio de Terra Nova (1907-1949)
+  {
+    out['dominio-de-terra-nova'] = simplifyGeom(clipBox(mergeIsoCountries(['CAN']), -67.8, 46.5, -52.5, 60.5), 0.04);
+  }
+
+  // 99. Federação das Índias Ocidentais (1958-1962)
+  {
+    const caribNums = new Set(['388','780','052','028','212','308','659','662','670']);
+    const carib10 = features10.filter((f) => caribNums.has(f.id));
+    const combined = combineGeometries(...carib10.map((f) => f.geometry));
+    out['federacao-das-indias-ocidentais'] = simplifyGeom(combined, 0.015);
+  }
+
+  // 100. República de Biafra (1967-1970)
+  {
+    out['republica-de-biafra'] = simplifyGeom(clipBox(mergeIsoCountries(['NGA']), 5.3, 4.2, 9.5, 7.2), 0.02);
+  }
+
   return out;
 }
 

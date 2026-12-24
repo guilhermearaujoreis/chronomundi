@@ -230,3 +230,19 @@ A **Fase 5** foi concluída integralmente em duas fatias (**5A + 5B**), adiciona
   - Mapa de Conhecimento (`/mapa`): `KnowledgeMapPage.tsx` e `src/components/knowledge-map/*`.
   - Arquivo & Estatísticas (`/arquivo`): `ArchiveStatsPage.tsx` e `src/components/archive/*`.
 - **Testes:** `src/__tests__/i18n-ui.test.tsx` (5 testes de integração cobrindo alternância `PT ↔ EN`, preservação da sessão diária, busca em inglês e renderização das rotas principais).
+
+---
+
+## Expansão Histórica — Lote 2 (`75 → 100` Entidades / `297` Totais)
+
+- **25 novas entidades históricas (5 por era):**
+  - **Antiguidade:** Dinastia Qin, Reino de Cuxe, Império Selêucida, Reino da Armênia (Artáxida), Atenas Clássica (Liga de Delos)
+  - **Idade Média:** Califado Fatímida, Império Chola, Império Majapahit, Sultanato de Délhi, Grão-Ducado da Lituânia
+  - **Era Moderna:** Império Marata, República de Gênova, Reino de Ayutthaya, Império Ashanti, Estados Papais
+  - **Século XIX:** Reino da Baviera, República Federal da América Central, Califado de Sokoto, Reino do Havaí, República do Transvaal
+  - **Século XX:** Reino de Sikkim, Estado Imperial do Irã (Pahlavi), Domínio de Terra Nova, Federação das Índias Ocidentais, República de Biafra (1967–1970)
+- **Ativos Oficiais Wikimedia Commons (`scripts/fetch-official-assets.mjs`):** 50 novos SVGs reais baixados, validados (XML estrito, unicidade, zero `<text>`/`<tspan>` spoiler) e ajuste de contraste escuro em `EmblemImage.tsx` (`dinastia-qin`, `imperio-chola`, `imperio-ashanti`) e `FlagImage.tsx` (`imperio-chola`).
+- **Polígonos GeoJSON (`scripts/build-geo-polygons.mjs`):** 100 polígonos simplificados via Ramer-Douglas-Peucker, com 4 pontos clicáveis por entidade estritamente internos e sem sobreposição (`>= 19 px` em `300×300`).
+- **Retrocompatibilidade em 3 faixas (`src/utils/dailySeed.ts`):** `< 2026-12-25` (50 originais), `2026-12-25` a `2026-12-26` (75 do Lote 1) e `>= 2026-12-27` (100 completas).
+- **Paridade Bilíngue (`src/data/historical.json` + `src/data/i18n/entities-en.json` + `src/i18n/messages.ts`):** 100% traduzido e atualizado para `100` / `297`.
+

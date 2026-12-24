@@ -178,12 +178,23 @@ describe('dailySeed: seleção diária sem repetição em janelas consecutivas',
     expect(legacyIds.has(preEpochTarget.id)).toBe(true);
   });
 
-  it('Modo Histórico (>= 2026-12-25): cobre 100% das entidades disponíveis por ciclo sem repetição em janelas consecutivas', () => {
+  it('Modo Histórico (2026-12-25 <= data < 2026-12-27): restringe ao Lote 1 (75 entidades) com determinismo', () => {
+    const batch1Ids = new Set(HISTORICAL_TERRITORIES.slice(0, 75).map((h) => h.id));
+    const d1 = getDailyHistoricalTerritory('2026-12-25');
+    const d2 = getDailyHistoricalTerritory('2026-12-26');
+    expect(batch1Ids.has(d1.id)).toBe(true);
+    expect(batch1Ids.has(d2.id)).toBe(true);
+    expect(d1.id).toBe(getDailyHistoricalTerritory('2026-12-25').id);
+    expect(d2.id).toBe(getDailyHistoricalTerritory('2026-12-26').id);
+  });
+
+  it('Modo Histórico (>= 2026-12-27): cobre 100% das 100 entidades disponíveis por ciclo sem repetição em janelas consecutivas', () => {
     const total = HISTORICAL_TERRITORIES.length;
-    const baseEpoch = parseDateKeyToEpochDay('2026-12-25');
+    expect(total).toBe(100);
+    const baseEpoch = parseDateKeyToEpochDay('2026-12-27');
     const rem = ((baseEpoch % total) + total) % total;
     const cycleStartEpoch = baseEpoch - rem;
-    // Garante que todo o ciclo de teste está em >= 2026-12-25
+    // Garante que todo o ciclo de teste está em >= 2026-12-27
     const safeStartEpoch = cycleStartEpoch < baseEpoch ? cycleStartEpoch + total : cycleStartEpoch;
 
     const cycleSet = new Set<string>();
@@ -199,7 +210,7 @@ describe('dailySeed: seleção diária sem repetição em janelas consecutivas',
     let minRepeatGap = Number.POSITIVE_INFINITY;
 
     for (let dayOffset = 0; dayOffset < total * 6; dayOffset++) {
-      const dateKey = addDaysToDateKey('2026-12-25', dayOffset);
+      const dateKey = addDaysToDateKey('2026-12-27', dayOffset);
       const territory = getDailyHistoricalTerritory(dateKey);
       const prevDay = lastSeenDayById.get(territory.id);
       if (prevDay !== undefined) {
