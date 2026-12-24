@@ -1,6 +1,6 @@
 # SPEC_FASE4 — Mapa de Conhecimento (`/mapa`)
 
-Especificação enxuta e contrato do motor puro do **Mapa de Conhecimento** (`src/utils/knowledgeMapEngine.ts`), preservando 100% de compatibilidade com `schemaVersion: 1` (`chronoworldle:store:v1`) e com os parâmetros de URL de `PracticePage.tsx`.
+Especificação enxuta e contrato do motor puro do **Mapa de Conhecimento** (`src/utils/knowledgeMapEngine.ts`), preservando 100% de compatibilidade com `schemaVersion: 1` (`chronomundi:store:v1`) e com os parâmetros de URL de `PracticePage.tsx`.
 
 ---
 

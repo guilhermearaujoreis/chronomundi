@@ -318,7 +318,7 @@ describe('knowledgeMapEngine — Deep-Links para /treino e Painel de Inspeção'
       focusDimension: 'capital',
     });
 
-    const parsed = new URL(url, 'https://chronoworldle.local');
+    const parsed = new URL(url, 'https://chronomundi.local');
     expect(parsed.pathname).toBe('/treino');
     expect(parsed.searchParams.get('mode')).toBe('modern');
     expect(parsed.searchParams.get('region')).toBe('Europa');
@@ -336,7 +336,7 @@ describe('knowledgeMapEngine — Deep-Links para /treino e Painel de Inspeção'
       subject2: 'silhouette',
     });
 
-    const parsed = new URL(url, 'https://chronoworldle.local');
+    const parsed = new URL(url, 'https://chronomundi.local');
     expect(parsed.searchParams.get('mode')).toBe('historical');
     expect(parsed.searchParams.get('region')).toBeNull();
     expect(parsed.searchParams.get('subject1')).toBe('silhouette');

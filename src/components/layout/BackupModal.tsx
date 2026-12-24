@@ -68,14 +68,14 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
       const today = new Date().toISOString().slice(0, 10);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `chronoworldle-backup-${today}.json`;
+      a.download = `chronomundi-backup-${today}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       setFeedback({
         type: 'success',
-        messagePt: `Backup exportado com sucesso (chronoworldle-backup-${today}.json).`,
+        messagePt: `Backup exportado com sucesso (chronomundi-backup-${today}.json).`,
       });
     } catch {
       setFeedback({
@@ -241,7 +241,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
               rows={4}
               value={pasteJson}
               onChange={(e) => setPasteJson(e.target.value)}
-              placeholder='{"app": "ChronoWorldle", "schemaVersion": 1, ...}'
+              placeholder='{"app": "ChronoMundi", "schemaVersion": 1, ...}'
               aria-label="Colar conteúdo JSON de backup"
               className="mt-2 w-full rounded-lg border border-[#2a3852] bg-[#162032] p-2 font-mono text-xs text-slate-200 placeholder-slate-500 focus:border-[#2563eb] focus:outline-none"
             />

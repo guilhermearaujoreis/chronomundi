@@ -50,7 +50,7 @@ const NotFoundPage: React.FC = () => (
     <p className="tabular-nums text-4xl font-extrabold text-[#f59e0b]">404</p>
     <h1 className="mt-2 text-lg font-bold text-white">Página não encontrada</h1>
     <p className="mt-1.5 text-sm text-slate-300">
-      O endereço acessado não existe no ChronoWorldle.
+      O endereço acessado não existe no ChronoMundi.
     </p>
     <Link
       to="/"

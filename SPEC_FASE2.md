@@ -1,6 +1,6 @@
 # Especificação Técnica — Fase 2 (`SPEC_FASE2.md`)
 
-Contrato enxuto do motor determinístico do Desafio Diário do **ChronoWorldle** (Modos **Mundo Atual** e **Histórico**), 100% compatível com os contratos da Fase 1 (`schemaVersion: 1`).
+Contrato enxuto do motor determinístico do Desafio Diário do **ChronoMundi** (Modos **Mundo Atual** e **Histórico**), 100% compatível com os contratos da Fase 1 (`schemaVersion: 1`).
 
 ---
 
@@ -70,7 +70,7 @@ As rodadas `2..14` ficam bloqueadas enquanto a Rodada `1` (`pais`) estiver `'pen
   - Dimensões não jogadas preservam a nota anterior; dimensões jogadas aplicam nota direta se o histórico era `0` ou média ponderada `Math.round(prev * 0.35 + atual * 0.65)`.
   - `needsReview`: `true` se perdeu a Rodada 1 ou média da sessão `< 50`; `false` ao vencer a Rodada 1 com média da sessão `≥ 60`.
 - **Persistência de Sessão em Andamento:**
-  - Salva em `chronoworldle:daily-session:v1` (separada de `chronoworldle:store:v1` para manter intacto o contrato de backup v1), retendo as sessões recentes por chave `${date}:${mode}`.
+  - Salva em `chronomundi:daily-session:v1` (separada de `chronomundi:store:v1` para manter intacto o contrato de backup v1), retendo as sessões recentes por chave `${date}:${mode}`.
 
 ---
 
@@ -81,4 +81,4 @@ As rodadas `2..14` ficam bloqueadas enquanto a Rodada `1` (`pais`) estiver `'pen
 3. **Países insulares com `0` vizinhos** ativam automaticamente o sub-modo `island-nearest` na Rodada 2.
 4. **Países com `< 4` cidades em `topCities` ou `1` único idioma em `topLanguages`** completam distratores deterministicamente a partir do mesmo continente/pool global sem colisões normalizadas.
 5. **Opções numéricas (`gdpPerCapita`, `population`, `areaKm2`)** garantem espaçamento mínimo para nunca gerar alternativas ambíguas ou duplicadas.
-6. **JSON corrompido em `chronoworldle:daily-session:v1`** é descartado com fallback seguro sem afetar `chronoworldle:store:v1`.
+6. **JSON corrompido em `chronomundi:daily-session:v1`** é descartado com fallback seguro sem afetar `chronomundi:store:v1`.

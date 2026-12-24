@@ -68,7 +68,7 @@ export class ErrorBoundary extends React.Component<
                   Ops! Algo inesperado aconteceu
                 </h1>
                 <p className="text-xs text-slate-400">
-                  ChronoWorldle encontrou uma falha temporária nesta tela.
+                  ChronoMundi encontrou uma falha temporária nesta tela.
                 </p>
               </div>
             </div>

@@ -1,6 +1,6 @@
 # Especificação Técnica — Fase 3: Modo Treino (`/treino`)
 
-Contrato funcional e arquitetural do **Modo Treino** do ChronoWorldle, garantindo 100% de compatibilidade com `schemaVersion: 1` (`chronoworldle:store:v1`), sem alterar `dailySeed.ts`, `dailyRoundsEngine.ts` nem as sequências (`streak`) do Desafio Diário.
+Contrato funcional e arquitetural do **Modo Treino** do ChronoMundi, garantindo 100% de compatibilidade com `schemaVersion: 1` (`chronomundi:store:v1`), sem alterar `dailySeed.ts`, `dailyRoundsEngine.ts` nem as sequências (`streak`) do Desafio Diário.
 
 ---
 
@@ -64,4 +64,4 @@ Contrato funcional e arquitetural do **Modo Treino** do ChronoWorldle, garantind
 ## 4. Integração com `useGameStore`
 
 - O Modo Treino atualiza apenas `xp` e `knowledgeById` via `recordPracticeOutcome` (em `useGameStore.ts`).
-- **Nunca** altera `streak`, `dailyRecords` ou `chronoworldle:daily-session:v1`.
+- **Nunca** altera `streak`, `dailyRecords` ou `chronomundi:daily-session:v1`.

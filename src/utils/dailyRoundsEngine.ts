@@ -43,7 +43,8 @@ import {
   normalizeSearchText,
 } from './geo';
 
-export const DAILY_SESSION_STORAGE_KEY = 'chronoworldle:daily-session:v1';
+export const LEGACY_DAILY_SESSION_STORAGE_KEY = 'chronoworldle:daily-session:v1';
+export const DAILY_SESSION_STORAGE_KEY = 'chronomundi:daily-session:v1';
 const MAX_STORED_SESSIONS = 20;
 
 export const PLAYABLE_ROUND_IDS: readonly PlayableDailyRoundId[] = [
@@ -2309,7 +2310,7 @@ export function buildDailyRecordFromSession(
 
 /**
  * Sincroniza de forma idempotente o progresso da sessão diária com `useGameStore`
- * (`chronoworldle:store:v1`) e salva a sessão parcial em `chronoworldle:daily-session:v1`.
+ * (`chronomundi:store:v1`) e salva a sessão parcial em `chronomundi:daily-session:v1`.
  * Se a Rodada 1 ainda estiver `'pending'`, apenas persiste a sessão parcial em `localStorage`.
  */
 export function syncDailySessionToStore(
@@ -2383,7 +2384,7 @@ export function formatDailyShareTextPt(session: DailyGameSession): string {
   const xp = calculateDailySessionXp(session);
 
   return [
-    `ChronoWorldle — ${modeLabel} (${session.date})${replayTag}`,
+    `ChronoMundi — ${modeLabel} (${session.date})${replayTag}`,
     `Território: ${attemptsLabel}`,
     `Bônus: ${emojiRow}`,
     `+${xp.toLocaleString('pt-BR')} XP`,
@@ -2440,11 +2441,23 @@ function readAllStoredSessions(): StoredSessionsDictionary {
     return {};
   }
   try {
-    const raw = window.localStorage.getItem(DAILY_SESSION_STORAGE_KEY);
+    let raw = window.localStorage.getItem(DAILY_SESSION_STORAGE_KEY);
+    let migratedFromLegacy = false;
+    if (!raw) {
+      raw = window.localStorage.getItem(LEGACY_DAILY_SESSION_STORAGE_KEY);
+      migratedFromLegacy = Boolean(raw);
+    }
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
       return {};
+    }
+    if (migratedFromLegacy) {
+      try {
+        window.localStorage.setItem(DAILY_SESSION_STORAGE_KEY, JSON.stringify(parsed));
+      } catch {
+        // Ignora erro de quota durante migração
+      }
     }
     return parsed as StoredSessionsDictionary;
   } catch {

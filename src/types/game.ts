@@ -185,8 +185,8 @@ export interface GameStoreState {
   dailyRecords: Record<string, DailyModeRecords>; // Indexado por YYYY-MM-DD
 }
 
-export interface ChronoWorldleBackup {
-  app: 'ChronoWorldle';
+export interface ChronoMundiBackup {
+  app: 'ChronoMundi' | 'ChronoWorldle';
   schemaVersion: 1;
   exportedAt: string;
   data: GameStoreState;

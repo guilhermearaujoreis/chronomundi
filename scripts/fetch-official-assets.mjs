@@ -16,7 +16,7 @@ const ROOT = resolve(__dirname, '..');
 const FLAGS_DIR = resolve(ROOT, 'public/flags/historical');
 const EMBLEMS_DIR = resolve(ROOT, 'public/emblems/historical');
 
-const USER_AGENT = 'ChronoWorldle/1.0 (https://github.com/chronoworldle; official-assets-sync)';
+const USER_AGENT = 'ChronoMundi/1.0 (https://github.com/chronomundi; official-assets-sync)';
 const REQUEST_DELAY_MS = 350;
 const MAX_RETRIES = 5;
 

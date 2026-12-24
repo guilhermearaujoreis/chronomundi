@@ -4,6 +4,7 @@ import { createElement } from 'react';
 import { BackupModal } from '../components/layout/BackupModal';
 import {
   GAME_STORE_STORAGE_KEY,
+  LEGACY_GAME_STORE_STORAGE_KEY,
   addXp,
   calculateEntityMasteryPercent,
   createBackupSnapshot,
@@ -20,7 +21,7 @@ import {
   validateBackupPayload,
   validateGameStoreState,
 } from '../store/useGameStore';
-import type { ChronoWorldleBackup, DailyRecord, GameMode } from '../types/game';
+import type { ChronoMundiBackup, DailyRecord, GameMode } from '../types/game';
 
 function makeRecord(overrides: Partial<DailyRecord> = {}): DailyRecord {
   return {
@@ -40,9 +41,9 @@ function makeRecord(overrides: Partial<DailyRecord> = {}): DailyRecord {
   };
 }
 
-function makeBackup(data = createInitialGameStoreState()): ChronoWorldleBackup {
+function makeBackup(data = createInitialGameStoreState()): ChronoMundiBackup {
   return {
-    app: 'ChronoWorldle',
+    app: 'ChronoMundi',
     schemaVersion: 1,
     exportedAt: '2026-12-23T00:00:00.000Z',
     data,
@@ -60,8 +61,51 @@ beforeEach(() => {
 });
 
 describe('estado inicial e persistência em localStorage', () => {
-  it('usa a chave versionada chronoworldle:store:v1', () => {
-    expect(GAME_STORE_STORAGE_KEY).toBe('chronoworldle:store:v1');
+  it('usa a chave versionada chronomundi:store:v1', () => {
+    expect(GAME_STORE_STORAGE_KEY).toBe('chronomundi:store:v1');
+    expect(LEGACY_GAME_STORE_STORAGE_KEY).toBe('chronoworldle:store:v1');
+  });
+
+  it('migra automaticamente dados da chave legada chronoworldle:store:v1 para chronomundi:store:v1 sem perda', () => {
+    const legacyState = createInitialGameStoreState();
+    legacyState.xp = 845;
+    legacyState.streak.modern = { current: 4, max: 7, lastWinDate: '2026-12-20' };
+    legacyState.knowledgeById.BRA = {
+      ...createDefaultEntityKnowledge('2026-12-20T12:00:00.000Z'),
+      flag: 95,
+      capital: 80,
+    };
+    legacyState.dailyRecords['2026-12-20'] = { modern: makeRecord() };
+
+    window.localStorage.removeItem(GAME_STORE_STORAGE_KEY);
+    window.localStorage.setItem(
+      LEGACY_GAME_STORE_STORAGE_KEY,
+      JSON.stringify(legacyState)
+    );
+    expect(window.localStorage.getItem(GAME_STORE_STORAGE_KEY)).toBeNull();
+
+    const loaded = reloadGameStoreFromStorage();
+    expect(loaded).toEqual(legacyState);
+    expect(getGameStoreState()).toEqual(legacyState);
+    expect(readPersisted()).toEqual(legacyState);
+  });
+
+  it('não sobrescreve a chave nova com dados legados quando chronomundi:store:v1 já existe', () => {
+    const legacyState = { ...createInitialGameStoreState(), xp: 100 };
+    const newState = { ...createInitialGameStoreState(), xp: 550 };
+
+    window.localStorage.setItem(
+      LEGACY_GAME_STORE_STORAGE_KEY,
+      JSON.stringify(legacyState)
+    );
+    window.localStorage.setItem(
+      GAME_STORE_STORAGE_KEY,
+      JSON.stringify(newState)
+    );
+
+    const loaded = reloadGameStoreFromStorage();
+    expect(loaded.xp).toBe(550);
+    expect(readPersisted()).toMatchObject({ xp: 550 });
   });
 
   it('o estado inicial é válido e zerado', () => {
@@ -217,7 +261,7 @@ describe('backup .json: exportar e importar', () => {
   it('exporta um snapshot válido com metadados', () => {
     addXp(10);
     const snapshot = createBackupSnapshot();
-    expect(snapshot.app).toBe('ChronoWorldle');
+    expect(snapshot.app).toBe('ChronoMundi');
     expect(snapshot.schemaVersion).toBe(1);
     expect(Number.isNaN(Date.parse(snapshot.exportedAt))).toBe(false);
     expect(snapshot.data.xp).toBe(10);
@@ -321,6 +365,29 @@ describe('backup .json: exportar e importar', () => {
     expect(readPersisted()).toEqual(persistedBefore);
   });
 
+  it('importa backup legado gerado pelo ChronoWorldle e exporta com identificação ChronoMundi', () => {
+    const data = createInitialGameStoreState();
+    data.xp = 420;
+    data.streak.modern = { current: 2, max: 3, lastWinDate: '2026-12-20' };
+    data.dailyRecords['2026-12-20'] = { modern: makeRecord() };
+
+    const legacyBackup: ChronoMundiBackup = {
+      app: 'ChronoWorldle',
+      schemaVersion: 1,
+      exportedAt: '2026-12-20T18:00:00.000Z',
+      data,
+    };
+
+    const result = importBackupJson(JSON.stringify(legacyBackup));
+    expect(result).toEqual({ success: true });
+    expect(getGameStoreState()).toEqual(data);
+
+    const exported = JSON.parse(exportBackupJson()) as ChronoMundiBackup;
+    expect(exported.app).toBe('ChronoMundi');
+    expect(exported.schemaVersion).toBe(1);
+    expect(exported.data).toEqual(data);
+  });
+
   it('aceita backup válido com registros nos dois modos', () => {
     const data = createInitialGameStoreState();
     data.xp = 500;
@@ -373,7 +440,7 @@ describe('backup .json: exportar e importar', () => {
     const textarea = screen.getByLabelText('Colar conteúdo JSON de backup');
     fireEvent.change(textarea, { target: { value: '{"app":"Invalido"}' } });
     fireEvent.click(screen.getByRole('button', { name: 'Validar e Restaurar JSON' }));
-    expect(screen.getByRole('status')).toHaveTextContent(/ChronoWorldle/);
+    expect(screen.getByRole('status')).toHaveTextContent(/ChronoMundi/);
     expect(getGameStoreState().xp).toBe(80);
 
     // Fechar e reabrir limpa feedback antigo e texto colado

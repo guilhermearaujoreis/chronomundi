@@ -153,7 +153,7 @@ function runStorageAndBackupChecks(): CheckResult[] {
   const results: CheckResult[] = [];
 
   // 1. Disponibilidade do localStorage (gravação/leitura/remoção de chave temporária)
-  const probeKey = 'chronoworldle:diagnostico:probe';
+  const probeKey = 'chronomundi:diagnostico:probe';
   try {
     const token = `ok-${Date.now()}`;
     window.localStorage.setItem(probeKey, token);
@@ -230,7 +230,7 @@ function runStorageAndBackupChecks(): CheckResult[] {
     {
       labelPt: 'Rejeita versão de esquema desconhecida',
       payload: {
-        app: 'ChronoWorldle',
+        app: 'ChronoMundi',
         schemaVersion: 2,
         exportedAt: new Date().toISOString(),
         data: createInitialGameStoreState(),
@@ -239,7 +239,7 @@ function runStorageAndBackupChecks(): CheckResult[] {
     {
       labelPt: 'Rejeita XP negativo',
       payload: {
-        app: 'ChronoWorldle',
+        app: 'ChronoMundi',
         schemaVersion: 1,
         exportedAt: new Date().toISOString(),
         data: { ...createInitialGameStoreState(), xp: -10 },

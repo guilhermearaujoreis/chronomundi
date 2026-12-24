@@ -133,6 +133,7 @@ function buildPartitionedPool<T extends { id: string }>(
   const sorted = [...rawPool].sort((a, b) => a.id.localeCompare(b.id));
   const master = deterministicShuffle(
     sorted,
+    // Salt interno imutável ("chronoworldle") para preservar 100% o histórico do Arquivo
     `chronoworldle:master-pool:v1:${mode}`
   );
 
@@ -198,6 +199,7 @@ function selectFromPartitionedPool<T>(
   const localIndex = offset - pool.bucketStarts[bucketIndex];
   const shuffledBucket = deterministicShuffle(
     bucket,
+    // Salt interno imutável ("chronoworldle") para preservar 100% o histórico do Arquivo
     `chronoworldle:daily:v1:${mode}:cycle:${cycleIndex}:bucket:${bucketIndex}`
   );
 
@@ -245,6 +247,7 @@ export function getDailyRoundRng(
     );
   }
   return createSeededRng(
+    // Salt interno imutável ("chronoworldle") para preservar 100% o histórico do Arquivo
     `chronoworldle:round:v1:${dateKey}:${mode}:${roundKey}`
   );
 }

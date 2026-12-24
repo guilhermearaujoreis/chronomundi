@@ -302,7 +302,7 @@ describe('fluxo completo das 14 rodadas — Modo Moderno', () => {
     }
 
     const share = formatDailyShareTextPt(session);
-    expect(share).toContain('ChronoWorldle — Mundo Atual (2026-12-23)');
+    expect(share).toContain('ChronoMundi — Mundo Atual (2026-12-23)');
     expect(share).toContain('Território: 2/6 🎯');
     expect(share).toContain('🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢');
     expect(share).toContain('XP');
@@ -612,7 +612,7 @@ describe('pontuação XP, nível, sequência, domínio progressivo e persistênc
     expect(getGameStoreState().xp).toBe(170);
   });
 
-  it('persiste e restaura sessão parcial em chronoworldle:daily-session:v1, trata JSON corrompido e limita a 20 sessões', () => {
+  it('persiste e restaura sessão parcial em chronomundi:daily-session:v1, trata JSON corrompido e limita a 20 sessões', () => {
     let session = getOrCreateDailySession('2026-12-23', 'modern');
     const wrongCountry = COUNTRIES.find((c) => c.id !== session.targetId)!;
     session = submitPrimaryEntityGuess(session, wrongCountry.id).session;
@@ -624,7 +624,7 @@ describe('pontuação XP, nível, sequência, domínio progressivo e persistênc
     expect(reloaded!.rounds.pais.guesses).toHaveLength(1);
     expect(reloaded!.rounds.pais.guesses[0].entityId).toBe(wrongCountry.id);
 
-    // JSON corrompido em chronoworldle:daily-session:v1 cai em fallback seguro
+    // JSON corrompido em chronomundi:daily-session:v1 cai em fallback seguro
     window.localStorage.setItem(DAILY_SESSION_STORAGE_KEY, '{ json-quebrado');
     expect(loadDailySessionFromStorage('2026-12-23', 'modern')).toBeNull();
     const freshAgain = getOrCreateDailySession('2026-12-23', 'modern');

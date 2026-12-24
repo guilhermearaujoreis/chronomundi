@@ -64,11 +64,11 @@ describe('dailySeed: validação e aritmética de datas em UTC', () => {
 
 describe('dailySeed: PRNG e embaralhamento determinístico', () => {
   it('gera hashes e sequências idênticas para a mesma semente e distintas para sementes diferentes', () => {
-    expect(hashStringFNV1a('chronoworldle:2026-12-23')).toBe(
-      hashStringFNV1a('chronoworldle:2026-12-23')
+    expect(hashStringFNV1a('chronomundi:2026-12-23')).toBe(
+      hashStringFNV1a('chronomundi:2026-12-23')
     );
-    expect(hashStringFNV1a('chronoworldle:2026-12-23')).not.toBe(
-      hashStringFNV1a('chronoworldle:2026-12-24')
+    expect(hashStringFNV1a('chronomundi:2026-12-23')).not.toBe(
+      hashStringFNV1a('chronomundi:2026-12-24')
     );
 
     const rngA = createSeededRng('semente-teste');

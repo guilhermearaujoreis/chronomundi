@@ -1,6 +1,6 @@
-# Diretrizes Permanentes do Projeto — ChronoWorldle
+# Diretrizes Permanentes do Projeto — ChronoMundi
 
-Este documento estabelece as regras obrigatórias e inegociáveis que devem ser seguidas em **todas as sessões e fases de desenvolvimento** do **ChronoWorldle** (Fases 1 a 4 e manutenções futuras).
+Este documento estabelece as regras obrigatórias e inegociáveis que devem ser seguidas em **todas as sessões e fases de desenvolvimento** do **ChronoMundi** (Fases 1 a 4 e manutenções futuras).
 
 ---
 

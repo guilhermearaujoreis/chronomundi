@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type {
-  ChronoWorldleBackup,
+  ChronoMundiBackup,
   DailyModeRecords,
   DailyRecord,
   EntityKnowledge,
@@ -13,7 +13,8 @@ import type {
   RoundStatus,
 } from '../types/game';
 
-export const GAME_STORE_STORAGE_KEY = 'chronoworldle:store:v1';
+export const LEGACY_GAME_STORE_STORAGE_KEY = 'chronoworldle:store:v1';
+export const GAME_STORE_STORAGE_KEY = 'chronomundi:store:v1';
 
 const DATE_KEY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 const VALID_GUESSES: ReadonlySet<GuessesCount> = new Set([
@@ -258,7 +259,7 @@ export function validateGameStoreState(state: unknown): {
 export function validateBackupPayload(payload: unknown): {
   valid: boolean;
   errorPt?: string;
-  backup?: ChronoWorldleBackup;
+  backup?: ChronoMundiBackup;
 } {
   if (!isPlainObject(payload)) {
     return {
@@ -266,10 +267,10 @@ export function validateBackupPayload(payload: unknown): {
       errorPt: 'O arquivo de backup não contém um objeto JSON válido.',
     };
   }
-  if (payload.app !== 'ChronoWorldle') {
+  if (payload.app !== 'ChronoMundi' && payload.app !== 'ChronoWorldle') {
     return {
       valid: false,
-      errorPt: 'Este arquivo não pertence ao ChronoWorldle (identificador "app" inválido).',
+      errorPt: 'Este arquivo não pertence ao ChronoMundi (identificador "app" inválido).',
     };
   }
   if (payload.schemaVersion !== 1) {
@@ -296,7 +297,7 @@ export function validateBackupPayload(payload: unknown): {
   return {
     valid: true,
     backup: {
-      app: 'ChronoWorldle',
+      app: payload.app,
       schemaVersion: 1,
       exportedAt: payload.exportedAt,
       data: stateValidation.data,
@@ -317,11 +318,23 @@ function loadStateFromStorage(): GameStoreState {
   }
   try {
     const raw = window.localStorage.getItem(GAME_STORE_STORAGE_KEY);
-    if (!raw) return createInitialGameStoreState();
-    const parsed: unknown = JSON.parse(raw);
-    const check = validateGameStoreState(parsed);
-    if (check.valid && check.data) {
-      return check.data;
+    if (raw) {
+      const parsed: unknown = JSON.parse(raw);
+      const check = validateGameStoreState(parsed);
+      if (check.valid && check.data) {
+        return check.data;
+      }
+      return createInitialGameStoreState();
+    }
+
+    // Migração transparente da chave legada (chronoworldle:store:v1 -> chronomundi:store:v1)
+    const legacyRaw = window.localStorage.getItem(LEGACY_GAME_STORE_STORAGE_KEY);
+    if (!legacyRaw) return createInitialGameStoreState();
+    const legacyParsed: unknown = JSON.parse(legacyRaw);
+    const legacyCheck = validateGameStoreState(legacyParsed);
+    if (legacyCheck.valid && legacyCheck.data) {
+      persistStateToStorage(legacyCheck.data);
+      return legacyCheck.data;
     }
     return createInitialGameStoreState();
   } catch {
@@ -485,9 +498,9 @@ export function recordDailyGame(record: DailyRecord): void {
   setStoreState(nextState);
 }
 
-export function createBackupSnapshot(): ChronoWorldleBackup {
+export function createBackupSnapshot(): ChronoMundiBackup {
   return {
-    app: 'ChronoWorldle',
+    app: 'ChronoMundi',
     schemaVersion: 1,
     exportedAt: new Date().toISOString(),
     data: structuredClone(currentState),

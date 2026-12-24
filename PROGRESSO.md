@@ -1,4 +1,4 @@
-# Progresso de Desenvolvimento — ChronoWorldle
+# Progresso de Desenvolvimento — ChronoMundi
 
 Registro oficial de arquitetura, entregas, auditoria de dados, cobertura de testes e roteiro entre fases, em conformidade com o [`GEMINI.md`](./GEMINI.md).
 
@@ -44,9 +44,9 @@ Registro oficial de arquitetura, entregas, auditoria de dados, cobertura de test
   - Zero `<img>` crua: `FlagImage`, `EmblemImage` e `LandmarkImage` gerenciam estado de carregamento, cache instantâneo e fallback vetorial SVG customizado com as cores e iniciais da entidade.
 
 - **Persistência Local e Backup Versionado (`src/store/useGameStore.ts` + `BackupModal.tsx`):**
-  - Store reativo via `useSyncExternalStore` sincronizado na chave `chronoworldle:store:v1` (com listener `storage` entre abas e fallback seguro para estado inicial em caso de JSON corrompido).
+  - Store reativo via `useSyncExternalStore` sincronizado na chave `chronomundi:store:v1` (com listener `storage` entre abas e fallback seguro para estado inicial em caso de JSON corrompido).
   - Sequências (`streak.modern` e `streak.historical`) independentes, cálculo de virada de calendário, proteção para replays do Arquivo (`isArchiveReplay`), XP acumulado e matriz de domínio em 6 dimensões (`silhouette`, `flag`, `emblem`, `capital`, `neighborsOrSuccessors`, `facts`).
-  - Exportação e importação de backup `.json` (`app: "ChronoWorldle"`, `schemaVersion: 1`) via download/upload de arquivo ou colagem manual de JSON, rejeitando payloads inválidos sem sobrescrever o progresso atual.
+  - Exportação e importação de backup `.json` (`app: "ChronoMundi"`, `schemaVersion: 1`) via download/upload de arquivo ou colagem manual de JSON, rejeitando payloads inválidos sem sobrescrever o progresso atual.
 
 ---
 
@@ -112,11 +112,11 @@ Registro oficial de arquitetura, entregas, auditoria de dados, cobertura de test
 
 ## Fase 2 — Motor do Desafio Diário, 14 Rodadas e Arquivo & Estatísticas (Concluída)
 
-A **Fase 2** foi concluída integralmente em três fatias (**2A + 2B + 2C**), mantendo 100% de compatibilidade com os contratos de `schemaVersion: 1` (`chronoworldle:store:v1`) e com a base de 247 entidades (197 países + 50 territórios históricos).
+A **Fase 2** foi concluída integralmente em três fatias (**2A + 2B + 2C**), mantendo 100% de compatibilidade com os contratos de `schemaVersion: 1` (`chronomundi:store:v1`) e com a base de 247 entidades (197 países + 50 territórios históricos).
 
 ### 1. Fatia 2A — Semente Determinística e Motor das 14 Rodadas
 - **`src/utils/dailySeed.ts`:** Semente diária determinística baseada em chave UTC `YYYY-MM-DD`, hash FNV-1a 32-bit, PRNG Mulberry32 e particionamento em 4 blocos disjuntos (cobertura de 100% do pool por ciclo e distância mínima estrita entre repetições: `≥ 148 dias` no Moderno e `≥ 38 dias` no Histórico).
-- **`src/utils/dailyRoundsEngine.ts`:** Máquina de estados completa das 14 rodadas (`pais`, `vizinhos`, `capital`, `orientacao`, `bandeira`, `trivia`, `marco`, `emblema`, `linguas`, `economia`, `populacao`, `cidades`, `tamanho`, `resumo`) para os modos **Mundo Atual** e **Modo Histórico**, com persistência de sessão parcial em `chronoworldle:daily-session:v1`, cálculo de XP com multiplicador de dificuldade e regra de 50% no replay de Arquivo, atualização idempotente em `recordDailyGame` e atualização progressiva das 6 dimensões de `knowledgeById`.
+- **`src/utils/dailyRoundsEngine.ts`:** Máquina de estados completa das 14 rodadas (`pais`, `vizinhos`, `capital`, `orientacao`, `bandeira`, `trivia`, `marco`, `emblema`, `linguas`, `economia`, `populacao`, `cidades`, `tamanho`, `resumo`) para os modos **Mundo Atual** e **Modo Histórico**, com persistência de sessão parcial em `chronomundi:daily-session:v1`, cálculo de XP com multiplicador de dificuldade e regra de 50% no replay de Arquivo, atualização idempotente em `recordDailyGame` e atualização progressiva das 6 dimensões de `knowledgeById`.
 - **Testes:** `src/__tests__/daily-seed.test.ts` (9 testes) e `src/__tests__/daily-rounds-engine.test.ts` (10 testes, incluindo auditoria de todas as 247 entidades).
 
 ### 2. Fatia 2B — Interface Completa do Desafio Diário (`/`)
@@ -142,7 +142,7 @@ A **Fase 2** foi concluída integralmente em três fatias (**2A + 2B + 2C**), ma
 
 ## Fase 3 — Modo Treino em `/treino` (Concluída)
 
-A **Fase 3** foi concluída integralmente em duas fatias (**3A + 3B**), mantendo 100% de compatibilidade com `schemaVersion: 1` (`chronoworldle:store:v1`) e sem alterar o motor ou sequências do Desafio Diário (`dailySeed.ts`, `dailyRoundsEngine.ts`).
+A **Fase 3** foi concluída integralmente em duas fatias (**3A + 3B**), mantendo 100% de compatibilidade com `schemaVersion: 1` (`chronomundi:store:v1`) e sem alterar o motor ou sequências do Desafio Diário (`dailySeed.ts`, `dailyRoundsEngine.ts`).
 
 ### 1. Fatia 3A — Motor de Treino (`src/utils/practiceEngine.ts`)
 - **Configuração e Validação:** `validatePracticeSubjectPair`, `getAvailableSubjectsForMode` (11 assuntos no Mundo Atual; 7 assuntos comuns no Modo Histórico), `filterBasePracticeEntities` (continente/era e dificuldade) e `sortEntitiesForPersonalizedPractice` (priorização por `needsReview` e menor domínio nas dimensões).
@@ -162,7 +162,7 @@ A **Fase 3** foi concluída integralmente em duas fatias (**3A + 3B**), mantendo
 
 ## Fase 4 — Mapa de Conhecimento Interativo em `/mapa` (Concluída)
 
-A **Fase 4** foi concluída integralmente em duas fatias (**4A + 4B**), encerrando as 4 fases centrais do **ChronoWorldle** com 100% de compatibilidade com `schemaVersion: 1` (`chronoworldle:store:v1`) e integração direta com `/treino`.
+A **Fase 4** foi concluída integralmente em duas fatias (**4A + 4B**), encerrando as 4 fases centrais do **ChronoMundi** com 100% de compatibilidade com `schemaVersion: 1` (`chronomundi:store:v1`) e integração direta com `/treino`.
 
 ### 1. Fatia 4A — Motor do Mapa de Conhecimento (`src/utils/knowledgeMapEngine.ts`)
 - **Classificação & Escala:** `classifyEntityMastery`, `classifyScoreLevel`, `getKnowledgeScaleColor` (8 degraus de `0%` a `100%`) e `MASTERY_LEVEL_META` (`nao_explorado`, `em_progresso`, `revisao_necessaria` prioritário quando `needsReview === true`, `dominado`).
