@@ -8,6 +8,16 @@ export interface FlagImageProps {
   className?: string;
 }
 
+const DARK_MONOCHROME_FLAG_SLUGS = [
+  'imperio-hitita',
+] as const;
+
+function isDarkMonochromeFlag(src: string): boolean {
+  return DARK_MONOCHROME_FLAG_SLUGS.some((slug) =>
+    src.includes(`/${slug}.svg`)
+  );
+}
+
 function getInitials(label: string, explicit?: string): string {
   if (explicit && explicit.trim()) return explicit.trim().slice(0, 3).toUpperCase();
   const words = label
@@ -46,6 +56,7 @@ export const FlagImage: React.FC<FlagImageProps> = ({
   }, [src, status]);
 
   const badgeText = getInitials(altPt, initials);
+  const darkMonochrome = isDarkMonochromeFlag(src);
 
   if (!src || status === 'error') {
     return (
@@ -88,7 +99,9 @@ export const FlagImage: React.FC<FlagImageProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-lg border border-[#2a3852] ring-1 ring-white/15 bg-[#0f172a] ${className}`}
+      className={`relative overflow-hidden rounded-lg border border-[#2a3852] ring-1 ring-white/15 ${
+        darkMonochrome ? 'bg-slate-100/95 p-1' : 'bg-[#0f172a]'
+      } ${className}`}
     >
       {status === 'loading' && (
         <div

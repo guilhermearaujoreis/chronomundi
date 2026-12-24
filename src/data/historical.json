@@ -5091,7 +5091,7 @@
     "endYear": -1178,
     "difficulty": "dificil",
     "capital": "Hattusa",
-    "emblemDescription": "Símbolo solar geométrico em preto sobre fundo neutro com raios ondulados irradiando de um disco central.",
+    "emblemDescription": "Selo real anatólico gravado com disco solar alado e cartucho hieroglífico em círculo concêntrico.",
     "fallbackColors": [
       "#92400e",
       "#f59e0b"
@@ -5473,7 +5473,7 @@
     "endYear": 1240,
     "difficulty": "medio",
     "capital": "Kiev",
-    "emblemDescription": "Tridente dourado estilizado (Tryzub) sobre escudo azul, antigo emblema dinástico dos príncipes ruríquidas.",
+    "emblemDescription": "Tridente dourado estilizado (Tryzub) sobre escudo carmesim, antigo emblema dinástico de Jaroslau, o Sábio, e dos príncipes ruríquidas.",
     "fallbackColors": [
       "#1d4ed8",
       "#facc15"
@@ -5764,7 +5764,7 @@
     "endYear": 1591,
     "difficulty": "dificil",
     "capital": "Gao",
-    "emblemDescription": "Símbolo geométrico negro em espirais simétricas duplas sobre fundo claro, representando força e diplomacia na África Ocidental.",
+    "emblemDescription": "Crescente dourado e três estrelas de cinco pontas em ouro e verde, emblema da tradição islâmica saheliana da curva do Níger.",
     "fallbackColors": [
       "#78350f",
       "#f59e0b"
@@ -6525,7 +6525,7 @@
     "endYear": 1845,
     "difficulty": "medio",
     "capital": "Austin",
-    "emblemDescription": "Selo circular com uma estrela solitária de cinco pontas ao centro, ladeada por ramos de oliveira e carvalho.",
+    "emblemDescription": "Brasão com estrela solitária branca de cinco pontas ao centro, ladeada por ramos verdes de oliveira e carvalho.",
     "fallbackColors": [
       "#1e3a8a",
       "#facc15"

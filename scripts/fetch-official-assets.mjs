@@ -235,10 +235,10 @@ export const HISTORICAL_ASSETS = {
   },
   'imperio-hitita': {
     flagFile: 'File:Hittite sun disk.svg',
-    emblemFile: 'File:Shamash-sun-symbol (3 rays).svg',
+    emblemFile: 'File:SealSuppiluliuma.svg',
   },
   'imperio-gupta': {
-    flagFile: 'File:Wheel of Dharma.svg',
+    flagFile: 'File:Dhamma Cakra.svg',
     emblemFile: 'File:Garuda.svg',
   },
   'imperio-parta': {
@@ -251,7 +251,7 @@ export const HISTORICAL_ASSETS = {
   },
   'rus-de-kiev': {
     flagFile: 'File:Emblem of Kievan Rus.svg',
-    emblemFile: 'File:Lesser Coat of Arms of Ukraine.svg',
+    emblemFile: 'File:Yaroslav the Wise (V2).svg',
   },
   'imperio-timurida': {
     flagFile: 'File:Timurid Empire flag.svg',
@@ -262,8 +262,8 @@ export const HISTORICAL_ASSETS = {
     emblemFile: 'File:Coat of arms of the Mamluk Sultan of Egypt.svg',
   },
   'imperio-songhai': {
-    flagFile: 'File:Kramo bone - Adinkra symbol.svg',
-    emblemFile: 'File:Dwennimmen.svg',
+    flagFile: 'File:Flag of the Massina Empire.svg',
+    emblemFile: 'File:Three stars and crescent.svg',
   },
   'dinastia-ming': {
     flagFile: 'File:Flag of Ming Dynasty (fictitious).svg',
@@ -282,7 +282,7 @@ export const HISTORICAL_ASSETS = {
     emblemFile: 'File:Greater arms of Sweden.svg',
   },
   'reino-de-joseon': {
-    flagFile: 'File:Flag of Korea (1899).svg',
+    flagFile: 'File:Flag of the King of Korea (1882–1907).svg',
     emblemFile: 'File:Coat of Arms of Joseon Korea.svg',
   },
   'primeiro-imperio-frances': {
@@ -295,7 +295,7 @@ export const HISTORICAL_ASSETS = {
   },
   'republica-do-texas': {
     flagFile: 'File:Flag of the Republic of Texas (1836–1839).svg',
-    emblemFile: 'File:Reverse of the Seal of Texas.svg',
+    emblemFile: 'File:State Arms of Texas.svg',
   },
   'reino-das-duas-sicilias': {
     flagFile: 'File:Flag of the Kingdom of the Two Sicilies (1816).svg',
