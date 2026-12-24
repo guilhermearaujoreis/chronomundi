@@ -11,7 +11,7 @@ Registro oficial de arquitetura, entregas, auditoria de dados, cobertura de test
 | **Fase 1** | Fundação de Dados (197 países + 50 entidades históricas), Geometria `d3-geo`, Ativos SVG/GeoJSON, Store/`localStorage`/Backup, Shell de Rotas, `/diagnostico` e Suíte Vitest | **Concluída (100%)** |
 | **Fase 2** | Motor Completo do Desafio Diário (2A: Semente Diária & Engine das 14 Rodadas; 2B: UI Completa do Desafio Diário em `/`; 2C: Arquivo & Estatísticas em `/arquivo`) | **Concluída (100%)** |
 | **Fase 3** | Modo Treino Jogável em `/treino` (3A: Motor de Pares, Fichas & Priorização `needsReview`; 3B: UI Completa de Configurador, Pares, Fichas & URL Params) | **Concluída (100%)** |
-| **Fase 4** | Mapa de Conhecimento Interativo em `/mapa` com Leaflet, Filtros por Dimensão/Era, Atalhos Pré-filtrados para `/treino`, Polimento Final de Acessibilidade e Performance | Pronta para iniciar |
+| **Fase 4** | Mapa de Conhecimento Interativo em `/mapa` (4A: Motor de Classificação, Agregações & Deep-Links; 4B: Mapa SVG Choropleth `d3-geo`, Busca/Filtros, Inspeção das 6 Dimensões & Cards de Progresso) | **Concluída (100%)** |
 
 ---
 
@@ -159,10 +159,25 @@ A **Fase 3** foi concluída integralmente em duas fatias (**3A + 3B**), mantendo
 
 ---
 
-## Gancho e Instruções para a Fase 4 — Mapa de Conhecimento em `/mapa`
+## Fase 4 — Mapa de Conhecimento Interativo em `/mapa` (Concluída)
 
-Na **Fase 4**, o foco é evoluir `src/pages/KnowledgeMapPage.tsx` para o **Mapa de Conhecimento Interativo** completo em `/mapa`:
-1. **Mapa Interativo (Leaflet / SVG):** Visualização geográfica das 197 entidades atuais (e seleção por Era para as 50 entidades históricas) colorida pelo nível de domínio (`knowledgeById`) e destaque para itens `needsReview`.
-2. **Filtros por Dimensão, Continente/Era e Status:** Permitir inspecionar domínio por dimensão (`silhouette`, `flag`, `emblem`, `capital`, `neighborsOrSuccessors`, `facts`) e filtrar entidades com menor pontuação.
-3. **Integração Direta com `/treino`:** Botões de ação que abrem `/treino?mode=...&region=...&personalized=1&tab=pairs|flashcards` já pré-configurados com base nos filtros do mapa.
-4. **Polimento Final:** Auditoria de acessibilidade, responsividade e validação completa (`npm run test` e `npm run build`).
+A **Fase 4** foi concluída integralmente em duas fatias (**4A + 4B**), encerrando as 4 fases centrais do **ChronoWorldle** com 100% de compatibilidade com `schemaVersion: 1` (`chronoworldle:store:v1`) e integração direta com `/treino`.
+
+### 1. Fatia 4A — Motor do Mapa de Conhecimento (`src/utils/knowledgeMapEngine.ts`)
+- **Classificação & Escala:** `classifyEntityMastery`, `classifyScoreLevel`, `getKnowledgeScaleColor` (8 degraus de `0%` a `100%`) e `MASTERY_LEVEL_META` (`nao_explorado`, `em_progresso`, `revisao_necessaria` prioritário quando `needsReview === true`, `dominado`).
+- **Agregações & Filtros:** `computeContinentSummaries` (6 continentes = 197 países), `computeHistoricalEraSummaries` (5 eras = 50 territórios), `computeModeOverallSummary`, `getFilteredKnowledgeEntities` (busca normalizada, filtro por região/era, nível, dimensão e ordenação) e `buildEntityInspectionData` (detalhamento das 6 dimensões + dimensão mais fraca/mais forte).
+- **Deep-Links para `/treino`:** `buildPracticeDeepLink` gerando URLs compatíveis com `PracticePage.tsx` (`mode`, `region`, `personalized`, `tab`, `subject1`, `subject2`, `focusDimension`).
+- **Testes:** `src/__tests__/knowledge-map-engine.test.ts` (13 testes).
+
+### 2. Fatia 4B — Interface Completa e Interativa (`/mapa`)
+- **`src/pages/KnowledgeMapPage.tsx` e `src/components/knowledge-map/`:**
+  - **Cabeçalho e Resumo Global:** Alternância **Mundo Atual (197)** / **Modo Histórico (50)** com seletor de Era Histórica (`Todas as Eras` ou era específica), métricas globais em `tabular-nums` (`Domínio Médio`, `Dominados`, `Em progresso`, `Para revisar`) e botão de ação rápida para `/treino`.
+  - **`KnowledgeWorldMap.tsx`:** Mapa Choropleth SVG interativo via `d3-geo` (`geoNaturalEarth1`) usando os polígonos locais de `atlas.ts`, zoom (`+`, `-`, reset), alternância de coloração (`Por status` / `Escala %`), legenda acessível em PT-BR, tooltip ao passar o mouse, pontos clicáveis para microestados e seleção direta de territórios.
+  - **`KnowledgeEntityList.tsx`:** Busca normalizada, filtros por status, dimensão e ordenação sincronizados em tempo real com o mapa (essencial para microestados, territórios históricos sobrepostos e mobile).
+  - **`EntityInspectionPanel.tsx`:** Painel lateral exibindo `SilhouetteSVG`, `FlagImage`, `EmblemImage`, domínio geral, barras individuais das **6 dimensões** (`Silhueta`, `Bandeira`, `Brasão / Emblema`, `Capital`, `Vizinhos` / `Países sucessores`, `Fatos e Dados`) e atalhos diretos para `/treino` (Pares e Fichas).
+  - **`KnowledgeGroupCards.tsx`:** Cards de progresso com anéis roxos/âmbar por Continente (6) e Era Histórica (5), barras de progresso, contagem de dominados/pendentes e links diretos para treinar ou revisar a região/era.
+- **Testes:** `src/__tests__/knowledge-map-ui.test.tsx` (3 testes de integração).
+
+### 3. Validação Final das 4 Fases Centrais
+- `npm run test`: **11 suítes aprovadas, 141/141 testes passando**.
+- `npm run build`: **`tsc -b && vite build` concluído sem erros**.
