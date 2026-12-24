@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">
+<path stroke="#000" stroke-width="33" stroke-linecap="round" fill="none"
+d="m75,75 150,150m0-150-150,150M150,17v266M17,150h266M149,39a111,111 0 1,0 2,0"/>
+<circle fill="#FFF" cx="150" cy="150" r="20"/>
+</svg>

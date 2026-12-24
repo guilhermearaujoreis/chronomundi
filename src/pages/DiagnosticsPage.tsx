@@ -36,7 +36,7 @@ import {
 import type { ClickablePoint, Continent, GameMode, HistoricalEra } from '../types/game';
 
 export const EXPECTED_COUNTRIES = 197;
-export const EXPECTED_HISTORICAL = 50;
+export const EXPECTED_HISTORICAL = 75;
 
 interface GalleryCase {
   mode: GameMode;

@@ -189,7 +189,7 @@ describe('atlas e silhuetas', () => {
     expect(mdv.geometry.coordinates.length).toBeGreaterThanOrEqual(15);
   });
 
-  it('resolve polígono para todos os 197 países e 50 entidades históricas', () => {
+  it('resolve polígono para todos os 197 países e 75 entidades históricas', () => {
     const missing = [
       ...COUNTRIES.filter((c) => !getCountrySilhouetteFeature(c)).map((c) => c.id),
       ...HISTORICAL_TERRITORIES.filter((h) => !getHistoricalFeature(h)).map((h) => h.id),
@@ -372,7 +372,7 @@ describe('capital: 4 pontos clicáveis dentro do polígono', () => {
     ]),
   ];
 
-  it('as 247 entidades têm capital + 3 distratores dentro do polígono renderizado', () => {
+  it('as 272 entidades têm capital + 3 distratores dentro do polígono renderizado', () => {
     const outside: string[] = [];
     const farSnaps: string[] = [];
     for (const [mode, id] of ALL) {

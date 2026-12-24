@@ -60,11 +60,11 @@ describe('KnowledgeMapPage UI (Fatia 4B)', () => {
     renderKnowledgeMap();
 
     fireEvent.click(
-      screen.getByRole('tab', { name: /Modo Histórico \(50\)/i })
+      screen.getByRole('tab', { name: /Modo Histórico \(75\)/i })
     );
 
     expect(
-      screen.getByRole('tab', { name: /Modo Histórico \(50\)/i })
+      screen.getByRole('tab', { name: /Modo Histórico \(75\)/i })
     ).toHaveAttribute('aria-selected', 'true');
 
     const eraSelect = screen.getByLabelText('Selecionar Era Histórica');
@@ -75,7 +75,7 @@ describe('KnowledgeMapPage UI (Fatia 4B)', () => {
     const listSection = screen.getByRole('region', {
       name: 'Busca e lista de territórios',
     });
-    expect(within(listSection).getByText('10 territórios')).toBeInTheDocument();
+    expect(within(listSection).getByText('15 territórios')).toBeInTheDocument();
     expect(within(listSection).getByText('Império Romano')).toBeInTheDocument();
   });
 

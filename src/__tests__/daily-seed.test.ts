@@ -140,7 +140,8 @@ describe('dailySeed: seleção diária sem repetição em janelas consecutivas',
     expect(minRepeatGap).toBeGreaterThanOrEqual(148);
   });
 
-  it('Modo Histórico (50 entidades): cobre 100% das entidades por ciclo e garante janela mínima >= 38 dias sem repetição em 450 dias consecutivos (incluindo datas pré-1970)', () => {
+  it('Modo Histórico (corte < 2026-12-25): preserva 100% o sorteio original de 50 entidades e janela >= 38 dias (incluindo datas pré-1970)', () => {
+    const legacyIds = new Set(HISTORICAL_TERRITORIES.slice(0, 50).map((h) => h.id));
     const baseEpoch = parseDateKeyToEpochDay('2026-01-01');
     const rem = ((baseEpoch % 50) + 50) % 50;
     const cycleStartEpoch = baseEpoch - rem;
@@ -150,16 +151,18 @@ describe('dailySeed: seleção diária sem repetição em janelas consecutivas',
       const h = getDailyHistoricalTerritory(
         epochDayToDateKey(cycleStartEpoch + i)
       );
+      expect(legacyIds.has(h.id)).toBe(true);
       cycleSet.add(h.id);
     }
-    expect(cycleSet.size).toBe(HISTORICAL_TERRITORIES.length);
+    expect(cycleSet.size).toBe(50);
 
     const lastSeenDayById = new Map<string, number>();
     let minRepeatGap = Number.POSITIVE_INFINITY;
 
-    for (let dayOffset = 0; dayOffset < 450; dayOffset++) {
-      const dateKey = addDaysToDateKey('2026-01-01', dayOffset);
+    for (let dayOffset = 0; dayOffset < 358; dayOffset++) {
+      const dateKey = addDaysToDateKey('2026-01-01', dayOffset); // até 2026-12-24
       const territory = getDailyHistoricalTerritory(dateKey);
+      expect(legacyIds.has(territory.id)).toBe(true);
       const prevDay = lastSeenDayById.get(territory.id);
       if (prevDay !== undefined) {
         const gap = dayOffset - prevDay;
@@ -172,8 +175,40 @@ describe('dailySeed: seleção diária sem repetição em janelas consecutivas',
 
     // Verifica funcionamento também para datas anteriores a 1970 (epochDay negativo)
     const preEpochTarget = getDailyHistoricalTerritory('1965-07-20');
-    expect(
-      HISTORICAL_TERRITORIES.some((h) => h.id === preEpochTarget.id)
-    ).toBe(true);
+    expect(legacyIds.has(preEpochTarget.id)).toBe(true);
+  });
+
+  it('Modo Histórico (>= 2026-12-25): cobre 100% das entidades disponíveis por ciclo sem repetição em janelas consecutivas', () => {
+    const total = HISTORICAL_TERRITORIES.length;
+    const baseEpoch = parseDateKeyToEpochDay('2026-12-25');
+    const rem = ((baseEpoch % total) + total) % total;
+    const cycleStartEpoch = baseEpoch - rem;
+    // Garante que todo o ciclo de teste está em >= 2026-12-25
+    const safeStartEpoch = cycleStartEpoch < baseEpoch ? cycleStartEpoch + total : cycleStartEpoch;
+
+    const cycleSet = new Set<string>();
+    for (let i = 0; i < total; i++) {
+      const h = getDailyHistoricalTerritory(
+        epochDayToDateKey(safeStartEpoch + i)
+      );
+      cycleSet.add(h.id);
+    }
+    expect(cycleSet.size).toBe(total);
+
+    const lastSeenDayById = new Map<string, number>();
+    let minRepeatGap = Number.POSITIVE_INFINITY;
+
+    for (let dayOffset = 0; dayOffset < total * 6; dayOffset++) {
+      const dateKey = addDaysToDateKey('2026-12-25', dayOffset);
+      const territory = getDailyHistoricalTerritory(dateKey);
+      const prevDay = lastSeenDayById.get(territory.id);
+      if (prevDay !== undefined) {
+        const gap = dayOffset - prevDay;
+        if (gap < minRepeatGap) minRepeatGap = gap;
+      }
+      lastSeenDayById.set(territory.id, dayOffset);
+    }
+
+    expect(minRepeatGap).toBeGreaterThanOrEqual(Math.floor(total * 0.75));
   });
 });

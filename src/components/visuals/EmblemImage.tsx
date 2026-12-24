@@ -13,6 +13,9 @@ const DARK_MONOCHROME_EMBLEM_SLUGS = [
   'imperio-mauria',
   'reino-de-axum',
   'califado-abassida',
+  'imperio-neobabilonico',
+  'imperio-hitita',
+  'imperio-songhai',
 ] as const;
 
 function isDarkMonochromeEmblem(src: string): boolean {

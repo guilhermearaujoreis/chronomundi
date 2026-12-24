@@ -4,6 +4,8 @@ import type { Country, GameMode, HistoricalTerritory } from '../types/game';
 const DATE_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MS_PER_DAY = 86_400_000;
 const BUCKET_COUNT = 4;
+const HISTORICAL_EXPANSION_CUTOFF_DATE = '2026-12-25';
+const LEGACY_HISTORICAL_COUNT = 50;
 
 /**
  * Valida estritamente se `dateKey` está no formato `YYYY-MM-DD` e corresponde
@@ -158,6 +160,7 @@ function buildPartitionedPool<T extends { id: string }>(
 }
 
 let modernPoolCache: PartitionedPool<Country> | null = null;
+let legacyHistoricalPoolCache: PartitionedPool<HistoricalTerritory> | null = null;
 let historicalPoolCache: PartitionedPool<HistoricalTerritory> | null = null;
 
 function getModernPartitionedPool(): PartitionedPool<Country> {
@@ -165,6 +168,16 @@ function getModernPartitionedPool(): PartitionedPool<Country> {
     modernPoolCache = buildPartitionedPool(COUNTRIES, 'modern');
   }
   return modernPoolCache;
+}
+
+function getLegacyHistoricalPartitionedPool(): PartitionedPool<HistoricalTerritory> {
+  if (!legacyHistoricalPoolCache) {
+    legacyHistoricalPoolCache = buildPartitionedPool(
+      HISTORICAL_TERRITORIES.slice(0, LEGACY_HISTORICAL_COUNT),
+      'historical'
+    );
+  }
+  return legacyHistoricalPoolCache;
 }
 
 function getHistoricalPartitionedPool(): PartitionedPool<HistoricalTerritory> {
@@ -217,11 +230,16 @@ export function getDailyCountry(dateKey: string): Country {
 export function getDailyHistoricalTerritory(
   dateKey: string
 ): HistoricalTerritory {
-  return selectFromPartitionedPool(
-    getHistoricalPartitionedPool(),
-    dateKey,
-    'historical'
-  );
+  if (!isValidDateKey(dateKey)) {
+    throw new Error(
+      `Data inválida para semente diária: "${dateKey}". Esperado formato AAAA-MM-DD válido.`
+    );
+  }
+  const pool =
+    dateKey < HISTORICAL_EXPANSION_CUTOFF_DATE
+      ? getLegacyHistoricalPartitionedPool()
+      : getHistoricalPartitionedPool();
+  return selectFromPartitionedPool(pool, dateKey, 'historical');
 }
 
 export function getDailyTarget(

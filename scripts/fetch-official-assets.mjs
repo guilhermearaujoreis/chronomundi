@@ -224,6 +224,107 @@ export const HISTORICAL_ASSETS = {
     flagFile: 'File:Flag of South Yemen.svg',
     emblemFile: 'File:Coat of arms of South Yemen (1970-1990).svg',
   },
+  // Lote 1 (+25 entidades)
+  'imperio-neobabilonico': {
+    flagFile: 'File:Ishtar-star-symbol-simplified.svg',
+    emblemFile: 'File:SketchPassingLionBabylon.svg',
+  },
+  'imperio-neoassirio': {
+    flagFile: 'File:Flag of the Assyrians.svg',
+    emblemFile: 'File:Lamassu.svg',
+  },
+  'imperio-hitita': {
+    flagFile: 'File:Hittite sun disk.svg',
+    emblemFile: 'File:Shamash-sun-symbol (3 rays).svg',
+  },
+  'imperio-gupta': {
+    flagFile: 'File:Wheel of Dharma.svg',
+    emblemFile: 'File:Garuda.svg',
+  },
+  'imperio-parta': {
+    flagFile: 'File:Vexilloid of the Parthian Empire.svg',
+    emblemFile: 'File:Simurgh.svg',
+  },
+  'dinastia-tang': {
+    flagFile: 'File:Flag of Tang Dynasty (China).svg',
+    emblemFile: 'File:Flag of the Late Tang dynasty army (rectangle).svg',
+  },
+  'rus-de-kiev': {
+    flagFile: 'File:Emblem of Kievan Rus.svg',
+    emblemFile: 'File:Lesser Coat of Arms of Ukraine.svg',
+  },
+  'imperio-timurida': {
+    flagFile: 'File:Timurid Empire flag.svg',
+    emblemFile: 'File:Timurid.svg',
+  },
+  'sultanato-mameluco': {
+    flagFile: 'File:Flag of the Mamluk Sultanate (Alexandria).svg',
+    emblemFile: 'File:Coat of arms of the Mamluk Sultan of Egypt.svg',
+  },
+  'imperio-songhai': {
+    flagFile: 'File:Kramo bone - Adinkra symbol.svg',
+    emblemFile: 'File:Dwennimmen.svg',
+  },
+  'dinastia-ming': {
+    flagFile: 'File:Flag of Ming Dynasty (fictitious).svg',
+    emblemFile: 'File:Seal of Ming dynasty.svg',
+  },
+  'imperio-safavida': {
+    flagFile: 'File:Safavid Flag.svg',
+    emblemFile: 'File:Lion and Sun Emblem of Persia.svg',
+  },
+  'reino-da-franca': {
+    flagFile: 'File:Pavillon royal de France.svg',
+    emblemFile: 'File:Grand Royal Coat of Arms of France & Navarre.svg',
+  },
+  'imperio-sueco': {
+    flagFile: 'File:Flag of the Swedish Empire.svg',
+    emblemFile: 'File:Greater arms of Sweden.svg',
+  },
+  'reino-de-joseon': {
+    flagFile: 'File:Flag of Korea (1899).svg',
+    emblemFile: 'File:Coat of Arms of Joseon Korea.svg',
+  },
+  'primeiro-imperio-frances': {
+    flagFile: 'File:Imperial Standard of Napoléon I.svg',
+    emblemFile: 'File:Imperial Coat of Arms of France (1804-1815).svg',
+  },
+  'primeiro-imperio-mexicano': {
+    flagFile: 'File:Bandera del Primer Imperio Mexicano.svg',
+    emblemFile: 'File:Coat of Arms of the First Mexican Empire.svg',
+  },
+  'republica-do-texas': {
+    flagFile: 'File:Flag of the Republic of Texas (1836–1839).svg',
+    emblemFile: 'File:Reverse of the Seal of Texas.svg',
+  },
+  'reino-das-duas-sicilias': {
+    flagFile: 'File:Flag of the Kingdom of the Two Sicilies (1816).svg',
+    emblemFile: 'File:Great Royal Coat of Arms of the Two Sicilies.svg',
+  },
+  'dinastia-qajar': {
+    flagFile: 'File:Early 20th Century Qajar Flag.svg',
+    emblemFile: 'File:Lion and Sun (Qajar Dynasty).svg',
+  },
+  'republica-da-china': {
+    flagFile: 'File:Flag of China (1912–1928).svg',
+    emblemFile: 'File:National Emblem of the Republic of China.svg',
+  },
+  'tibete': {
+    flagFile: 'File:Flag of Tibet (1916-1951).svg',
+    emblemFile: 'File:Emblem of Tibet.svg',
+  },
+  'zaire': {
+    flagFile: 'File:Flag of Zaire (1971–1997).svg',
+    emblemFile: 'File:Coat of arms of Zaire (1971–1997).svg',
+  },
+  'iemen-do-norte': {
+    flagFile: 'File:Flag of the Yemen Arab Republic.svg',
+    emblemFile: 'File:Coat of arms of Yemen Arab Republic (1974–1990).svg',
+  },
+  'reino-do-laos': {
+    flagFile: 'File:Flag of Laos (1952–1975).svg',
+    emblemFile: 'File:Royal Coat of Arms of Laos.svg',
+  },
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -346,7 +447,7 @@ async function main() {
     await sleep(REQUEST_DELAY_MS);
   }
 
-  console.log(`\nResumo: ${okFlags}/50 bandeiras, ${okEmblems}/50 brasões baixados com sucesso.`);
+  console.log(`\nResumo: ${okFlags}/${entries.length} bandeiras, ${okEmblems}/${entries.length} brasões baixados com sucesso.`);
 
   if (failures.length > 0) {
     console.error(`\n${failures.length} falha(s) encontrada(s):`);

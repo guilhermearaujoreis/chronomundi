@@ -13637,6 +13637,1278 @@
           ]
         }
       }
+    },
+    "imperio-neobabilonico": {
+      "name": "Neo-Babylonian Empire",
+      "aliases": [
+        "Second Babylonian Empire",
+        "Chaldean Empire",
+        "Babylonia"
+      ],
+      "capital": "Babylon",
+      "emblemDescription": "Striding lion in profile inspired by the glazed-brick reliefs along an ancient Mesopotamian processional way.",
+      "historicalRivals": [
+        "Neo-Assyrian Empire",
+        "Median Empire",
+        "Achaemenid Persian Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Chaldean Theocratic Absolute Monarchy",
+        "currency": "Weighed silver shekel"
+      },
+      "landmark": {
+        "name": "Ishtar Gate and Etemenanki Ziggurat",
+        "description": "Blue glazed-brick ceremonial gateway adorned with reliefs of dragons and bulls, standing near the great ziggurat linked to the Tower of Babel."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Neo-Babylonian Empire (626–539 BC)?",
+          "options": [
+            "It was founded by Julius Caesar after conquering Greece.",
+            "Under Nebuchadnezzar II, it rebuilt its capital with double walls, the Ishtar Gate, and vast hydraulic works between the Tigris and Euphrates.",
+            "It used exclusively the Cyrillic alphabet on its clay tablets.",
+            "It lasted more than two thousand years without facing invasions."
+          ]
+        },
+        "general": {
+          "question": "Which famous Wonder of the Ancient World is traditionally associated with the reign of Nebuchadnezzar II in Babylon?",
+          "options": [
+            "Lighthouse of Alexandria",
+            "Colossus of Rhodes",
+            "Hanging Gardens of Babylon",
+            "Mausoleum at Halicarnassus"
+          ]
+        },
+        "history": {
+          "question": "Which Persian conqueror captured Babylon in 539 BC, bringing the Neo-Babylonian Empire to an end?",
+          "options": [
+            "Cyrus the Great",
+            "Alexander the Great",
+            "Darius III",
+            "Sargon of Akkad"
+          ]
+        }
+      }
+    },
+    "imperio-neoassirio": {
+      "name": "Neo-Assyrian Empire",
+      "aliases": [
+        "Assyrian Empire",
+        "Assyria"
+      ],
+      "capital": "Nineveh",
+      "emblemDescription": "Winged protective figure with a bull body and crowned human head, monumental guardian of ancient Mesopotamian palace gates.",
+      "historicalRivals": [
+        "Babylonia",
+        "Egypt",
+        "Urartu",
+        "Elam"
+      ],
+      "governmentAndCurrency": {
+        "government": "Centralized Imperial Military Monarchy",
+        "currency": "Weighed silver minas and shekels"
+      },
+      "landmark": {
+        "name": "Library of Ashurbanipal at Nineveh",
+        "description": "Greatest collection of cuneiform clay tablets of Antiquity, preserving the Epic of Gilgamesh and astronomical treatises."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Neo-Assyrian Empire (911–609 BC)?",
+          "options": [
+            "It had no standing army and never used iron weapons.",
+            "It is widely regarded as the first transregional military empire of the Near East, uniting Mesopotamia, the Levant, and Egypt.",
+            "It was governed by a parliamentary democracy in Athens.",
+            "Its capital was located on the island of Crete."
+          ]
+        },
+        "general": {
+          "question": "Which famous Mesopotamian literary work was preserved in thousands of fragments at the Library of Ashurbanipal in Nineveh?",
+          "options": [
+            "The Iliad",
+            "The Epic of Gilgamesh",
+            "The Aeneid",
+            "The Theban Book of the Dead"
+          ]
+        },
+        "history": {
+          "question": "Which coalition destroyed Nineveh in 612 BC, triggering the collapse of the Neo-Assyrian Empire?",
+          "options": [
+            "Carthaginians and Numidians",
+            "Babylonians (Chaldeans) and Medes",
+            "Greeks and Phoenicians",
+            "Romans and Parthians"
+          ]
+        }
+      }
+    },
+    "imperio-hitita": {
+      "name": "Hittite Empire",
+      "aliases": [
+        "Hittite Kingdom",
+        "Hatti"
+      ],
+      "capital": "Hattusa",
+      "emblemDescription": "Geometric black solar emblem with undulating rays radiating from a central disc.",
+      "historicalRivals": [
+        "New Kingdom of Egypt",
+        "Assyrian Empire",
+        "Mitanni"
+      ],
+      "governmentAndCurrency": {
+        "government": "Federative Aristocratic Monarchy (Pankus)",
+        "currency": "Weighed silver ingots and rings (shekels)"
+      },
+      "landmark": {
+        "name": "Lion Gate of Hattusa",
+        "description": "Monumental cyclopean limestone gateway of the ancient Anatolian capital, flanked by two carved guardian lions."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Hittite Empire (c. 1650–1178 BC)?",
+          "options": [
+            "Its language belonged to the Indo-European family and was written in cuneiform script.",
+            "It was located exclusively in southern India.",
+            "It never had military or diplomatic contact with Egypt.",
+            "It survived intact into the Middle Ages."
+          ]
+        },
+        "general": {
+          "question": "In which major 1274 BC battle did Hittites and Egyptians (under Ramesses II) clash with thousands of chariots, leading to the oldest surviving peace treaty?",
+          "options": [
+            "Battle of Marathon",
+            "Battle of Kadesh",
+            "Battle of Gaugamela",
+            "Battle of Zama"
+          ]
+        },
+        "history": {
+          "question": "Which 12th-century BC upheaval contributed decisively to the fall of Hattusa and the collapse of the Hittite Empire?",
+          "options": [
+            "Viking raids in the Bosphorus",
+            "The Late Bronze Age Collapse and the Sea Peoples invasions",
+            "Roman conquest of Galatia",
+            "The Crusades"
+          ]
+        }
+      }
+    },
+    "imperio-gupta": {
+      "name": "Gupta Empire",
+      "aliases": [
+        "Gupta Dynasty",
+        "Golden Age of India"
+      ],
+      "capital": "Pataliputra",
+      "emblemDescription": "Golden and crimson winged mythical figure in reverent posture, a royal emblem associated with classical northern Indian kingship.",
+      "historicalRivals": [
+        "Western Satraps",
+        "White Huns (Hephthalites)",
+        "Vakataka Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Decentralized Imperial Monarchy (Maharajadhiraja)",
+        "currency": "Gold dinars (Suvarna) and silver coins"
+      },
+      "landmark": {
+        "name": "Nalanda University and Dashavatara Temple",
+        "description": "Renowned monastic center of learning in Bihar and one of the earliest surviving stone Hindu temples at Deogarh."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Gupta Empire (c. 320–550 AD)?",
+          "options": [
+            "It banned all study of mathematics and astronomy.",
+            "It is widely considered the Golden Age of classical Indian culture, fostering advances such as the positional decimal system and zero.",
+            "Its capital was Samarkand in Central Asia.",
+            "It was founded by Portuguese merchants."
+          ]
+        },
+        "general": {
+          "question": "Which renowned astronomer and mathematician lived during the Gupta era, calculated an accurate approximation of Pi, and proposed Earth's rotation?",
+          "options": [
+            "Aryabhata",
+            "Euclid",
+            "Al-Khwarizmi",
+            "Archimedes"
+          ]
+        },
+        "history": {
+          "question": "Which Central Asian nomadic invaders fatally weakened the Gupta Empire in the 5th and 6th centuries AD?",
+          "options": [
+            "Vandals",
+            "White Huns (Hephthalites / Hunas)",
+            "Normans",
+            "Seljuk Turks"
+          ]
+        }
+      }
+    },
+    "imperio-parta": {
+      "name": "Parthian Empire",
+      "aliases": [
+        "Arsacid Empire",
+        "Parthia"
+      ],
+      "capital": "Ctesiphon",
+      "emblemDescription": "Golden winged mythological creature combining bird and feline features, a traditional Iranian symbol of sovereignty.",
+      "historicalRivals": [
+        "Roman Republic",
+        "Roman Empire",
+        "Seleucid Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Arsacid Feudal Monarchy (King of Kings)",
+        "currency": "Silver drachms and tetradrachms"
+      },
+      "landmark": {
+        "name": "Fortress of Nisa and Ruins of Hatra",
+        "description": "Early Arsacid royal residence in Turkmenistan and fortified caravan city in northern Mesopotamia."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Parthian Empire (247 BC–224 AD)?",
+          "options": [
+            "It never fought against the Roman Empire.",
+            "It controlled vital Silk Road corridors between the Mediterranean and China and became famed for horse archers and cataphracts.",
+            "Its capital was the city of Athens.",
+            "It was founded after the fall of the Ottoman Empire."
+          ]
+        },
+        "general": {
+          "question": "In which 53 BC battle did Parthian horse archers decisively defeat the Roman legions of Marcus Licinius Crassus?",
+          "options": [
+            "Battle of Carrhae",
+            "Battle of Actium",
+            "Battle of Cannae",
+            "Battle of Alesia"
+          ]
+        },
+        "history": {
+          "question": "Which Persian dynasty overthrew the Arsacid Parthians in 224 AD?",
+          "options": [
+            "Achaemenid",
+            "Sasanian",
+            "Safavid",
+            "Qajar"
+          ]
+        }
+      }
+    },
+    "dinastia-tang": {
+      "name": "Tang Dynasty",
+      "aliases": [
+        "Tang Empire",
+        "Great Tang"
+      ],
+      "capital": "Chang'an",
+      "emblemDescription": "Rectangular red, blue, and yellow military banner with serrated border inspired by medieval Chinese standards.",
+      "historicalRivals": [
+        "Tibetan Empire",
+        "Turkic Khaganate",
+        "Abbasid Caliphate"
+      ],
+      "governmentAndCurrency": {
+        "government": "Imperial Bureaucratic Monarchy via Civil Exams",
+        "currency": "Kaiyuan Tongbao bronze cash coins and silk"
+      },
+      "landmark": {
+        "name": "Giant Wild Goose Pagoda",
+        "description": "Brick Buddhist pagoda built in 652 AD in the ancient capital to house sutras translated by Xuanzang."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Tang Dynasty (618–907 AD)?",
+          "options": [
+            "It was a period of total isolation that banned overland trade.",
+            "It turned Chang'an into one of the world's largest cosmopolitan cities, flourishing in poetry, woodblock printing, and Silk Road trade.",
+            "Wu Zetian ruled as Empress of Japan.",
+            "It built the Forbidden City in Beijing in the 17th century."
+          ]
+        },
+        "general": {
+          "question": "Who was the only woman to rule China as emperor in her own right, briefly proclaiming the Zhou Dynasty during the Tang era?",
+          "options": [
+            "Empress Dowager Cixi",
+            "Wu Zetian",
+            "Hua Mulan",
+            "Queen Seondeok"
+          ]
+        },
+        "history": {
+          "question": "Which massive 755 AD uprising severely weakened the central authority of the Tang Dynasty?",
+          "options": [
+            "Taiping Rebellion",
+            "An Lushan Rebellion",
+            "Boxer Rebellion",
+            "Yellow Turban Rebellion"
+          ]
+        }
+      }
+    },
+    "rus-de-kiev": {
+      "name": "Kievan Rus'",
+      "aliases": [
+        "Kievan Rus",
+        "Principality of Kiev"
+      ],
+      "capital": "Kyiv",
+      "emblemDescription": "Stylized golden trident (Tryzub) on a blue shield, ancient dynastic emblem of the Rurikid princes.",
+      "historicalRivals": [
+        "Khazaria",
+        "Byzantine Empire",
+        "Cumans",
+        "Mongol Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Federation of Rurikid Principalities",
+        "currency": "Silver hryvnia ingots and kunas"
+      },
+      "landmark": {
+        "name": "Saint Sophia Cathedral in Kyiv",
+        "description": "11th-century architectural masterpiece commissioned by Yaroslav the Wise, renowned for its original Byzantine mosaics."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about Kievan Rus' (882–1240)?",
+          "options": [
+            "It never had riverine contact with the Byzantine Empire.",
+            "It emerged along the Varangian-to-Greeks river trade route, uniting East Slavs under a Norse-origin Rurikid dynasty.",
+            "It adopted Islam as its state religion in 988.",
+            "It was founded in the 19th century by Peter the Great."
+          ]
+        },
+        "general": {
+          "question": "Which ruler of Kyiv Christianized Rus' in 988 AD, forging close cultural ties with Constantinople?",
+          "options": [
+            "Ivan the Terrible",
+            "Vladimir the Great",
+            "Alexander Nevsky",
+            "Rurik of Novgorod"
+          ]
+        },
+        "history": {
+          "question": "Which 1240 event marked the definitive collapse of Kievan Rus' as a unified federation?",
+          "options": [
+            "The Napoleonic invasion",
+            "The siege and sack of Kyiv by the Mongol armies of Batu Khan",
+            "The Hundred Years' War",
+            "The Peace of Westphalia"
+          ]
+        }
+      }
+    },
+    "imperio-timurida": {
+      "name": "Timurid Empire",
+      "aliases": [
+        "Timurid Dynasty",
+        "Empire of Timur"
+      ],
+      "capital": "Samarkand",
+      "emblemDescription": "Geometric three-ringed emblem arranged in a triangle, reproducing the dynastic tamga struck on Central Asian coins.",
+      "historicalRivals": [
+        "Ottoman Empire",
+        "Golden Horde",
+        "Delhi Sultanate",
+        "Mamluk Sultanate"
+      ],
+      "governmentAndCurrency": {
+        "government": "Persianate Turco-Mongol Emirate",
+        "currency": "Timurid silver tanka"
+      },
+      "landmark": {
+        "name": "Registan Square and Gur-e-Amir Mausoleum",
+        "description": "Monumental complex of turquoise-domed madrasas and the marble-and-lapis-lazuli mausoleum in Samarkand."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Timurid Empire (1370–1507)?",
+          "options": [
+            "It was founded on the Iberian Peninsula.",
+            "It fostered the Timurid Renaissance in Samarkand and Herat, excelling in astronomy, Persian architecture, and miniature painting.",
+            "It never conquered lands outside modern Uzbekistan.",
+            "It remained a permanent military ally of the Ottoman Empire."
+          ]
+        },
+        "general": {
+          "question": "Which Timurid ruler, grandson of Timur, built a famous astronomical observatory in Samarkand in the 15th century?",
+          "options": [
+            "Ulugh Beg",
+            "Genghis Khan",
+            "Babur",
+            "Saladin"
+          ]
+        },
+        "history": {
+          "question": "Which Timurid descendant, driven from Central Asia, founded the Mughal Empire in India in 1526?",
+          "options": [
+            "Akbar",
+            "Babur",
+            "Aurangzeb",
+            "Nader Shah"
+          ]
+        }
+      }
+    },
+    "sultanato-mameluco": {
+      "name": "Mamluk Sultanate",
+      "aliases": [
+        "Mamluk Egypt",
+        "Cairo Sultanate"
+      ],
+      "capital": "Cairo",
+      "emblemDescription": "Golden heraldic shield divided into three horizontal bands with a central cup charge, associated with the medieval court of Cairo.",
+      "historicalRivals": [
+        "Mongol Ilkhanate",
+        "Crusader States",
+        "Ottoman Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Military Sultanate of the Mamluk Elite",
+        "currency": "Gold dinar (Ashrafi) and silver dirham"
+      },
+      "landmark": {
+        "name": "Complex of Sultan Qalawun and Cairo Citadel",
+        "description": "Monumental Mamluk architectural complex combining mosque, madrasa, and hospital in historic Cairo."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Mamluk Sultanate (1250–1517)?",
+          "options": [
+            "It was ruled by a military caste originally drawn from enslaved soldiers of Turkic and Circassian origin.",
+            "It never controlled Jerusalem or Mecca.",
+            "It was founded by Napoleon Bonaparte.",
+            "It lay entirely in Western Europe."
+          ]
+        },
+        "general": {
+          "question": "Which decisive 1260 victory in Galilee enabled the Mamluks to halt the Mongol advance for the first time?",
+          "options": [
+            "Battle of Hattin",
+            "Battle of Ain Jalut",
+            "Battle of Manzikert",
+            "Battle of Lepanto"
+          ]
+        },
+        "history": {
+          "question": "Which empire conquered Syria and Egypt in 1516–1517, absorbing the Mamluk Sultanate?",
+          "options": [
+            "Byzantine Empire",
+            "Ottoman Empire (under Selim I)",
+            "Spanish Empire",
+            "Umayyad Caliphate"
+          ]
+        }
+      }
+    },
+    "imperio-songhai": {
+      "name": "Songhai Empire",
+      "aliases": [
+        "Songhay Empire",
+        "Songhai"
+      ],
+      "capital": "Gao",
+      "emblemDescription": "Black geometric West African symbol of paired symmetrical spirals representing strength and diplomacy.",
+      "historicalRivals": [
+        "Mali Empire",
+        "Saadi Sultanate (Morocco)",
+        "Mossi Kingdoms"
+      ],
+      "governmentAndCurrency": {
+        "government": "Centralized Sahelian Islamic Empire",
+        "currency": "Gold dust, rock salt, and cowrie shells"
+      },
+      "landmark": {
+        "name": "Tomb of Askia in Gao and Timbuktu",
+        "description": "Stepped mud-brick pyramid built around 1495 in Gao alongside the Sankore centers of learning in Timbuktu."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Songhai Empire (1464–1591)?",
+          "options": [
+            "It was the smallest state in West African history.",
+            "It succeeded the Mali Empire as the largest power in the Sahel, controlling Gao, Timbuktu, and trans-Saharan gold and salt trade.",
+            "It lay along the Nile River in Egypt.",
+            "It never used writing or centers of learning."
+          ]
+        },
+        "general": {
+          "question": "Which famed Songhai city housed tens of thousands of manuscripts at the Sankore centers of learning?",
+          "options": [
+            "Timbuktu",
+            "Carthage",
+            "Axum",
+            "Great Zimbabwe"
+          ]
+        },
+        "history": {
+          "question": "Which 1591 armed expedition, equipped with arquebuses, defeated the Songhai army at the Battle of Tondibi?",
+          "options": [
+            "The Saadi Sultanate expedition from Morocco",
+            "The Roman legions of Augustus",
+            "The Dutch East India Company",
+            "The army of Timur"
+          ]
+        }
+      }
+    },
+    "dinastia-ming": {
+      "name": "Ming Dynasty",
+      "aliases": [
+        "Great Ming",
+        "Ming Empire"
+      ],
+      "capital": "Beijing",
+      "emblemDescription": "Square crimson imperial seal rendered in archaic Chinese seal script for court chancery decrees.",
+      "historicalRivals": [
+        "Northern Yuan",
+        "Toyotomi Japan",
+        "Later Jin (Manchus)"
+      ],
+      "governmentAndCurrency": {
+        "government": "Centralized Imperial Monarchy",
+        "currency": "Silver sycee ingots, paper notes, and copper cash"
+      },
+      "landmark": {
+        "name": "Forbidden City and Ming Great Wall",
+        "description": "Imperial palace complex built in Beijing under the Yongle Emperor alongside the masonry sections of the Great Wall."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Ming Dynasty (1368–1644)?",
+          "options": [
+            "It was founded by Manchu rulers from Siberia.",
+            "It replaced the Mongol Yuan dynasty, built the Forbidden City, and launched massive maritime expeditions across the Indian Ocean.",
+            "It banned porcelain production throughout the country.",
+            "Its capital was Tokyo."
+          ]
+        },
+        "general": {
+          "question": "Which admiral commanded the monumental Ming Treasure Fleets between 1405 and 1433 as far as East Africa?",
+          "options": [
+            "Zheng He",
+            "Kublai Khan",
+            "Sun Tzu",
+            "Tokugawa Ieyasu"
+          ]
+        },
+        "history": {
+          "question": "In 1644, after internal rebellions and the fall of Beijing, which people crossed the Great Wall and established the Qing Dynasty?",
+          "options": [
+            "The Manchus",
+            "The Tibetans",
+            "The Koreans",
+            "The Portuguese"
+          ]
+        }
+      }
+    },
+    "imperio-safavida": {
+      "name": "Safavid Empire",
+      "aliases": [
+        "Safavid Dynasty",
+        "Safavid Persia"
+      ],
+      "capital": "Isfahan",
+      "emblemDescription": "Golden lion holding a saber in front of a rising radiant sun, a traditional emblem of Persian kingship.",
+      "historicalRivals": [
+        "Ottoman Empire",
+        "Khanate of Bukhara",
+        "Mughal Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Twelver Shia Imperial Monarchy (Shah)",
+        "currency": "Silver abbasi and toman"
+      },
+      "landmark": {
+        "name": "Naqsh-e Jahan Square in Isfahan",
+        "description": "Vast royal square framed by blue-tiled mosques, palaces, and bazaars built under Shah Abbas I."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Safavid Empire (1501–1736)?",
+          "options": [
+            "It adopted Buddhism as its state religion.",
+            "It established Twelver Shia Islam as the official religion of Persia, shaping modern Iranian identity.",
+            "Its capital was Baghdad throughout the 17th century.",
+            "It was founded by Spanish explorers."
+          ]
+        },
+        "general": {
+          "question": "Which great Safavid ruler moved the capital to Isfahan and modernized the army against the Ottomans?",
+          "options": [
+            "Shah Abbas I the Great",
+            "Cyrus II",
+            "Suleiman the Magnificent",
+            "Saladin"
+          ]
+        },
+        "history": {
+          "question": "Which 1514 battle saw founder Ismail I defeated by the Ottoman artillery of Selim I?",
+          "options": [
+            "Battle of Chaldiran",
+            "Battle of Vienna",
+            "Battle of Panipat",
+            "Battle of Poltava"
+          ]
+        }
+      }
+    },
+    "reino-da-franca": {
+      "name": "Kingdom of France (Ancien Régime)",
+      "aliases": [
+        "Kingdom of France",
+        "Bourbon France",
+        "Ancien Régime"
+      ],
+      "capital": "Paris",
+      "emblemDescription": "Grand royal coat of arms featuring three golden fleurs-de-lis on blue alongside chains, supported by angels beneath an ermine mantle and royal crown.",
+      "historicalRivals": [
+        "Spanish Empire",
+        "Kingdom of England / Great Britain",
+        "Habsburg Monarchy"
+      ],
+      "governmentAndCurrency": {
+        "government": "Absolute Monarchy (Ancien Régime)",
+        "currency": "Livre tournois and Louis d'or"
+      },
+      "landmark": {
+        "name": "Palace of Versailles",
+        "description": "Lavish royal residence outside Paris expanded by Louis XIV, iconic monument of European absolutism."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Kingdom of France under the Ancien Régime?",
+          "options": [
+            "It used the blue, white, and red tricolor flag since the 11th century.",
+            "Under Louis XIV, the \"Sun King,\" it consolidated royal absolutism and made French the diplomatic language of Europe.",
+            "It was governed by a president elected every four years.",
+            "It never took part in colonial wars in North America."
+          ]
+        },
+        "general": {
+          "question": "Which stylized flower was the supreme heraldic emblem of the French monarchy?",
+          "options": [
+            "Tudor Rose",
+            "Fleur-de-lis",
+            "Scottish Thistle",
+            "Imperial Chrysanthemum"
+          ]
+        },
+        "history": {
+          "question": "In which year did the French Revolution formally abolish the monarchy and proclaim the First Republic?",
+          "options": [
+            "1792",
+            "1715",
+            "1815",
+            "1648"
+          ]
+        }
+      }
+    },
+    "imperio-sueco": {
+      "name": "Swedish Empire",
+      "aliases": [
+        "Stormaktstiden",
+        "Swedish Great Power Era"
+      ],
+      "capital": "Stockholm",
+      "emblemDescription": "Crowned royal coat of arms supported by two golden lions, displaying three golden crowns on a blue shield under an ermine mantle.",
+      "historicalRivals": [
+        "Russian Empire",
+        "Denmark–Norway",
+        "Polish–Lithuanian Commonwealth"
+      ],
+      "governmentAndCurrency": {
+        "government": "Absolute Lutheran Military Monarchy",
+        "currency": "Silver riksdaler and copper plate money"
+      },
+      "landmark": {
+        "name": "Vasa Ship Museum and Drottningholm Palace",
+        "description": "Preserved 1628 royal warship in Stockholm and Baroque royal palace built at the height of Baltic supremacy."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Swedish Empire (1611–1721)?",
+          "options": [
+            "It never controlled territories outside modern Sweden.",
+            "It turned the Baltic Sea nearly into a Swedish inland lake, encompassing Finland, Estonia, Livonia, and parts of northern Germany.",
+            "It allied with Spain in the conquest of Peru.",
+            "Its capital was Oslo."
+          ]
+        },
+        "general": {
+          "question": "Which Swedish king, nicknamed the \"Lion of the North,\" revolutionized European military tactics during the Thirty Years' War?",
+          "options": [
+            "Gustavus Adolphus (Gustav II Adolf)",
+            "Charlemagne",
+            "Christian IV",
+            "Frederick Barbarossa"
+          ]
+        },
+        "history": {
+          "question": "Which 1709 defeat of Charles XII by Peter the Great sealed the decline of the Swedish Empire in the Great Northern War?",
+          "options": [
+            "Battle of Poltava",
+            "Battle of Waterloo",
+            "Battle of Austerlitz",
+            "Battle of Trafalgar"
+          ]
+        }
+      }
+    },
+    "reino-de-joseon": {
+      "name": "Kingdom of Joseon",
+      "aliases": [
+        "Joseon Dynasty",
+        "Chosun"
+      ],
+      "capital": "Hanseong (Seoul)",
+      "emblemDescription": "Red and black heraldic emblem displaying stylized royal dragons around a central circular motif of peninsular kingship.",
+      "historicalRivals": [
+        "Japan (Imjin Invasions)",
+        "Qing Dynasty"
+      ],
+      "governmentAndCurrency": {
+        "government": "Centralized Neo-Confucian Monarchy",
+        "currency": "Sangpyeong Tongbo bronze cash coins"
+      },
+      "landmark": {
+        "name": "Gyeongbokgung Palace in Seoul",
+        "description": "Main royal palace of the dynasty, built in 1395 as the seat of the Neo-Confucian court."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Kingdom of Joseon (1392–1897)?",
+          "options": [
+            "It lasted only thirty years.",
+            "It ruled the Korean Peninsula for over five centuries under Neo-Confucianism and created the Hangul alphabet.",
+            "It adopted the Latin alphabet as its official script in 1446.",
+            "It never built palaces in Seoul."
+          ]
+        },
+        "general": {
+          "question": "Which Joseon monarch commissioned the creation of the Korean alphabet (Hangul) in 1443 to promote literacy?",
+          "options": [
+            "King Sejong the Great",
+            "Admiral Yi Sun-sin",
+            "Emperor Gojong",
+            "King Taejo"
+          ]
+        },
+        "history": {
+          "question": "Which Korean admiral used armored \"turtle ships\" (Geobukseon) to defeat the Japanese fleet during the 1592–1598 invasions?",
+          "options": [
+            "Yi Sun-sin",
+            "Zheng He",
+            "Oda Nobunaga",
+            "Minamoto no Yoritomo"
+          ]
+        }
+      }
+    },
+    "primeiro-imperio-frances": {
+      "name": "First French Empire",
+      "aliases": [
+        "Napoleonic Empire",
+        "Napoleonic France"
+      ],
+      "capital": "Paris",
+      "emblemDescription": "Golden imperial eagle on a blue shield encircled by the Legion of Honour collar against a purple mantle strewn with golden bees.",
+      "historicalRivals": [
+        "British Empire",
+        "Russian Empire",
+        "Austrian Empire",
+        "Kingdom of Prussia"
+      ],
+      "governmentAndCurrency": {
+        "government": "Napoleonic Autocratic Constitutional Empire",
+        "currency": "Silver Franc Germinal and Gold Napoléon"
+      },
+      "landmark": {
+        "name": "Arc de Triomphe in Paris",
+        "description": "Triumphal monument commissioned in 1806 after the victory at Austerlitz to honor the imperial armies."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the First French Empire (1804–1815)?",
+          "options": [
+            "Its sole ruler was King Louis XVI.",
+            "It spread the Napoleonic Civil Code across much of continental Europe and redrew the European political map.",
+            "It was defeated at the Battle of Hastings.",
+            "It never expanded beyond the modern borders of France."
+          ]
+        },
+        "general": {
+          "question": "Which December 1805 battle, known as the \"Battle of the Three Emperors,\" is regarded as Napoleon's tactical masterpiece?",
+          "options": [
+            "Battle of Waterloo",
+            "Battle of Austerlitz",
+            "Battle of Trafalgar",
+            "Battle of Leipzig"
+          ]
+        },
+        "history": {
+          "question": "In which June 1815 battle did Anglo-Allied and Prussian forces decisively defeat Napoleon Bonaparte?",
+          "options": [
+            "Battle of Waterloo",
+            "Battle of Marengo",
+            "Battle of Borodino",
+            "Battle of Jena"
+          ]
+        }
+      }
+    },
+    "primeiro-imperio-mexicano": {
+      "name": "First Mexican Empire",
+      "aliases": [
+        "Mexican Empire of Iturbide"
+      ],
+      "capital": "Mexico City",
+      "emblemDescription": "Crowned golden eagle perched on a cactus over a lake framed by laurel and oak branches beneath an imperial crown.",
+      "historicalRivals": [
+        "Spanish Empire",
+        "Federalist Republican Movement"
+      ],
+      "governmentAndCurrency": {
+        "government": "Imperial Constitutional Monarchy",
+        "currency": "Imperial silver peso and gold Iturbide"
+      },
+      "landmark": {
+        "name": "National Palace and Metropolitan Cathedral of Mexico City",
+        "description": "Seat of imperial power on the Constitution Square, where Agustín de Iturbide was crowned in 1822."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the First Mexican Empire (1821–1823)?",
+          "options": [
+            "It was ruled by the Austrian emperor Maximilian of Habsburg.",
+            "It stretched from Alta California down to Costa Rica immediately following independence from Spain.",
+            "It never included Central America.",
+            "It lasted more than fifty years."
+          ]
+        },
+        "general": {
+          "question": "Who was crowned emperor of the First Mexican Empire in 1822 as Agustín I?",
+          "options": [
+            "Benito Juárez",
+            "Agustín de Iturbide",
+            "Miguel Hidalgo",
+            "Porfirio Díaz"
+          ]
+        },
+        "history": {
+          "question": "Which 1823 political plan, backed by Antonio López de Santa Anna, forced Agustín I to abdicate and ushered in a republic?",
+          "options": [
+            "Plan of Casa Mata",
+            "Treaty of Guadalupe Hidalgo",
+            "Plan of Ayala",
+            "Treaty of Tordesillas"
+          ]
+        }
+      }
+    },
+    "republica-do-texas": {
+      "name": "Republic of Texas",
+      "aliases": [
+        "Lone Star Republic"
+      ],
+      "capital": "Austin",
+      "emblemDescription": "Circular seal featuring a central five-pointed lone star flanked by olive and live oak branches.",
+      "historicalRivals": [
+        "Centralist Republic of Mexico",
+        "Comanche Nation"
+      ],
+      "governmentAndCurrency": {
+        "government": "Independent Presidential Republic",
+        "currency": "Republic dollar (Redback)"
+      },
+      "landmark": {
+        "name": "The Alamo Mission in San Antonio",
+        "description": "18th-century Franciscan mission that became the site of the famous 1836 siege during the independence war."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Republic of Texas (1836–1845)?",
+          "options": [
+            "It functioned as an internationally recognized sovereign state for nearly a decade before annexation by the United States.",
+            "It never had its own capital or currency.",
+            "It bordered Canada.",
+            "It gained independence in 1910."
+          ]
+        },
+        "general": {
+          "question": "Who commanded the victorious forces at the Battle of San Jacinto (1836) and served as the first elected president of the Republic of Texas?",
+          "options": [
+            "Sam Houston",
+            "Abraham Lincoln",
+            "Davy Crockett",
+            "Andrew Jackson"
+          ]
+        },
+        "history": {
+          "question": "Which war erupted between 1846 and 1848 shortly after the United States annexed the Republic of Texas?",
+          "options": [
+            "American Civil War",
+            "Mexican–American War",
+            "Spanish–American War",
+            "War of 1812"
+          ]
+        }
+      }
+    },
+    "reino-das-duas-sicilias": {
+      "name": "Kingdom of the Two Sicilies",
+      "aliases": [
+        "Two Sicilies",
+        "Naples and Sicily"
+      ],
+      "capital": "Naples",
+      "emblemDescription": "Grand Bourbon royal coat of arms with multi-quartered dynastic shields, golden closed crown, and collars of chivalric orders.",
+      "historicalRivals": [
+        "Kingdom of Sardinia",
+        "Expedition of the Thousand (Garibaldi)"
+      ],
+      "governmentAndCurrency": {
+        "government": "Bourbon Monarchy (House of Bourbon-Two Sicilies)",
+        "currency": "Ducat and Piastra"
+      },
+      "landmark": {
+        "name": "Royal Palace of Caserta and Teatro di San Carlo",
+        "description": "Monumental Baroque palace north of Naples and the oldest continuously active opera house in the world."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Kingdom of the Two Sicilies (1816–1861)?",
+          "options": [
+            "It comprised only the Alpine north of Italy.",
+            "It was the largest and most populous state on the Italian Peninsula before unification, uniting southern mainland Italy and Sicily.",
+            "It was ruled by the Medici dynasty.",
+            "Its capital was Milan."
+          ]
+        },
+        "general": {
+          "question": "Which city served as the capital of the Two Sicilies and opened Italy's first railway line in 1839?",
+          "options": [
+            "Naples",
+            "Turin",
+            "Venice",
+            "Florence"
+          ]
+        },
+        "history": {
+          "question": "Which 1860 campaign led by Giuseppe Garibaldi and his Redshirts toppled Bourbon rule and brought the kingdom into unified Italy?",
+          "options": [
+            "Expedition of the Thousand",
+            "March on Rome",
+            "Crimean War",
+            "Battle of Solferino"
+          ]
+        }
+      }
+    },
+    "dinastia-qajar": {
+      "name": "Qajar Dynasty (Persia)",
+      "aliases": [
+        "Qajar Persia",
+        "Qajar Iran",
+        "Sublime State of Persia"
+      ],
+      "capital": "Tehran",
+      "emblemDescription": "Golden lion wielding a saber before a radiant sun, surmounted by the plumed Kiani royal crown.",
+      "historicalRivals": [
+        "Russian Empire",
+        "British Empire",
+        "Ottoman Empire"
+      ],
+      "governmentAndCurrency": {
+        "government": "Persian Monarchy (Absolute until 1906, Constitutional thereafter)",
+        "currency": "Silver qiran and toman"
+      },
+      "landmark": {
+        "name": "Golestan Palace in Tehran",
+        "description": "Royal palace complex adorned with polychrome tiles and mirrored halls that cemented Tehran as the Persian capital."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Qajar Dynasty (1789–1925)?",
+          "options": [
+            "It permanently moved the Persian capital to Tehran and faced intense diplomatic rivalry between Russia and Britain.",
+            "It conquered all of Siberia and Alaska.",
+            "It was overthrown by Alexander the Great.",
+            "It never adopted a constitution."
+          ]
+        },
+        "general": {
+          "question": "Which 1905–1911 movement in Qajar Persia established the country's first parliament (Majlis)?",
+          "options": [
+            "Persian Constitutional Revolution",
+            "Meiji Restoration",
+            "Springtime of the Peoples",
+            "Carnation Revolution"
+          ]
+        },
+        "history": {
+          "question": "Which dynasty replaced the Qajars in 1925 following the rise of Reza Khan?",
+          "options": [
+            "Pahlavi Dynasty",
+            "Safavid Dynasty",
+            "Abbasid Dynasty",
+            "Umayyad Dynasty"
+          ]
+        }
+      }
+    },
+    "republica-da-china": {
+      "name": "Republic of China (1912–1949)",
+      "aliases": [
+        "Republican China",
+        "Beiyang and Nanjing Era"
+      ],
+      "capital": "Nanjing",
+      "emblemDescription": "Deep blue disc displaying a white sun with twelve triangular rays radiating from a central circle.",
+      "historicalRivals": [
+        "Empire of Japan",
+        "Regional Warlords",
+        "Chinese Communist Party"
+      ],
+      "governmentAndCurrency": {
+        "government": "Nationalist Presidential Republic",
+        "currency": "Silver Yuan and Fabi"
+      },
+      "landmark": {
+        "name": "Sun Yat-sen Mausoleum in Nanjing",
+        "description": "Monumental funerary complex on Purple Mountain honoring the founding father of the Chinese republic."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Republic of China (1912–1949)?",
+          "options": [
+            "It was proclaimed after the Xinhai Revolution overthrew the last imperial dynasty, the Qing.",
+            "It never took part in World War II.",
+            "Its capital was exclusively Hong Kong.",
+            "It restored absolute monarchy in 1928."
+          ]
+        },
+        "general": {
+          "question": "Which revolutionary leader is revered as the founding father of the Republic of China in 1912?",
+          "options": [
+            "Sun Yat-sen",
+            "Mao Zedong",
+            "Deng Xiaoping",
+            "Puyi"
+          ]
+        },
+        "history": {
+          "question": "To which island did Chiang Kai-shek's Nationalist government retreat in 1949 after the Communist victory in the Chinese Civil War?",
+          "options": [
+            "Taiwan",
+            "Hainan",
+            "Okinawa",
+            "Sakhalin"
+          ]
+        }
+      }
+    },
+    "tibete": {
+      "name": "Tibet (1912–1951)",
+      "aliases": [
+        "De facto Independent Tibet",
+        "Ganden Phodrang"
+      ],
+      "capital": "Lhasa",
+      "emblemDescription": "Two white snow lions supporting a golden eight-spoked wheel above a lotus flower before the snow-capped Himalayan peaks.",
+      "historicalRivals": [
+        "Republic of China",
+        "People's Republic of China"
+      ],
+      "governmentAndCurrency": {
+        "government": "Tibetan Buddhist Theocracy (Ganden Phodrang)",
+        "currency": "Tibetan srang and tangka"
+      },
+      "landmark": {
+        "name": "Potala Palace in Lhasa",
+        "description": "Imposing thirteen-story fortress palace rising atop Marpo Ri hill, traditional residence of the Dalai Lama."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about Tibet between 1912 and 1951?",
+          "options": [
+            "It operated as a de facto autonomous state after the fall of the Qing Dynasty, issuing its own currency, passports, and postage stamps.",
+            "It had a coastline on the Indian Ocean.",
+            "It was annexed by the Ottoman Empire in 1918.",
+            "It adopted Hinduism as its sole state religion."
+          ]
+        },
+        "general": {
+          "question": "What is the name of the historic white-and-red palace in Lhasa that served as the political and spiritual seat of the Tibetan government?",
+          "options": [
+            "Potala Palace",
+            "Angkor Wat",
+            "Taj Mahal",
+            "Topkapi Palace"
+          ]
+        },
+        "history": {
+          "question": "Which 1951 agreement formalized the incorporation of Tibet into the People's Republic of China?",
+          "options": [
+            "Seventeen Point Agreement",
+            "Treaty of Versailles",
+            "Dayton Agreement",
+            "Treaty of Shimonoseki"
+          ]
+        }
+      }
+    },
+    "zaire": {
+      "name": "Zaire",
+      "aliases": [
+        "Republic of Zaire",
+        "Congo-Kinshasa (1971–1997)"
+      ],
+      "capital": "Kinshasa",
+      "emblemDescription": "Leopard head above crossed spears, elephant tusks, and a palm branch over a motto scroll.",
+      "historicalRivals": [
+        "Congolese National Liberation Front",
+        "Alliance of Democratic Forces (AFDL)"
+      ],
+      "governmentAndCurrency": {
+        "government": "Authoritarian One-Party Republic (MPR)",
+        "currency": "Zaire (ZRN / ZRZ)"
+      },
+      "landmark": {
+        "name": "Stade des Martyrs and Congo River in Kinshasa",
+        "description": "Monumental national stadium in the capital along the mighty Congo River, venue for major political and sporting events."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about Zaire (1971–1997)?",
+          "options": [
+            "The name \"Zaire\" derived from a Portuguese adaptation of the Kikongo word \"Nzadi\" (river) during Mobutu's authenticity campaign.",
+            "It was an island nation in the Indian Ocean.",
+            "Its official language was German.",
+            "It was founded by Nelson Mandela."
+          ]
+        },
+        "general": {
+          "question": "Which legendary sporting event took place in Kinshasa, Zaire, in October 1974, billed as \"The Rumble in the Jungle\"?",
+          "options": [
+            "The heavyweight boxing match between Muhammad Ali and George Foreman",
+            "The FIFA World Cup Final",
+            "The Summer Olympic Games",
+            "A Formula 1 Grand Prix"
+          ]
+        },
+        "history": {
+          "question": "What name did the country restore in May 1997 following the fall of Mobutu Sese Seko's regime?",
+          "options": [
+            "Democratic Republic of the Congo",
+            "Republic of the Congo (Brazzaville)",
+            "Northern Rhodesia",
+            "Tanganyika"
+          ]
+        }
+      }
+    },
+    "iemen-do-norte": {
+      "name": "North Yemen (Yemen Arab Republic)",
+      "aliases": [
+        "North Yemen",
+        "Yemen Arab Republic"
+      ],
+      "capital": "Sanaa",
+      "emblemDescription": "Golden eagle with outstretched wings bearing a shield with an ancient dam and coffee plant flanked by two tricolor flags.",
+      "historicalRivals": [
+        "Mutawakkilite Royalist Forces",
+        "South Yemen (border clashes)"
+      ],
+      "governmentAndCurrency": {
+        "government": "Arab Presidential Republic",
+        "currency": "North Yemeni rial"
+      },
+      "landmark": {
+        "name": "Old City of Sanaa",
+        "description": "Millennia-old historic quarter famed for multi-story rammed-earth tower houses decorated with white gypsum friezes."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about North Yemen (1962–1990)?",
+          "options": [
+            "It was proclaimed in 1962 after a republican revolution overthrew the Mutawakkilite Imamate.",
+            "It followed the Marxist-Leninist regime of Aden.",
+            "Its coastline lay exclusively on the Persian Gulf.",
+            "It never unified with South Yemen."
+          ]
+        },
+        "general": {
+          "question": "Which highland city, famous for its ancient earth-and-gypsum tower houses, served as the capital of North Yemen?",
+          "options": [
+            "Sanaa",
+            "Aden",
+            "Muscat",
+            "Riyadh"
+          ]
+        },
+        "history": {
+          "question": "In which year did North Yemen and South Yemen merge to form the modern Republic of Yemen?",
+          "options": [
+            "1990",
+            "1975",
+            "1948",
+            "2001"
+          ]
+        }
+      }
+    },
+    "reino-do-laos": {
+      "name": "Kingdom of Laos",
+      "aliases": [
+        "Royal Laos",
+        "Kingdom of a Million Elephants"
+      ],
+      "capital": "Vientiane",
+      "emblemDescription": "Three-headed white elephant (Erawan) beneath a nine-tiered golden royal parasol on a crimson field.",
+      "historicalRivals": [
+        "Pathet Lao",
+        "North Vietnam"
+      ],
+      "governmentAndCurrency": {
+        "government": "Constitutional Monarchy",
+        "currency": "Royal Lao kip"
+      },
+      "landmark": {
+        "name": "Pha That Luang in Vientiane",
+        "description": "Grand 16th-century gold-covered Buddhist stupa and the most revered national monument of the country."
+      },
+      "trivia": {
+        "facts": {
+          "question": "Which of these statements is TRUE about the Kingdom of Laos (1947–1975)?",
+          "options": [
+            "It was a constitutional monarchy that emerged from the French protectorate and endured a protracted civil war during the Vietnam War.",
+            "It had a direct coastline on the South China Sea.",
+            "It was founded in the 17th century by Dutch merchants.",
+            "Its capital was Bangkok."
+          ]
+        },
+        "general": {
+          "question": "Which mythical creature appears with three white heads on both the flag and royal coat of arms of the Kingdom of Laos?",
+          "options": [
+            "The elephant Erawan (Airavata)",
+            "The Lion of Judah",
+            "The double-headed eagle",
+            "The imperial dragon"
+          ]
+        },
+        "history": {
+          "question": "Which revolutionary movement took power in December 1975, abolishing the monarchy and proclaiming the Lao People's Democratic Republic?",
+          "options": [
+            "Pathet Lao",
+            "Khmer Rouge",
+            "Kuomintang",
+            "Viet Cong"
+          ]
+        }
+      }
     }
   }
 }

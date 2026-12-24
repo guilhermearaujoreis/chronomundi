@@ -56,7 +56,7 @@ beforeEach(() => {
   resetGameStore();
 });
 
-describe('Fatia 5A: dataset entities-en.json (197 modernas + 50 históricas)', () => {
+describe('Fatia 5A: dataset entities-en.json (197 modernas + 75 históricas)', () => {
   it('cobre 100% das 197 entidades modernas com campos completos e sem vazamentos PT-BR', () => {
     expect(Object.keys(ENTITIES_EN.modern)).toHaveLength(197);
 
@@ -98,8 +98,8 @@ describe('Fatia 5A: dataset entities-en.json (197 modernas + 50 históricas)', (
     }
   });
 
-  it('cobre 100% das 50 entidades históricas com campos completos e sem vazamentos PT-BR', () => {
-    expect(Object.keys(ENTITIES_EN.historical)).toHaveLength(50);
+  it('cobre 100% das 75 entidades históricas com campos completos e sem vazamentos PT-BR', () => {
+    expect(Object.keys(ENTITIES_EN.historical)).toHaveLength(HISTORICAL_TERRITORIES.length);
 
     const ptLeakPattern =
       /\b(Qual destas|Qual era a|Qual período|Qual moeda|a\.C\.|d\.C\.|Império|Reino)\b/;
@@ -133,7 +133,7 @@ describe('Fatia 5A: dataset entities-en.json (197 modernas + 50 históricas)', (
 });
 
 describe('Fatia 5A: determinismo e localização no dailyRoundsEngine', () => {
-  it('gera todas as 14 rodadas em "en" para todas as 247 entidades mantendo o mesmo alvo e gabarito de "pt-BR"', () => {
+  it('gera todas as 14 rodadas em "en" para todas as 272 entidades mantendo o mesmo alvo e gabarito de "pt-BR"', () => {
     const ptLeakInSpecs =
       /\b(Qual destas|Qual é a|Qual é o|Qual era|Identifique|Selecione os|Em qual direção|Em qual idioma|hab\.|km²|a\.C\.|d\.C\.)\b/;
 

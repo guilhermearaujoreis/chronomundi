@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { HISTORICAL_TERRITORIES } from '../data';
 import type { EntityKnowledge } from '../types/game';
 import {
   buildEntityInspectionData,
@@ -105,7 +106,7 @@ describe('knowledgeMapEngine — Classificação de Domínio e Escala', () => {
   });
 });
 
-describe('knowledgeMapEngine — Agregações por Continente (197) e Era (50)', () => {
+describe('knowledgeMapEngine — Agregações por Continente (197) e Era (75)', () => {
   it('agrega todos os 197 países nos 6 continentes com contagens consistentes', () => {
     const knowledgeById: Record<string, EntityKnowledge> = {
       BRA: makeKnowledge({
@@ -170,7 +171,7 @@ describe('knowledgeMapEngine — Agregações por Continente (197) e Era (50)', 
     expect(overall.exploredCount).toBe(3);
   });
 
-  it('agrega todas as 50 entidades históricas nas 5 eras com contagens consistentes', () => {
+  it('agrega todas as 75 entidades históricas nas 5 eras com contagens consistentes', () => {
     const knowledgeById: Record<string, EntityKnowledge> = {
       'imperio-romano': makeKnowledge({
         silhouette: 90,
@@ -195,25 +196,28 @@ describe('knowledgeMapEngine — Agregações por Continente (197) e Era (50)', 
     expect(eras).toHaveLength(5);
 
     const totalHistorical = eras.reduce((acc, e) => acc + e.totalCount, 0);
-    expect(totalHistorical).toBe(50);
+    expect(totalHistorical).toBe(HISTORICAL_TERRITORIES.length);
+
+    const antiquityExpected = HISTORICAL_TERRITORIES.filter((h) => h.era === 'Antiguidade').length;
+    const middleAgesExpected = HISTORICAL_TERRITORIES.filter((h) => h.era === 'Idade Média').length;
 
     const antiquity = eras.find((e) => e.groupKey === 'Antiguidade');
-    expect(antiquity?.totalCount).toBe(10);
+    expect(antiquity?.totalCount).toBe(antiquityExpected);
     expect(antiquity?.masteredCount).toBe(1);
-    expect(antiquity?.unexploredCount).toBe(9);
+    expect(antiquity?.unexploredCount).toBe(antiquityExpected - 1);
     expect(antiquity?.practiceUrl).toContain('mode=historical');
     expect(antiquity?.practiceUrl).toContain('region=Antiguidade');
 
     const middleAges = eras.find((e) => e.groupKey === 'Idade Média');
-    expect(middleAges?.totalCount).toBe(10);
+    expect(middleAges?.totalCount).toBe(middleAgesExpected);
     expect(middleAges?.needsReviewCount).toBe(1);
 
     const overall = computeModeOverallSummary('historical', knowledgeById);
-    expect(overall.totalCount).toBe(50);
+    expect(overall.totalCount).toBe(HISTORICAL_TERRITORIES.length);
     expect(overall.exploredCount).toBe(2);
     expect(overall.masteredCount).toBe(1);
     expect(overall.needsReviewCount).toBe(1);
-    expect(overall.unexploredCount).toBe(48);
+    expect(overall.unexploredCount).toBe(HISTORICAL_TERRITORIES.length - 2);
   });
 });
 
@@ -298,13 +302,14 @@ describe('knowledgeMapEngine — Filtros e Ordenação', () => {
       { mode: 'historical', regionOrEra: 'all' },
       {}
     );
-    expect(allHist).toHaveLength(50);
+    expect(allHist).toHaveLength(HISTORICAL_TERRITORIES.length);
 
+    const sec20Expected = HISTORICAL_TERRITORIES.filter((h) => h.era === 'Século XX').length;
     const sec20 = getFilteredKnowledgeEntities(
       { mode: 'historical', regionOrEra: 'Século XX' },
       {}
     );
-    expect(sec20).toHaveLength(9);
+    expect(sec20).toHaveLength(sec20Expected);
   });
 });
 

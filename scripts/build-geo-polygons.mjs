@@ -752,6 +752,244 @@ function buildHistoricalGeometries() {
     out['iemen-do-sul'] = sy;
   }
 
+  // --- LOTE 1 (+25 ENTIDADES HISTÓRICAS) ---
+  // Helper de simplificação leve (Ramer-Douglas-Peucker) para manter o bundle enxuto
+  function simplifyRingDP(ring, tol = 0.03) {
+    if (!ring || ring.length <= 8) return ring;
+    const sqTol = tol * tol;
+    const pts = ring.slice(0, -1);
+    const keep = new Uint8Array(pts.length);
+    keep[0] = 1;
+    keep[pts.length - 1] = 1;
+    const stack = [[0, pts.length - 1]];
+    while (stack.length > 0) {
+      const [first, last] = stack.pop();
+      let maxDist = 0;
+      let index = 0;
+      const [ax, ay] = pts[first];
+      const [bx, by] = pts[last];
+      const dx = bx - ax;
+      const dy = by - ay;
+      const lenSq = dx * dx + dy * dy;
+      for (let i = first + 1; i < last; i++) {
+        const [px, py] = pts[i];
+        let distSq;
+        if (lenSq === 0) {
+          distSq = (px - ax) ** 2 + (py - ay) ** 2;
+        } else {
+          const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
+          const projX = ax + t * dx;
+          const projY = ay + t * dy;
+          distSq = (px - projX) ** 2 + (py - projY) ** 2;
+        }
+        if (distSq > maxDist) {
+          maxDist = distSq;
+          index = i;
+        }
+      }
+      if (maxDist > sqTol) {
+        keep[index] = 1;
+        stack.push([first, index], [index, last]);
+      }
+    }
+    const simplified = [];
+    for (let i = 0; i < pts.length; i++) {
+      if (keep[i]) simplified.push(pts[i]);
+    }
+    if (simplified.length < 4) return ring;
+    simplified.push([...simplified[0]]);
+    return simplified;
+  }
+
+  function simplifyGeom(geom, tol = 0.03) {
+    const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
+    const outPolys = [];
+    for (const poly of polys) {
+      const outer = normalizeRingForD3(simplifyRingDP(poly[0], tol), false);
+      if (!outer) continue;
+      const holes = [];
+      for (let h = 1; h < poly.length; h++) {
+        const hole = normalizeRingForD3(simplifyRingDP(poly[h], tol), true);
+        if (hole) holes.push(hole);
+      }
+      outPolys.push([outer, ...holes]);
+    }
+    return { type: 'MultiPolygon', coordinates: outPolys };
+  }
+
+  // 51. Império Neobabilônico (626-539 a.C.)
+  {
+    const core = mergeIsoCountries(['IRQ','SYR','LBN','ISR','PSE','JOR','KWT']);
+    const tayma = clipBox(mergeIsoCountries(['SAU']), 34.5, 25.0, 44.0, 32.0);
+    const cilicia = clipBox(mergeIsoCountries(['TUR']), 35.0, 36.0, 42.0, 38.0);
+    out['imperio-neobabilonico'] = simplifyGeom(combineGeometries(core, tayma, cilicia));
+  }
+
+  // 52. Império Neoassírio (911-609 a.C.)
+  {
+    const core = mergeIsoCountries(['IRQ','SYR','LBN','ISR','PSE','JOR','KWT']);
+    const anatolia = clipBox(mergeIsoCountries(['TUR']), 34.0, 36.0, 44.5, 39.2);
+    const zagros = clipBox(mergeIsoCountries(['IRN']), 44.0, 31.0, 49.5, 38.0);
+    const egypt = clipBox(mergeIsoCountries(['EGY']), 29.0, 26.0, 35.0, 31.8);
+    out['imperio-neoassirio'] = simplifyGeom(combineGeometries(core, anatolia, zagros, egypt));
+  }
+
+  // 53. Império Hitita (1650-1178 a.C.)
+  {
+    const anatolia = clipBox(mergeIsoCountries(['TUR']), 27.5, 36.0, 40.5, 42.0);
+    const northSyria = clipBox(mergeIsoCountries(['SYR']), 35.5, 34.5, 39.5, 37.5);
+    out['imperio-hitita'] = simplifyGeom(combineGeometries(anatolia, northSyria));
+  }
+
+  // 54. Império Gupta (320-550 d.C.)
+  {
+    const indiaBgd = clipBox(mergeIsoCountries(['IND','BGD']), 68.0, 16.0, 92.5, 32.5);
+    const punjab = clipBox(mergeIsoCountries(['PAK']), 69.0, 24.0, 75.5, 32.5);
+    out['imperio-gupta'] = simplifyGeom(combineGeometries(indiaBgd, punjab));
+  }
+
+  // 55. Império Parta (247 a.C.-224 d.C.)
+  {
+    const core = mergeIsoCountries(['IRN','IRQ','TKM','ARM','AZE']);
+    const east = clipBox(mergeIsoCountries(['AFG','PAK']), 60.5, 25.0, 67.5, 36.5);
+    out['imperio-parta'] = simplifyGeom(combineGeometries(core, east));
+  }
+
+  // 56. Dinastia Tang (618-907 d.C.)
+  {
+    const chn = mergeIsoCountries(['CHN']);
+    const tarimWest = clipBox(mergeIsoCountries(['KGZ','KAZ','UZB']), 68.0, 39.0, 82.0, 46.0);
+    const annam = clipBox(mergeIsoCountries(['VNM']), 102.0, 17.5, 108.5, 23.5);
+    out['dinastia-tang'] = simplifyGeom(combineGeometries(chn, tarimWest, annam), 0.04);
+  }
+
+  // 57. Rus de Kiev (882-1240)
+  {
+    const core = mergeIsoCountries(['UKR','BLR']);
+    const rusWest = clipBox(mergeIsoCountries(['RUS']), 27.5, 48.0, 44.0, 61.5);
+    out['rus-de-kiev'] = simplifyGeom(combineGeometries(core, rusWest), 0.04);
+  }
+
+  // 58. Império Timúrida (1370-1507)
+  {
+    const core = mergeIsoCountries(['UZB','TKM','IRN','AFG','IRQ','ARM','AZE']);
+    const east = clipBox(mergeIsoCountries(['PAK','TJK','KGZ']), 66.0, 29.0, 74.5, 41.5);
+    out['imperio-timurida'] = simplifyGeom(combineGeometries(core, east), 0.04);
+  }
+
+  // 59. Sultanato Mameluco (1250-1517)
+  {
+    const core = mergeIsoCountries(['EGY','SYR','LBN','ISR','PSE','JOR']);
+    const hejaz = clipBox(mergeIsoCountries(['SAU']), 34.5, 19.5, 41.5, 29.5);
+    const cilicia = clipBox(mergeIsoCountries(['TUR']), 34.5, 36.0, 38.5, 38.0);
+    out['sultanato-mameluco'] = simplifyGeom(combineGeometries(core, hejaz, cilicia));
+  }
+
+  // 60. Império Songhai (1464-1591)
+  {
+    const core = mergeIsoCountries(['MLI','NER','BFA']);
+    const south = clipBox(mergeIsoCountries(['NGA','BEN']), 0.8, 9.5, 9.0, 14.0);
+    out['imperio-songhai'] = simplifyGeom(combineGeometries(core, south));
+  }
+
+  // 61. Dinastia Ming (1368-1644)
+  {
+    out['dinastia-ming'] = simplifyGeom(clipBox(mergeIsoCountries(['CHN']), 97.5, 18.0, 130.0, 44.0), 0.04);
+  }
+
+  // 62. Império Safávida (1501-1736)
+  {
+    const core = mergeIsoCountries(['IRN','AZE','ARM']);
+    const georgia = clipBox(mergeIsoCountries(['GEO']), 42.5, 41.0, 46.8, 43.0);
+    const khorasan = clipBox(mergeIsoCountries(['AFG']), 60.5, 29.5, 66.0, 36.0);
+    const mesopotamia = clipBox(mergeIsoCountries(['IRQ']), 43.5, 30.0, 48.8, 37.0);
+    out['imperio-safavida'] = simplifyGeom(combineGeometries(core, georgia, khorasan, mesopotamia));
+  }
+
+  // 63. Reino da França (Antigo Regime)
+  {
+    out['reino-da-franca'] = simplifyGeom(
+      filterPolygonComponents(
+        mergeIsoCountries(['FRA']),
+        ([lng, lat]) => lng > -6 && lng < 10 && lat > 41 && lat < 52
+      )
+    );
+  }
+
+  // 64. Império Sueco (1611-1721)
+  {
+    const core = mergeIsoCountries(['SWE','FIN','EST','LVA']);
+    const ingria = clipBox(mergeIsoCountries(['RUS']), 27.5, 58.5, 34.5, 62.5);
+    const pomerania = clipBox(mergeIsoCountries(['DEU']), 12.0, 53.5, 14.5, 54.8);
+    out['imperio-sueco'] = simplifyGeom(combineGeometries(core, ingria, pomerania), 0.04);
+  }
+
+  // 65. Reino de Joseon (1392-1897)
+  {
+    out['reino-de-joseon'] = simplifyGeom(mergeIsoCountries(['KOR','PRK']));
+  }
+
+  // 66. Primeiro Império Francês (1804-1815)
+  {
+    const west = filterPolygonComponents(
+      mergeIsoCountries(['FRA','BEL','LUX','CHE','SVN']),
+      ([lng, lat]) => lng > -6 && lng < 17 && lat > 41 && lat < 52
+    );
+    const rhine = clipBox(mergeIsoCountries(['DEU']), 5.8, 47.5, 10.5, 54.2);
+    const italy = clipBox(mergeIsoCountries(['ITA']), 6.6, 41.2, 13.9, 47.1);
+    const illyria = clipBox(mergeIsoCountries(['HRV']), 13.5, 42.5, 16.5, 46.2);
+    out['primeiro-imperio-frances'] = simplifyGeom(combineGeometries(west, nldEuro, rhine, italy, illyria));
+  }
+
+  // 67. Primeiro Império Mexicano (1821-1823)
+  {
+    const south = mergeIsoCountries(['MEX','GTM','BLZ','SLV','HND','NIC','CRI']);
+    const north = clipBox(mergeIsoCountries(['USA']), -124.5, 25.8, -93.5, 42.0);
+    out['primeiro-imperio-mexicano'] = simplifyGeom(combineGeometries(south, north), 0.04);
+  }
+
+  // 68. República do Texas (1836-1845)
+  {
+    out['republica-do-texas'] = simplifyGeom(clipBox(mergeIsoCountries(['USA']), -106.6, 25.8, -93.5, 36.5));
+  }
+
+  // 69. Reino das Duas Sicílias (1816-1861)
+  {
+    out['reino-das-duas-sicilias'] = simplifyGeom(clipBox(mergeIsoCountries(['ITA']), 12.2, 36.5, 18.6, 42.2));
+  }
+
+  // 70. Dinastia Qajar (1789-1925)
+  {
+    const irn = mergeIsoCountries(['IRN']);
+    const caucasus = clipBox(mergeIsoCountries(['ARM','AZE']), 44.5, 38.5, 49.0, 40.5);
+    out['dinastia-qajar'] = simplifyGeom(combineGeometries(irn, caucasus));
+  }
+
+  // 71. República da China (1912-1949)
+  {
+    out['republica-da-china'] = simplifyGeom(mergeIsoCountries(['CHN','TWN']), 0.04);
+  }
+
+  // 72. Tibete (1912-1951)
+  {
+    out['tibete'] = simplifyGeom(clipBox(mergeIsoCountries(['CHN']), 78.0, 27.0, 99.0, 36.5));
+  }
+
+  // 73. Zaire (1971-1997)
+  {
+    out['zaire'] = simplifyGeom(mergeIsoCountries(['COD']));
+  }
+
+  // 74. Iêmen do Norte (República Árabe do Iêmen, 1962-1990)
+  {
+    out['iemen-do-norte'] = simplifyGeom(clipGeometryHalfPlane(mergeIsoCountries(['YEM']), 1, -1.25, 25.5));
+  }
+
+  // 75. Reino do Laos (1947-1975)
+  {
+    out['reino-do-laos'] = simplifyGeom(mergeIsoCountries(['LAO']));
+  }
+
   return out;
 }
 
@@ -782,4 +1020,4 @@ fs.writeFileSync(
   path.join(ROOT, 'src/data/geo/historical-polygons.json'),
   JSON.stringify(histCollection)
 );
-console.log('Successfully validated and saved all 50 historical polygons!');
+console.log(`Successfully validated and saved all ${histIds.length} historical polygons!`);
