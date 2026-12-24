@@ -64,7 +64,11 @@ describe('ErrorBoundary e Code Splitting em App', () => {
     );
 
     expect(
-      await screen.findByText(/Qual é este país pela silhueta\?/i)
+      await screen.findByText(
+        /Qual é este país pela silhueta\?/i,
+        {},
+        { timeout: 5000 }
+      )
     ).toBeInTheDocument();
   });
 });

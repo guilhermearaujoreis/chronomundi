@@ -11,10 +11,16 @@ import type {
   GameMode,
   HistoricalTerritory,
   KnowledgeDimension,
+  Locale,
   PracticeConfig,
   PracticeDifficultyFilter,
   PracticeSubjectId,
 } from '../types/game';
+import {
+  getLocalizedCountry,
+  getLocalizedEntity,
+} from '../i18n/localizeEntity';
+import { formatNumber } from '../i18n/messages';
 import { normalizeSearchText } from './geo';
 
 export type PracticeEntity = Country | HistoricalTerritory;
@@ -23,6 +29,8 @@ export interface PracticeSubjectMeta {
   id: PracticeSubjectId;
   labelPt: string;
   historicalLabelPt?: string;
+  labelEn: string;
+  historicalLabelEn?: string;
   supportedModes: readonly GameMode[];
   knowledgeDimension: KnowledgeDimension;
   kind: 'text' | 'silhouette' | 'flag' | 'emblem';
@@ -33,6 +41,8 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
     id: 'name',
     labelPt: 'Nome do país',
     historicalLabelPt: 'Nome do território / império',
+    labelEn: 'Country name',
+    historicalLabelEn: 'Territory / empire name',
     supportedModes: ['modern', 'historical'],
     knowledgeDimension: 'facts',
     kind: 'text',
@@ -40,6 +50,7 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
   {
     id: 'silhouette',
     labelPt: 'Mapa e silhueta',
+    labelEn: 'Map & silhouette',
     supportedModes: ['modern', 'historical'],
     knowledgeDimension: 'silhouette',
     kind: 'silhouette',
@@ -47,6 +58,7 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
   {
     id: 'flag',
     labelPt: 'Bandeira',
+    labelEn: 'Flag',
     supportedModes: ['modern', 'historical'],
     knowledgeDimension: 'flag',
     kind: 'flag',
@@ -54,6 +66,7 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
   {
     id: 'emblem',
     labelPt: 'Brasão / Emblema',
+    labelEn: 'Coat of arms / Emblem',
     supportedModes: ['modern', 'historical'],
     knowledgeDimension: 'emblem',
     kind: 'emblem',
@@ -61,6 +74,7 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
   {
     id: 'capital',
     labelPt: 'Capital',
+    labelEn: 'Capital',
     supportedModes: ['modern', 'historical'],
     knowledgeDimension: 'capital',
     kind: 'text',
@@ -69,6 +83,8 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
     id: 'neighborsOrSuccessors',
     labelPt: 'Países vizinhos',
     historicalLabelPt: 'Países sucessores',
+    labelEn: 'Neighboring countries',
+    historicalLabelEn: 'Successor countries',
     supportedModes: ['modern', 'historical'],
     knowledgeDimension: 'neighborsOrSuccessors',
     kind: 'text',
@@ -76,6 +92,7 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
   {
     id: 'currency',
     labelPt: 'Moeda',
+    labelEn: 'Currency',
     supportedModes: ['modern', 'historical'],
     knowledgeDimension: 'facts',
     kind: 'text',
@@ -83,6 +100,7 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
   {
     id: 'language',
     labelPt: 'Língua mais falada',
+    labelEn: 'Main language',
     supportedModes: ['modern'],
     knowledgeDimension: 'facts',
     kind: 'text',
@@ -90,6 +108,7 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
   {
     id: 'population',
     labelPt: 'População',
+    labelEn: 'Population',
     supportedModes: ['modern'],
     knowledgeDimension: 'facts',
     kind: 'text',
@@ -97,6 +116,7 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
   {
     id: 'topCity',
     labelPt: 'Cidade mais populosa',
+    labelEn: 'Most populous city',
     supportedModes: ['modern'],
     knowledgeDimension: 'facts',
     kind: 'text',
@@ -104,6 +124,7 @@ export const PRACTICE_SUBJECTS: readonly PracticeSubjectMeta[] = [
   {
     id: 'area',
     labelPt: 'Área territorial',
+    labelEn: 'Land area',
     supportedModes: ['modern'],
     knowledgeDimension: 'facts',
     kind: 'text',
@@ -165,10 +186,32 @@ export function isSubjectSupportedInMode(
   return getSubjectMeta(subject).supportedModes.includes(mode);
 }
 
+export function getSubjectLabel(
+  subject: PracticeSubjectId,
+  mode: GameMode = 'modern',
+  locale: Locale = 'pt-BR'
+): string {
+  const meta = getSubjectMeta(subject);
+  if (locale === 'en') {
+    return mode === 'historical' && meta.historicalLabelEn
+      ? meta.historicalLabelEn
+      : meta.labelEn;
+  }
+  return mode === 'historical' && meta.historicalLabelPt
+    ? meta.historicalLabelPt
+    : meta.labelPt;
+}
+
 export function getAvailableSubjectsForMode(
-  mode: GameMode
-): PracticeSubjectMeta[] {
-  return PRACTICE_SUBJECTS.filter((s) => s.supportedModes.includes(mode));
+  mode: GameMode,
+  locale: Locale = 'pt-BR'
+): Array<PracticeSubjectMeta & { label: string }> {
+  return PRACTICE_SUBJECTS.filter((s) => s.supportedModes.includes(mode)).map(
+    (s) => ({
+      ...s,
+      label: getSubjectLabel(s.id, mode, locale),
+    })
+  );
 }
 
 export function validatePracticeSubjectPair(
@@ -213,14 +256,16 @@ function isCountryEntity(
 }
 
 export function getEntitySubjectDisplay(
-  entity: PracticeEntity,
+  rawEntity: PracticeEntity,
   mode: GameMode,
-  subject: PracticeSubjectId
+  subject: PracticeSubjectId,
+  locale: Locale = 'pt-BR'
 ): SubjectDisplayValue | null {
   if (!isSubjectSupportedInMode(subject, mode)) {
     return null;
   }
 
+  const entity = getLocalizedEntity(rawEntity, mode, locale);
   const isCountry = isCountryEntity(entity, mode);
 
   switch (subject) {
@@ -295,7 +340,10 @@ export function getEntitySubjectDisplay(
         ? entity.neighbors
         : (entity as HistoricalTerritory).successorCountryIds;
       const names = ids
-        .map((id) => COUNTRY_BY_ID.get(id)?.namePt)
+        .map((id) => {
+          const c = COUNTRY_BY_ID.get(id);
+          return c ? getLocalizedCountry(c, locale).namePt : undefined;
+        })
         .filter((n): n is string => Boolean(n && n.trim()));
       if (names.length === 0) return null;
       const preview =
@@ -327,7 +375,7 @@ export function getEntitySubjectDisplay(
       return {
         subject,
         kind: 'text',
-        text: entity.population.toLocaleString('pt-BR'),
+        text: formatNumber(entity.population, locale),
         normalizedKey: `pop:${entity.population}`,
       };
     }
@@ -346,10 +394,11 @@ export function getEntitySubjectDisplay(
       if (!isCountry || !Number.isFinite(entity.areaKm2) || entity.areaKm2 <= 0) {
         return null;
       }
+      const unit = locale === 'en' ? 'sq km' : 'km²';
       return {
         subject,
         kind: 'text',
-        text: `${entity.areaKm2.toLocaleString('pt-BR')} km²`,
+        text: `${formatNumber(entity.areaKm2, locale)} ${unit}`,
         normalizedKey: `area:${entity.areaKm2}`,
       };
     }
@@ -468,6 +517,7 @@ export interface CreatePairsSessionOptions {
   batchSize?: number;
   targetPairs?: number;
   seed?: number;
+  locale?: Locale;
 }
 
 export function calculateComboMultiplier(combo: number): number {
@@ -501,6 +551,7 @@ export function createPairsSession(
   const batchSize = Math.max(2, Math.min(8, options.batchSize ?? 4));
   const targetPairs = Math.max(1, options.targetPairs ?? 20);
   const seed = options.seed ?? 20260301;
+  const locale: Locale = options.locale ?? 'pt-BR';
   const rng = mulberry32(seed);
 
   const dim1 = getSubjectMeta(config.subject1).knowledgeDimension;
@@ -514,8 +565,8 @@ export function createPairsSession(
 
   const eligibleWithDisplays = baseFiltered
     .map((entity) => {
-      const d1 = getEntitySubjectDisplay(entity, config.mode, config.subject1);
-      const d2 = getEntitySubjectDisplay(entity, config.mode, config.subject2);
+      const d1 = getEntitySubjectDisplay(entity, config.mode, config.subject1, locale);
+      const d2 = getEntitySubjectDisplay(entity, config.mode, config.subject2, locale);
       if (!d1 || !d2) return null;
       return { entity, d1, d2 };
     })
@@ -838,6 +889,7 @@ export interface FlashcardSession {
 export interface CreateFlashcardSessionOptions {
   limit?: number;
   seed?: number;
+  locale?: Locale;
 }
 
 export function createFlashcardSession(
@@ -847,6 +899,7 @@ export function createFlashcardSession(
 ): FlashcardSession {
   const limit = Math.max(1, options.limit ?? 20);
   const seed = options.seed ?? 20260302;
+  const locale: Locale = options.locale ?? 'pt-BR';
 
   const filtered = filterBasePracticeEntities(
     config.mode,
@@ -866,7 +919,7 @@ export function createFlashcardSession(
     return {
       entityId: entity.id,
       mode: config.mode,
-      entity,
+      entity: getLocalizedEntity(entity, config.mode, locale),
       needsReview: entry?.needsReview ?? false,
       masteryPercent: calculateEntityMasteryPercent(entry),
     };

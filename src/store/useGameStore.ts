@@ -8,6 +8,7 @@ import type {
   GameStoreState,
   GuessesCount,
   KnowledgeDimension,
+  Locale,
   ModeStreak,
   PlayerLevelInfo,
   RoundStatus,
@@ -250,6 +251,17 @@ export function validateGameStoreState(state: unknown): {
     }
   }
 
+  if (
+    state.locale !== undefined &&
+    state.locale !== 'pt-BR' &&
+    state.locale !== 'en'
+  ) {
+    return {
+      valid: false,
+      errorPt: `Idioma inválido no estado ("${String(state.locale)}"). Esperado "pt-BR" ou "en".`,
+    };
+  }
+
   return {
     valid: true,
     data: structuredClone(state) as unknown as GameStoreState,
@@ -393,6 +405,19 @@ export function reloadGameStoreFromStorage(): GameStoreState {
 export function resetGameStore(): void {
   const fresh = createInitialGameStoreState();
   setStoreState(fresh);
+}
+
+export function getStoreLocale(): Locale {
+  return currentState.locale ?? 'pt-BR';
+}
+
+export function setLocale(locale: Locale): void {
+  if (locale !== 'pt-BR' && locale !== 'en') return;
+  if (currentState.locale === locale) return;
+  setStoreState({
+    ...currentState,
+    locale,
+  });
 }
 
 export function addXp(amount: number): void {
@@ -555,7 +580,21 @@ const LEVEL_TITLES_PT: readonly string[] = [
   'Grão-Mestre Global',
 ];
 
-export function calculatePlayerLevel(xpInput: number): PlayerLevelInfo {
+const LEVEL_TITLES_EN: readonly string[] = [
+  'Novice Explorer',
+  'Cartographer',
+  'Navigator',
+  'Geographer',
+  'Chronicler',
+  'Historian',
+  'Living Atlas',
+  'Global Grandmaster',
+];
+
+export function calculatePlayerLevel(
+  xpInput: number,
+  locale: Locale = 'pt-BR'
+): PlayerLevelInfo {
   const totalXp =
     typeof xpInput === 'number' && Number.isFinite(xpInput)
       ? Math.max(0, Math.round(xpInput))
@@ -571,8 +610,8 @@ export function calculatePlayerLevel(xpInput: number): PlayerLevelInfo {
     nextLevelXp = 200 + (level - 1) * 100;
   }
 
-  const titlePt =
-    LEVEL_TITLES_PT[Math.min(level - 1, LEVEL_TITLES_PT.length - 1)];
+  const titles = locale === 'en' ? LEVEL_TITLES_EN : LEVEL_TITLES_PT;
+  const titlePt = titles[Math.min(level - 1, titles.length - 1)];
   const progressPercent = Math.min(
     100,
     Math.max(0, Math.round((remaining / nextLevelXp) * 100))
@@ -713,10 +752,13 @@ export function useGameStore() {
     getGameStoreState,
     getGameStoreState
   );
+  const locale: Locale = state.locale ?? 'pt-BR';
 
   return {
     ...state,
-    levelInfo: calculatePlayerLevel(state.xp),
+    locale,
+    levelInfo: calculatePlayerLevel(state.xp, locale),
+    setLocale,
     addXp,
     updateEntityKnowledge,
     recordDailyGame,

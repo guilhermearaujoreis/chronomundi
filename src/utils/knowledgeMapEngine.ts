@@ -14,10 +14,20 @@ import type {
   HistoricalTerritory,
   KnowledgeDimension,
   LatLngTuple,
+  Locale,
   PracticeRegionFilter,
   PracticeSubjectId,
 } from '../types/game';
-import { formatHistoricalPeriodPt, scoreSearchMatch } from './geo';
+import {
+  getEntitySearchTerms,
+  getLocalizedEntity,
+} from '../i18n/localizeEntity';
+import {
+  formatHistoricalPeriod,
+  getKnowledgeDimensionLabel,
+  getRegionOrEraLabel,
+} from '../i18n/messages';
+import { scoreSearchMatch } from './geo';
 import { isSubjectSupportedInMode } from './practiceEngine';
 
 export const CONTINENTS_ORDER: readonly Continent[] = [
@@ -101,6 +111,35 @@ export const MASTERY_LEVEL_META: Record<KnowledgeMasteryLevel, MasteryLevelMeta>
   },
 };
 
+export const MASTERY_LEVEL_META_EN: Record<KnowledgeMasteryLevel, MasteryLevelMeta> = {
+  nao_explorado: {
+    ...MASTERY_LEVEL_META.nao_explorado,
+    labelPt: 'Unexplored',
+    shortLabelPt: 'New',
+  },
+  em_progresso: {
+    ...MASTERY_LEVEL_META.em_progresso,
+    labelPt: 'In progress',
+    shortLabelPt: 'In progress',
+  },
+  revisao_necessaria: {
+    ...MASTERY_LEVEL_META.revisao_necessaria,
+    labelPt: 'Needs review',
+    shortLabelPt: 'Review',
+  },
+  dominado: {
+    ...MASTERY_LEVEL_META.dominado,
+    labelPt: 'Mastered',
+    shortLabelPt: 'Mastered',
+  },
+};
+
+export function getMasteryLevelMeta(
+  level: KnowledgeMasteryLevel,
+  locale: Locale = 'pt-BR'
+): MasteryLevelMeta {
+  return locale === 'en' ? MASTERY_LEVEL_META_EN[level] : MASTERY_LEVEL_META[level];
+}
 export const KNOWLEDGE_SCALE_HEX: readonly string[] = [
   '#1e293b',
   '#243b35',
@@ -124,6 +163,7 @@ export interface EntityMasterySummary {
   mode: GameMode;
   namePt: string;
   groupLabel: Continent | HistoricalEra;
+  groupDisplayLabel?: string;
   centroid: LatLngTuple;
   masteryPercent: number;
   dimensionPercent: number;
@@ -152,6 +192,7 @@ export interface KnowledgeMapFilter {
 
 export interface KnowledgeGroupSummary {
   groupKey: Continent | HistoricalEra;
+  groupDisplayLabel?: string;
   mode: GameMode;
   totalCount: number;
   exploredCount: number;
@@ -213,22 +254,10 @@ const VALID_ERAS_SET: ReadonlySet<string> = new Set(HISTORICAL_ERAS_ORDER);
 
 export function getDimensionLabelPt(
   dimension: KnowledgeDimension,
-  mode: GameMode = 'modern'
+  mode: GameMode = 'modern',
+  locale: Locale = 'pt-BR'
 ): string {
-  switch (dimension) {
-    case 'silhouette':
-      return 'Silhueta';
-    case 'flag':
-      return 'Bandeira';
-    case 'emblem':
-      return 'Brasão / Emblema';
-    case 'capital':
-      return 'Capital';
-    case 'neighborsOrSuccessors':
-      return mode === 'historical' ? 'Países sucessores' : 'Vizinhos';
-    case 'facts':
-      return 'Fatos e Dados';
-  }
+  return getKnowledgeDimensionLabel(dimension, mode, locale);
 }
 
 export function classifyScoreLevel(
@@ -243,7 +272,10 @@ export function classifyScoreLevel(
   return 'em_progresso';
 }
 
-export function classifyEntityMastery(entry?: EntityKnowledge): {
+export function classifyEntityMastery(
+  entry?: EntityKnowledge,
+  locale: Locale = 'pt-BR'
+): {
   masteryPercent: number;
   level: KnowledgeMasteryLevel;
   levelMeta: MasteryLevelMeta;
@@ -257,7 +289,7 @@ export function classifyEntityMastery(entry?: EntityKnowledge): {
   return {
     masteryPercent,
     level,
-    levelMeta: MASTERY_LEVEL_META[level],
+    levelMeta: getMasteryLevelMeta(level, locale),
   };
 }
 
@@ -281,20 +313,22 @@ function getEntityGroupLabel(
 }
 
 export function buildEntityMasterySummary(
-  entity: Country | HistoricalTerritory,
+  rawEntity: Country | HistoricalTerritory,
   mode: GameMode,
   knowledgeById: Record<string, EntityKnowledge>,
-  activeDimension: 'all' | KnowledgeDimension = 'all'
+  activeDimension: 'all' | KnowledgeDimension = 'all',
+  locale: Locale = 'pt-BR'
 ): EntityMasterySummary {
+  const entity = getLocalizedEntity(rawEntity, mode, locale);
   const entry = knowledgeById[entity.id];
   const hasRecord = Boolean(entry);
-  const { masteryPercent, level, levelMeta } = classifyEntityMastery(entry);
+  const { masteryPercent, level, levelMeta } = classifyEntityMastery(entry, locale);
 
   const dimensions: DimensionMasteryDetail[] = KNOWLEDGE_DIMENSIONS_ORDER.map((dim) => {
     const score = entry ? Math.max(0, Math.min(100, Math.round(entry[dim]))) : 0;
     return {
       dimension: dim,
-      labelPt: getDimensionLabelPt(dim, mode),
+      labelPt: getDimensionLabelPt(dim, mode, locale),
       score,
       level: classifyScoreLevel(score, false, hasRecord),
     };
@@ -305,11 +339,14 @@ export function buildEntityMasterySummary(
       ? masteryPercent
       : dimensions.find((d) => d.dimension === activeDimension)?.score ?? 0;
 
+  const groupLabel = getEntityGroupLabel(rawEntity, mode);
+
   return {
     id: entity.id,
     mode,
     namePt: entity.namePt,
-    groupLabel: getEntityGroupLabel(entity, mode),
+    groupLabel,
+    groupDisplayLabel: getRegionOrEraLabel(groupLabel, mode, locale),
     centroid: entity.centroid,
     masteryPercent,
     dimensionPercent,
@@ -324,7 +361,8 @@ export function buildEntityMasterySummary(
 
 export function getFilteredKnowledgeEntities(
   filter: KnowledgeMapFilter,
-  knowledgeById: Record<string, EntityKnowledge>
+  knowledgeById: Record<string, EntityKnowledge>,
+  locale: Locale = 'pt-BR'
 ): EntityMasterySummary[] {
   const {
     mode,
@@ -346,21 +384,23 @@ export function getFilteredKnowledgeEntities(
       if (group !== regionOrEra) return false;
     }
     if (trimmedQuery.length > 0) {
-      return scoreSearchMatch(trimmedQuery, entity.namePt, entity.aliases) > 0;
+      const terms = getEntitySearchTerms(entity, locale);
+      return scoreSearchMatch(trimmedQuery, terms.name, terms.aliases) > 0;
     }
     return true;
   });
 
   let summaries = filteredByRegionAndSearch.map((entity) =>
-    buildEntityMasterySummary(entity, mode, knowledgeById, dimension)
+    buildEntityMasterySummary(entity, mode, knowledgeById, dimension, locale)
   );
 
   if (level !== 'all') {
     summaries = summaries.filter((item) => item.level === level);
   }
 
+  const compareLocale = locale === 'en' ? 'en-US' : 'pt-BR';
   const compareByName = (a: EntityMasterySummary, b: EntityMasterySummary) =>
-    a.namePt.localeCompare(b.namePt, 'pt-BR');
+    a.namePt.localeCompare(b.namePt, compareLocale);
 
   summaries.sort((a, b) => {
     if (sortBy === 'mastery_asc') {
@@ -469,7 +509,8 @@ function aggregateGroupSummaries<TGroup extends Continent | HistoricalEra>(
   groups: readonly TGroup[],
   entities: Array<Country | HistoricalTerritory>,
   mode: GameMode,
-  knowledgeById: Record<string, EntityKnowledge>
+  knowledgeById: Record<string, EntityKnowledge>,
+  locale: Locale = 'pt-BR'
 ): KnowledgeGroupSummary[] {
   return groups.map((groupKey) => {
     const list = entities.filter(
@@ -485,7 +526,8 @@ function aggregateGroupSummaries<TGroup extends Continent | HistoricalEra>(
 
     for (const entity of list) {
       const { masteryPercent, level } = classifyEntityMastery(
-        knowledgeById[entity.id]
+        knowledgeById[entity.id],
+        locale
       );
       totalScore += masteryPercent;
       if (level !== 'nao_explorado') exploredCount += 1;
@@ -500,6 +542,7 @@ function aggregateGroupSummaries<TGroup extends Continent | HistoricalEra>(
 
     return {
       groupKey,
+      groupDisplayLabel: getRegionOrEraLabel(groupKey, mode, locale),
       mode,
       totalCount: list.length,
       exploredCount,
@@ -523,24 +566,28 @@ function aggregateGroupSummaries<TGroup extends Continent | HistoricalEra>(
 }
 
 export function computeContinentSummaries(
-  knowledgeById: Record<string, EntityKnowledge>
+  knowledgeById: Record<string, EntityKnowledge>,
+  locale: Locale = 'pt-BR'
 ): KnowledgeGroupSummary[] {
   return aggregateGroupSummaries(
     CONTINENTS_ORDER,
     COUNTRIES,
     'modern',
-    knowledgeById
+    knowledgeById,
+    locale
   );
 }
 
 export function computeHistoricalEraSummaries(
-  knowledgeById: Record<string, EntityKnowledge>
+  knowledgeById: Record<string, EntityKnowledge>,
+  locale: Locale = 'pt-BR'
 ): KnowledgeGroupSummary[] {
   return aggregateGroupSummaries(
     HISTORICAL_ERAS_ORDER,
     HISTORICAL_TERRITORIES,
     'historical',
-    knowledgeById
+    knowledgeById,
+    locale
   );
 }
 
@@ -586,16 +633,24 @@ export function computeModeOverallSummary(
 export function buildEntityInspectionData(
   entityId: string,
   mode: GameMode,
-  knowledgeById: Record<string, EntityKnowledge>
+  knowledgeById: Record<string, EntityKnowledge>,
+  locale: Locale = 'pt-BR'
 ): EntityInspectionData | null {
-  const entity =
+  const rawEntity =
     mode === 'historical'
       ? HISTORICAL_BY_ID.get(entityId)
       : COUNTRY_BY_ID.get(entityId);
 
-  if (!entity) return null;
+  if (!rawEntity) return null;
 
-  const summary = buildEntityMasterySummary(entity, mode, knowledgeById);
+  const entity = getLocalizedEntity(rawEntity, mode, locale);
+  const summary = buildEntityMasterySummary(
+    rawEntity,
+    mode,
+    knowledgeById,
+    'all',
+    locale
+  );
 
   const sortedByScoreAsc = [...summary.dimensions].sort(
     (a, b) => a.score - b.score
@@ -610,11 +665,12 @@ export function buildEntityInspectionData(
 
   const subtitlePt =
     mode === 'historical'
-      ? `${(entity as HistoricalTerritory).era} • ${formatHistoricalPeriodPt(
-          (entity as HistoricalTerritory).startYear,
-          (entity as HistoricalTerritory).endYear
+      ? `${getRegionOrEraLabel((rawEntity as HistoricalTerritory).era, 'historical', locale)} • ${formatHistoricalPeriod(
+          (rawEntity as HistoricalTerritory).startYear,
+          (rawEntity as HistoricalTerritory).endYear,
+          locale
         )}`
-      : `${(entity as Country).continent} • Capital: ${entity.capital}`;
+      : `${getRegionOrEraLabel((rawEntity as Country).continent, 'modern', locale)} • Capital: ${entity.capital}`;
 
   return {
     id: entity.id,

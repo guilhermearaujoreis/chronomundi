@@ -23,11 +23,22 @@ import type {
   GuessesCount,
   HistoricalTerritory,
   KnowledgeDimension,
+  Locale,
   PlayableDailyRoundId,
   RoundStatus,
   SamplePhrase,
   TriviaLayers,
 } from '../types/game';
+import {
+  getLocalizedCountry,
+  getLocalizedEntity,
+  getLocalizedHistoricalTerritory,
+} from '../i18n/localizeEntity';
+import {
+  formatHistoricalPeriod,
+  formatNumber,
+  getCardinalLabel,
+} from '../i18n/messages';
 import { getCapitalClickablePoints } from './atlas';
 import {
   deterministicShuffle,
@@ -37,7 +48,6 @@ import {
 } from './dailySeed';
 import {
   calculateProximityPercent,
-  formatHistoricalPeriodPt,
   getCardinalArrow,
   haversineDistanceKm,
   normalizeSearchText,
@@ -79,7 +89,46 @@ export const CARDINAL_DIRECTIONS_ORDER: readonly CardinalDirection[] = [
   'NW',
 ] as const;
 
-export function getRoundLabelPt(roundId: DailyRoundId, mode: GameMode): string {
+export function getRoundLabel(
+  roundId: DailyRoundId,
+  mode: GameMode,
+  locale: Locale = 'pt-BR'
+): string {
+  if (locale === 'en') {
+    switch (roundId) {
+      case 'pais':
+        return mode === 'modern' ? '1. Country' : '1. Historical Territory';
+      case 'vizinhos':
+        return mode === 'modern' ? '2. Neighbors' : '2. Successor Countries';
+      case 'capital':
+        return '3. Capital';
+      case 'orientacao':
+        return '4. Orientation';
+      case 'bandeira':
+        return '5. Flag';
+      case 'trivia':
+        return '6. Trivia';
+      case 'marco':
+        return '7. Landmark';
+      case 'emblema':
+        return '8. Emblem';
+      case 'linguas':
+        return mode === 'modern' ? '9. Languages & Phrase' : '9. Historical Rivals';
+      case 'economia':
+        return mode === 'modern' ? '10. GDP per Capita' : '10. Form of Government';
+      case 'populacao':
+        return mode === 'modern'
+          ? '11. Population & Currency'
+          : '11. Period & Currency';
+      case 'cidades':
+        return '12. Populous Cities';
+      case 'tamanho':
+        return '13. Territory Size';
+      case 'resumo':
+        return '14. Final Summary';
+    }
+  }
+
   switch (roundId) {
     case 'pais':
       return mode === 'modern' ? '1. País' : '1. Território Histórico';
@@ -112,6 +161,14 @@ export function getRoundLabelPt(roundId: DailyRoundId, mode: GameMode): string {
     case 'resumo':
       return '14. Resumo Final';
   }
+}
+
+export function getRoundLabelPt(
+  roundId: DailyRoundId,
+  mode: GameMode,
+  locale: Locale = 'pt-BR'
+): string {
+  return getRoundLabel(roundId, mode, locale);
 }
 
 // ---------------- Especificações e Estados de Cada Rodada ----------------
@@ -207,6 +264,21 @@ export const TRIVIA_LAYER_LABELS_PT: Record<TriviaLayerKey, string> = {
   general: '2. Geral',
   history: '3. História',
 };
+
+export const TRIVIA_LAYER_LABELS_EN: Record<TriviaLayerKey, string> = {
+  facts: '1. Facts',
+  general: '2. General',
+  history: '3. History',
+};
+
+export function getTriviaLayerLabel(
+  layer: TriviaLayerKey,
+  locale: Locale = 'pt-BR'
+): string {
+  return locale === 'en'
+    ? TRIVIA_LAYER_LABELS_EN[layer]
+    : TRIVIA_LAYER_LABELS_PT[layer];
+}
 
 export interface TriviaRoundSpec {
   layers: TriviaLayers;
@@ -458,14 +530,15 @@ function pickSpacedNumericQuestion(
   };
 }
 
-function formatAreaKm2Pt(areaKm2: number): string {
+function formatAreaKm2Pt(areaKm2: number, locale: Locale = 'pt-BR'): string {
+  const unit = locale === 'en' ? 'sq km' : 'km²';
   if (areaKm2 < 10 && !Number.isInteger(areaKm2)) {
-    return `${areaKm2.toLocaleString('pt-BR', {
+    return `${formatNumber(areaKm2, locale, {
       minimumFractionDigits: 1,
       maximumFractionDigits: 2,
-    })} km²`;
+    })} ${unit}`;
   }
-  return `${Math.max(1, Math.round(areaKm2)).toLocaleString('pt-BR')} km²`;
+  return `${formatNumber(Math.max(1, Math.round(areaKm2)), locale)} ${unit}`;
 }
 
 function buildFourTextChoiceQuestion(
@@ -495,8 +568,18 @@ function buildFourTextChoiceQuestion(
   };
 }
 
-function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
-  const sameContinent = COUNTRIES.filter((c) => c.continent === country.continent);
+function buildModernSpecs(
+  date: string,
+  rawCountry: Country,
+  locale: Locale = 'pt-BR'
+): DailyChallengeSpecs {
+  const country = getLocalizedCountry(rawCountry, locale);
+  const localizedCountries = COUNTRIES.map((c) =>
+    getLocalizedCountry(c, locale)
+  );
+  const sameContinent = localizedCountries.filter(
+    (c) => c.continent === country.continent
+  );
 
   // 2. Vizinhos (com sub-modo adaptado para ilhas com 0 vizinhos)
   const rngNeighbors = getDailyRoundRng(date, 'modern', 'vizinhos');
@@ -512,12 +595,17 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
       optionCountryIds: [],
       maxAttempts: selectedNeighbors.length + 3,
       promptPt:
-        selectedNeighbors.length === 1
-          ? `Identifique o país vizinho de ${country.namePt}:`
-          : `Identifique ${selectedNeighbors.length} países vizinhos de ${country.namePt}:`,
+        locale === 'en'
+          ? selectedNeighbors.length === 1
+            ? `Identify the neighboring country of ${country.namePt}:`
+            : `Identify ${selectedNeighbors.length} neighboring countries of ${country.namePt}:`
+          : selectedNeighbors.length === 1
+            ? `Identifique o país vizinho de ${country.namePt}:`
+            : `Identifique ${selectedNeighbors.length} países vizinhos de ${country.namePt}:`,
     };
   } else {
-    const othersByDistance = COUNTRIES.filter((c) => c.id !== country.id)
+    const othersByDistance = localizedCountries
+      .filter((c) => c.id !== country.id)
       .map((c) => ({
         country: c,
         distKm: haversineDistanceKm(country.centroid, c.centroid),
@@ -549,7 +637,10 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
       targetCountryIds: [nearest.country.id],
       optionCountryIds: [...islandOptions],
       maxAttempts: 2,
-      promptPt: `${country.namePt} não possui fronteiras terrestres diretas. Qual destes países soberanos é o mais próximo?`,
+      promptPt:
+        locale === 'en'
+          ? `${country.namePt} has no direct land borders. Which of these sovereign countries is the closest?`
+          : `${country.namePt} não possui fronteiras terrestres diretas. Qual destes países soberanos é o mais próximo?`,
     };
   }
 
@@ -559,7 +650,7 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
     [country.capital],
     [
       ...sameContinent.map((c) => c.capital),
-      ...COUNTRIES.map((c) => c.capital),
+      ...localizedCountries.map((c) => c.capital),
     ],
     4,
     rngCapital
@@ -576,7 +667,7 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
       c.id !== country.id &&
       haversineDistanceKm(country.centroid, c.centroid) >= 300
   );
-  const fallbackOrientCandidates = COUNTRIES.filter(
+  const fallbackOrientCandidates = localizedCountries.filter(
     (c) =>
       c.id !== country.id &&
       haversineDistanceKm(country.centroid, c.centroid) >= 300
@@ -585,14 +676,18 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
     orientCandidates.length > 0 ? orientCandidates : fallbackOrientCandidates;
   const refCountry = deterministicShuffle(refPool, rngOrientation)[0];
   const refDistKm = haversineDistanceKm(country.centroid, refCountry.centroid);
-  const refArrow = getCardinalArrow(country.centroid, refCountry.centroid);
+  const rawArrow = getCardinalArrow(country.centroid, refCountry.centroid);
+  const refArrow: CardinalArrowInfo =
+    locale === 'en'
+      ? { ...rawArrow, labelPt: getCardinalLabel(rawArrow.direction, 'en') }
+      : rawArrow;
 
   // 5. Bandeira
   const rngFlag = getDailyRoundRng(date, 'modern', 'bandeira');
   const flagOptions = pickEntityOptions(
     country,
     sameContinent,
-    COUNTRIES,
+    localizedCountries,
     rngFlag
   );
 
@@ -601,7 +696,7 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
   const landmarkOptions = pickEntityOptions(
     country,
     sameContinent,
-    COUNTRIES,
+    localizedCountries,
     rngLandmark,
     (c) => c.landmark.namePt
   );
@@ -611,7 +706,7 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
   const emblemOptions = pickEntityOptions(
     country,
     sameContinent,
-    COUNTRIES,
+    localizedCountries,
     rngEmblem
   );
 
@@ -629,7 +724,7 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
   const allCountryLangNorms = new Set(
     country.topLanguages.map((l) => normalizeSearchText(l))
   );
-  const globalLanguages = COUNTRIES.flatMap((c) => [
+  const globalLanguages = localizedCountries.flatMap((c) => [
     ...c.topLanguages,
     c.samplePhrase.language,
   ]);
@@ -651,10 +746,15 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
   const rngEconomy = getDailyRoundRng(date, 'modern', 'economia');
   const economiaSpec = pickSpacedNumericQuestion(
     country.gdpPerCapita,
-    COUNTRIES.map((c) => c.gdpPerCapita),
+    localizedCountries.map((c) => c.gdpPerCapita),
     1.65,
-    (val) => `US$ ${Math.round(val).toLocaleString('pt-BR')}`,
-    `Qual é o PIB per capita aproximado de ${country.namePt}?`,
+    (val) =>
+      locale === 'en'
+        ? `$${formatNumber(Math.round(val), 'en')}`
+        : `US$ ${formatNumber(Math.round(val), 'pt-BR')}`,
+    locale === 'en'
+      ? `What is the approximate GDP per capita of ${country.namePt}?`
+      : `Qual é o PIB per capita aproximado de ${country.namePt}?`,
     rngEconomy
   );
 
@@ -662,20 +762,27 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
   const rngPop = getDailyRoundRng(date, 'modern', 'populacao');
   const popPart1 = pickSpacedNumericQuestion(
     country.population,
-    COUNTRIES.map((c) => c.population),
+    localizedCountries.map((c) => c.population),
     1.75,
-    (val) => `${Math.round(val).toLocaleString('pt-BR')} hab.`,
-    `Qual é a população aproximada de ${country.namePt}?`,
+    (val) =>
+      locale === 'en'
+        ? `${formatNumber(Math.round(val), 'en')}`
+        : `${formatNumber(Math.round(val), 'pt-BR')} hab.`,
+    locale === 'en'
+      ? `What is the approximate population of ${country.namePt}?`
+      : `Qual é a população aproximada de ${country.namePt}?`,
     rngPop
   );
   const targetCurrencyLabel = `${country.currency.namePt} (${country.currency.code})`;
-  const currencyPool = COUNTRIES.map(
+  const currencyPool = localizedCountries.map(
     (c) => `${c.currency.namePt} (${c.currency.code})`
   );
   const popPart2 = buildFourTextChoiceQuestion(
     targetCurrencyLabel,
     currencyPool,
-    `Qual é a moeda oficial de ${country.namePt}?`,
+    locale === 'en'
+      ? `What is the official currency of ${country.namePt}?`
+      : `Qual é a moeda oficial de ${country.namePt}?`,
     rngPop
   );
 
@@ -687,12 +794,16 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
     ...sameContinent
       .filter((c) => c.id !== country.id)
       .flatMap((c) => c.topCities),
-    ...COUNTRIES.filter((c) => c.id !== country.id).map((c) => c.topCities[0]),
+    ...localizedCountries
+      .filter((c) => c.id !== country.id)
+      .map((c) => c.topCities[0]),
   ];
   const cidadesSpec = buildFourTextChoiceQuestion(
     populousCity,
     cityPool,
-    `Qual é a cidade mais populosa de ${country.namePt}?`,
+    locale === 'en'
+      ? `What is the most populous city in ${country.namePt}?`
+      : `Qual é a cidade mais populosa de ${country.namePt}?`,
     rngCities
   );
 
@@ -700,10 +811,12 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
   const rngSize = getDailyRoundRng(date, 'modern', 'tamanho');
   const tamanhoSpec = pickSpacedNumericQuestion(
     country.areaKm2,
-    COUNTRIES.map((c) => c.areaKm2),
+    localizedCountries.map((c) => c.areaKm2),
     1.85,
-    formatAreaKm2Pt,
-    `Qual é a extensão territorial aproximada de ${country.namePt}?`,
+    (val) => formatAreaKm2Pt(val, locale),
+    locale === 'en'
+      ? `What is the approximate land area of ${country.namePt}?`
+      : `Qual é a extensão territorial aproximada de ${country.namePt}?`,
     rngSize
   );
 
@@ -733,13 +846,19 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
       expectedDirection: refArrow.direction,
       expectedArrow: refArrow,
       maxAttempts: 2,
-      promptPt: `Em qual direção cardeal fica ${refCountry.namePt} a partir de ${country.namePt}?`,
+      promptPt:
+        locale === 'en'
+          ? `In which cardinal direction is ${refCountry.namePt} from ${country.namePt}?`
+          : `Em qual direção cardeal fica ${refCountry.namePt} a partir de ${country.namePt}?`,
     },
     bandeira: {
       optionEntityIds: flagOptions,
       correctEntityId: country.id,
       maxAttempts: 2,
-      promptPt: `Qual destas bandeiras pertence a ${country.namePt}?`,
+      promptPt:
+        locale === 'en'
+          ? `Which of these flags belongs to ${country.namePt}?`
+          : `Qual destas bandeiras pertence a ${country.namePt}?`,
     },
     trivia: {
       layers: country.trivia,
@@ -748,13 +867,19 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
       optionEntityIds: landmarkOptions,
       correctEntityId: country.id,
       maxAttempts: 2,
-      promptPt: `Qual destes marcos históricos ou naturais fica em ${country.namePt}?`,
+      promptPt:
+        locale === 'en'
+          ? `Which of these landmarks is located in ${country.namePt}?`
+          : `Qual destes marcos históricos ou naturais fica em ${country.namePt}?`,
     },
     emblema: {
       optionEntityIds: emblemOptions,
       correctEntityId: country.id,
       maxAttempts: 2,
-      promptPt: `Qual destes brasões ou emblemas representa ${country.namePt}?`,
+      promptPt:
+        locale === 'en'
+          ? `Which of these coats of arms or emblems represents ${country.namePt}?`
+          : `Qual destes brasões ou emblemas representa ${country.namePt}?`,
     },
     linguas: {
       variant: 'modern-languages',
@@ -762,9 +887,13 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
       optionsPt: languageOptions,
       maxPrimaryMistakes: 2,
       primaryPromptPt:
-        targetLanguages.length === 1
-          ? `Qual é o idioma principal falado em ${country.namePt}?`
-          : `Selecione os ${targetLanguages.length} principais idiomas falados em ${country.namePt}:`,
+        locale === 'en'
+          ? targetLanguages.length === 1
+            ? `What is the main language spoken in ${country.namePt}?`
+            : `Select the ${targetLanguages.length} main languages spoken in ${country.namePt}:`
+          : targetLanguages.length === 1
+            ? `Qual é o idioma principal falado em ${country.namePt}?`
+            : `Selecione os ${targetLanguages.length} principais idiomas falados em ${country.namePt}:`,
       samplePhrase: country.samplePhrase,
       phraseTargetLanguage: country.samplePhrase.language,
       phraseOptionsPt: [
@@ -773,13 +902,16 @@ function buildModernSpecs(date: string, country: Country): DailyChallengeSpecs {
         phraseOptions[2],
         phraseOptions[3],
       ],
-      phrasePromptPt: `Em qual idioma está a frase "${country.samplePhrase.text}"?`,
+      phrasePromptPt:
+        locale === 'en'
+          ? `In which language is the phrase "${country.samplePhrase.text}" written?`
+          : `Em qual idioma está a frase "${country.samplePhrase.text}"?`,
     },
     economia: economiaSpec,
     populacao: {
-      part1LabelPt: '1. População',
+      part1LabelPt: locale === 'en' ? '1. Population' : '1. População',
       part1: popPart1,
-      part2LabelPt: '2. Moeda',
+      part2LabelPt: locale === 'en' ? '2. Currency' : '2. Moeda',
       part2: popPart2,
     },
     cidades: cidadesSpec,
@@ -800,9 +932,20 @@ function calculateHistoricalSuccessorsAreaKm2(
 
 function buildHistoricalSpecs(
   date: string,
-  territory: HistoricalTerritory
+  rawTerritory: HistoricalTerritory,
+  locale: Locale = 'pt-BR'
 ): DailyChallengeSpecs {
-  const sameEra = HISTORICAL_TERRITORIES.filter((h) => h.era === territory.era);
+  const territory = getLocalizedHistoricalTerritory(rawTerritory, locale);
+  const localizedHistorical = HISTORICAL_TERRITORIES.map((h) =>
+    getLocalizedHistoricalTerritory(h, locale)
+  );
+  const localizedCountries = COUNTRIES.map((c) =>
+    getLocalizedCountry(c, locale)
+  );
+  const localizedCountryById = new Map(
+    localizedCountries.map((c) => [c.id, c])
+  );
+  const sameEra = localizedHistorical.filter((h) => h.era === territory.era);
 
   // 2. Países Sucessores Atuais
   const rngSucc = getDailyRoundRng(date, 'historical', 'vizinhos');
@@ -817,7 +960,7 @@ function buildHistoricalSpecs(
     [territory.capital],
     [
       ...sameEra.map((h) => h.capital),
-      ...HISTORICAL_TERRITORIES.map((h) => h.capital),
+      ...localizedHistorical.map((h) => h.capital),
     ],
     4,
     rngCapital
@@ -834,7 +977,7 @@ function buildHistoricalSpecs(
       h.id !== territory.id &&
       haversineDistanceKm(territory.centroid, h.centroid) >= 300
   );
-  const orientFallback = HISTORICAL_TERRITORIES.filter(
+  const orientFallback = localizedHistorical.filter(
     (h) =>
       h.id !== territory.id &&
       haversineDistanceKm(territory.centroid, h.centroid) >= 300
@@ -847,14 +990,18 @@ function buildHistoricalSpecs(
     territory.centroid,
     refTerritory.centroid
   );
-  const refArrow = getCardinalArrow(territory.centroid, refTerritory.centroid);
+  const rawArrow = getCardinalArrow(territory.centroid, refTerritory.centroid);
+  const refArrow: CardinalArrowInfo =
+    locale === 'en'
+      ? { ...rawArrow, labelPt: getCardinalLabel(rawArrow.direction, 'en') }
+      : rawArrow;
 
   // 5. Bandeira
   const rngFlag = getDailyRoundRng(date, 'historical', 'bandeira');
   const flagOptions = pickEntityOptions(
     territory,
     sameEra,
-    HISTORICAL_TERRITORIES,
+    localizedHistorical,
     rngFlag
   );
 
@@ -863,7 +1010,7 @@ function buildHistoricalSpecs(
   const landmarkOptions = pickEntityOptions(
     territory,
     sameEra,
-    HISTORICAL_TERRITORIES,
+    localizedHistorical,
     rngLandmark,
     (h) => h.landmark.namePt
   );
@@ -873,7 +1020,7 @@ function buildHistoricalSpecs(
   const emblemOptions = pickEntityOptions(
     territory,
     sameEra,
-    HISTORICAL_TERRITORIES,
+    localizedHistorical,
     rngEmblem
   );
 
@@ -891,9 +1038,9 @@ function buildHistoricalSpecs(
   const allOwnRivalNorms = new Set(
     territory.historicalRivals.map((r) => normalizeSearchText(r))
   );
-  const globalRivals = HISTORICAL_TERRITORIES.filter(
-    (h) => h.id !== territory.id
-  ).flatMap((h) => h.historicalRivals);
+  const globalRivals = localizedHistorical
+    .filter((h) => h.id !== territory.id)
+    .flatMap((h) => h.historicalRivals);
   const rivalOptions = pickDistinctStrings(
     targetRivals,
     globalRivals,
@@ -908,37 +1055,46 @@ function buildHistoricalSpecs(
     territory.governmentAndCurrency.governmentPt,
     [
       ...sameEra.map((h) => h.governmentAndCurrency.governmentPt),
-      ...HISTORICAL_TERRITORIES.map((h) => h.governmentAndCurrency.governmentPt),
+      ...localizedHistorical.map((h) => h.governmentAndCurrency.governmentPt),
     ],
-    `Qual era a forma de governo característica de ${territory.namePt}?`,
+    locale === 'en'
+      ? `What was the characteristic form of government of ${territory.namePt}?`
+      : `Qual era a forma de governo característica de ${territory.namePt}?`,
     rngGov
   );
 
   // 11. Período Histórico & Moeda
   const rngPeriod = getDailyRoundRng(date, 'historical', 'populacao');
-  const targetPeriodLabel = formatHistoricalPeriodPt(
+  const targetPeriodLabel = formatHistoricalPeriod(
     territory.startYear,
-    territory.endYear
+    territory.endYear,
+    locale
   );
   const periodPool = [
-    ...sameEra.map((h) => formatHistoricalPeriodPt(h.startYear, h.endYear)),
-    ...HISTORICAL_TERRITORIES.map((h) =>
-      formatHistoricalPeriodPt(h.startYear, h.endYear)
+    ...sameEra.map((h) =>
+      formatHistoricalPeriod(h.startYear, h.endYear, locale)
+    ),
+    ...localizedHistorical.map((h) =>
+      formatHistoricalPeriod(h.startYear, h.endYear, locale)
     ),
   ];
   const periodPart1 = buildFourTextChoiceQuestion(
     targetPeriodLabel,
     periodPool,
-    `Qual período histórico corresponde a ${territory.namePt}?`,
+    locale === 'en'
+      ? `Which historical period corresponds to ${territory.namePt}?`
+      : `Qual período histórico corresponde a ${territory.namePt}?`,
     rngPeriod
   );
   const currencyPart2 = buildFourTextChoiceQuestion(
     territory.governmentAndCurrency.currencyPt,
     [
       ...sameEra.map((h) => h.governmentAndCurrency.currencyPt),
-      ...HISTORICAL_TERRITORIES.map((h) => h.governmentAndCurrency.currencyPt),
+      ...localizedHistorical.map((h) => h.governmentAndCurrency.currencyPt),
     ],
-    `Qual moeda ou sistema monetário circulava em ${territory.namePt}?`,
+    locale === 'en'
+      ? `Which currency or monetary system circulated in ${territory.namePt}?`
+      : `Qual moeda ou sistema monetário circulava em ${territory.namePt}?`,
     rngPeriod
   );
 
@@ -946,23 +1102,26 @@ function buildHistoricalSpecs(
   const rngCities = getDailyRoundRng(date, 'historical', 'cidades');
   const successorSet = new Set(territory.successorCountryIds);
   const primarySuccessor =
-    COUNTRY_BY_ID.get(territory.successorCountryIds[0]) ?? COUNTRIES[0];
+    localizedCountryById.get(territory.successorCountryIds[0]) ??
+    localizedCountries[0];
   const targetCity = primarySuccessor.topCities[0];
   const excludedSuccessorCityNorms = new Set(
     territory.successorCountryIds.flatMap((iso) =>
-      (COUNTRY_BY_ID.get(iso)?.topCities ?? []).map((city) =>
+      (localizedCountryById.get(iso)?.topCities ?? []).map((city) =>
         normalizeSearchText(city)
       )
     )
   );
   excludedSuccessorCityNorms.delete(normalizeSearchText(targetCity));
-  const nonSuccessorCities = COUNTRIES.filter(
-    (c) => !successorSet.has(c.id)
-  ).map((c) => c.topCities[0]);
+  const nonSuccessorCities = localizedCountries
+    .filter((c) => !successorSet.has(c.id))
+    .map((c) => c.topCities[0]);
   const cidadesSpec = buildFourTextChoiceQuestion(
     targetCity,
     nonSuccessorCities,
-    `Qual destas grandes metrópoles atuais situa-se em um país sucessor de ${territory.namePt}?`,
+    locale === 'en'
+      ? `Which of these major modern metropolises is located in a successor country of ${territory.namePt}?`
+      : `Qual destas grandes metrópoles atuais situa-se em um país sucessor de ${territory.namePt}?`,
     rngCities,
     excludedSuccessorCityNorms
   );
@@ -970,15 +1129,17 @@ function buildHistoricalSpecs(
   // 13. Extensão Territorial Combinada dos Países Sucessores
   const rngSize = getDailyRoundRng(date, 'historical', 'tamanho');
   const targetMappedArea = calculateHistoricalSuccessorsAreaKm2(territory);
-  const historicalMappedAreas = HISTORICAL_TERRITORIES.map((h) =>
+  const historicalMappedAreas = localizedHistorical.map((h) =>
     calculateHistoricalSuccessorsAreaKm2(h)
   );
   const tamanhoSpec = pickSpacedNumericQuestion(
     targetMappedArea,
     historicalMappedAreas,
     1.85,
-    formatAreaKm2Pt,
-    `Qual é a extensão combinada aproximada dos países atuais sucessores mapeados de ${territory.namePt}?`,
+    (val) => formatAreaKm2Pt(val, locale),
+    locale === 'en'
+      ? `What is the approximate combined area of the mapped modern successor countries of ${territory.namePt}?`
+      : `Qual é a extensão combinada aproximada dos países atuais sucessores mapeados de ${territory.namePt}?`,
     rngSize
   );
 
@@ -994,9 +1155,13 @@ function buildHistoricalSpecs(
       optionCountryIds: [],
       maxAttempts: selectedSuccessors.length + 3,
       promptPt:
-        selectedSuccessors.length === 1
-          ? `Identifique o país atual sucessor de ${territory.namePt}:`
-          : `Identifique ${selectedSuccessors.length} países atuais cujos territórios integraram ${territory.namePt}:`,
+        locale === 'en'
+          ? selectedSuccessors.length === 1
+            ? `Identify the modern successor country of ${territory.namePt}:`
+            : `Identify ${selectedSuccessors.length} modern countries whose territories were part of ${territory.namePt}:`
+          : selectedSuccessors.length === 1
+            ? `Identifique o país atual sucessor de ${territory.namePt}:`
+            : `Identifique ${selectedSuccessors.length} países atuais cujos territórios integraram ${territory.namePt}:`,
     },
     capital: {
       capitalNamePt: territory.capital,
@@ -1017,13 +1182,19 @@ function buildHistoricalSpecs(
       expectedDirection: refArrow.direction,
       expectedArrow: refArrow,
       maxAttempts: 2,
-      promptPt: `Em qual direção cardeal ficava o centro de ${refTerritory.namePt} a partir de ${territory.namePt}?`,
+      promptPt:
+        locale === 'en'
+          ? `In which cardinal direction was the center of ${refTerritory.namePt} from ${territory.namePt}?`
+          : `Em qual direção cardeal ficava o centro de ${refTerritory.namePt} a partir de ${territory.namePt}?`,
     },
     bandeira: {
       optionEntityIds: flagOptions,
       correctEntityId: territory.id,
       maxAttempts: 2,
-      promptPt: `Qual destes estandartes ou bandeiras históricas representa ${territory.namePt}?`,
+      promptPt:
+        locale === 'en'
+          ? `Which of these historical standards or flags represents ${territory.namePt}?`
+          : `Qual destes estandartes ou bandeiras históricas representa ${territory.namePt}?`,
     },
     trivia: {
       layers: territory.trivia,
@@ -1032,13 +1203,19 @@ function buildHistoricalSpecs(
       optionEntityIds: landmarkOptions,
       correctEntityId: territory.id,
       maxAttempts: 2,
-      promptPt: `Qual destes marcos históricos está associado a ${territory.namePt}?`,
+      promptPt:
+        locale === 'en'
+          ? `Which of these historical landmarks is associated with ${territory.namePt}?`
+          : `Qual destes marcos históricos está associado a ${territory.namePt}?`,
     },
     emblema: {
       optionEntityIds: emblemOptions,
       correctEntityId: territory.id,
       maxAttempts: 2,
-      promptPt: `Qual destes brasões ou símbolos heráldicos representa ${territory.namePt}?`,
+      promptPt:
+        locale === 'en'
+          ? `Which of these coats of arms or heraldic symbols represents ${territory.namePt}?`
+          : `Qual destes brasões ou símbolos heráldicos representa ${territory.namePt}?`,
     },
     linguas: {
       variant: 'historical-rivals',
@@ -1046,15 +1223,19 @@ function buildHistoricalSpecs(
       optionsPt: rivalOptions,
       maxPrimaryMistakes: 2,
       primaryPromptPt:
-        targetRivals.length === 1
-          ? `Identifique o rival histórico de ${territory.namePt}:`
-          : `Selecione os ${targetRivals.length} rivais históricos diretos de ${territory.namePt}:`,
+        locale === 'en'
+          ? targetRivals.length === 1
+            ? `Identify the historical rival of ${territory.namePt}:`
+            : `Select the ${targetRivals.length} direct historical rivals of ${territory.namePt}:`
+          : targetRivals.length === 1
+            ? `Identifique o rival histórico de ${territory.namePt}:`
+            : `Selecione os ${targetRivals.length} rivais históricos diretos de ${territory.namePt}:`,
     },
     economia: economiaSpec,
     populacao: {
-      part1LabelPt: '1. Período Histórico',
+      part1LabelPt: locale === 'en' ? '1. Historical Period' : '1. Período Histórico',
       part1: periodPart1,
-      part2LabelPt: '2. Moeda',
+      part2LabelPt: locale === 'en' ? '2. Currency' : '2. Moeda',
       part2: currencyPart2,
     },
     cidades: cidadesSpec,
@@ -1118,6 +1299,7 @@ export interface CreateDailySessionOptions {
   isArchiveReplay?: boolean;
   startedAtIso?: string;
   targetOverride?: Country | HistoricalTerritory;
+  locale?: Locale;
 }
 
 export function createDailySession(
@@ -1131,13 +1313,14 @@ export function createDailySession(
     );
   }
 
+  const locale: Locale = options.locale ?? 'pt-BR';
   const nowIso = options.startedAtIso ?? new Date().toISOString();
   const target = options.targetOverride ?? getDailyTarget(date, mode);
 
   const specs =
     mode === 'modern'
-      ? buildModernSpecs(date, target as Country)
-      : buildHistoricalSpecs(date, target as HistoricalTerritory);
+      ? buildModernSpecs(date, target as Country, locale)
+      : buildHistoricalSpecs(date, target as HistoricalTerritory, locale);
 
   return {
     schemaVersion: 1,
@@ -1188,17 +1371,19 @@ function resolveEntityForMode(
 export function submitPrimaryEntityGuess(
   session: DailyGameSession,
   guessedEntityId: string,
-  nowIso: string = new Date().toISOString()
+  nowIso: string = new Date().toISOString(),
+  locale: Locale = 'pt-BR'
 ): RoundActionResult {
   const round = session.rounds.pais;
   if (round.status !== 'pending') {
     return rejectAction(session, 'A rodada principal já foi encerrada.');
   }
 
-  const guessed = resolveEntityForMode(session.mode, guessedEntityId);
-  if (!guessed) {
+  const rawGuessed = resolveEntityForMode(session.mode, guessedEntityId);
+  if (!rawGuessed) {
     return rejectAction(session, 'Território selecionado não encontrado.');
   }
+  const guessed = getLocalizedEntity(rawGuessed, session.mode, locale);
 
   if (round.guesses.some((g) => g.entityId === guessed.id)) {
     return rejectAction(
@@ -1217,7 +1402,11 @@ export function submitPrimaryEntityGuess(
   const proximityPercent = isCorrect
     ? 100
     : Math.min(99, calculateProximityPercent(rawDistanceKm));
-  const arrow = getCardinalArrow(guessed.centroid, targetCentroid);
+  const rawArrow = getCardinalArrow(guessed.centroid, targetCentroid);
+  const arrow: CardinalArrowInfo =
+    locale === 'en'
+      ? { ...rawArrow, labelPt: getCardinalLabel(rawArrow.direction, 'en') }
+      : rawArrow;
 
   const nextGuesses: PrimaryGuessEntry[] = [
     ...round.guesses,
@@ -2361,10 +2550,23 @@ export function syncDailySessionToStore(
   return { session: workingSession, recorded: true, record };
 }
 
-export function formatDailyShareTextPt(session: DailyGameSession): string {
+export function formatDailyShareText(
+  session: DailyGameSession,
+  locale: Locale = 'pt-BR'
+): string {
   const modeLabel =
-    session.mode === 'modern' ? 'Mundo Atual' : 'Modo Histórico';
-  const replayTag = session.isArchiveReplay ? ' [Arquivo]' : '';
+    locale === 'en'
+      ? session.mode === 'modern'
+        ? 'Modern World'
+        : 'Historical Mode'
+      : session.mode === 'modern'
+        ? 'Mundo Atual'
+        : 'Modo Histórico';
+  const replayTag = session.isArchiveReplay
+    ? locale === 'en'
+      ? ' [Archive]'
+      : ' [Arquivo]'
+    : '';
   const pais = session.rounds.pais;
   const attemptsLabel =
     pais.status === 'won'
@@ -2383,12 +2585,28 @@ export function formatDailyShareTextPt(session: DailyGameSession): string {
 
   const xp = calculateDailySessionXp(session);
 
+  if (locale === 'en') {
+    return [
+      `ChronoMundi — ${modeLabel} (${session.date})${replayTag}`,
+      `Territory: ${attemptsLabel}`,
+      `Bonus: ${emojiRow}`,
+      `+${formatNumber(xp, 'en')} XP`,
+    ].join('\n');
+  }
+
   return [
     `ChronoMundi — ${modeLabel} (${session.date})${replayTag}`,
     `Território: ${attemptsLabel}`,
     `Bônus: ${emojiRow}`,
-    `+${xp.toLocaleString('pt-BR')} XP`,
+    `+${formatNumber(xp, 'pt-BR')} XP`,
   ].join('\n');
+}
+
+export function formatDailyShareTextPt(
+  session: DailyGameSession,
+  locale: Locale = 'pt-BR'
+): string {
+  return formatDailyShareText(session, locale);
 }
 
 // ---------------- Persistência Isolada da Sessão Parcial em localStorage ----------------

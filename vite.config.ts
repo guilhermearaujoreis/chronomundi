@@ -42,6 +42,10 @@ export default defineConfig({
             return 'data-historical-geo';
           }
 
+          if (id.includes('/src/data/i18n/entities-en.json')) {
+            return 'data-entities-en';
+          }
+
           if (
             id.includes('/src/data/countries.json') ||
             id.includes('/src/data/historical.json') ||

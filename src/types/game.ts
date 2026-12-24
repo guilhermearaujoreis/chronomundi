@@ -1,3 +1,5 @@
+export type Locale = 'pt-BR' | 'en';
+
 export type Continent =
   | 'América do Norte'
   | 'América do Sul'
@@ -183,6 +185,7 @@ export interface GameStoreState {
   streak: StreakState;
   knowledgeById: Record<string, EntityKnowledge>;
   dailyRecords: Record<string, DailyModeRecords>; // Indexado por YYYY-MM-DD
+  locale?: Locale;
 }
 
 export interface ChronoMundiBackup {
