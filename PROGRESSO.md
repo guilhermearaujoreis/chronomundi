@@ -10,8 +10,8 @@ Registro oficial de arquitetura, entregas, auditoria de dados, cobertura de test
 | :--- | :--- | :--- |
 | **Fase 1** | Fundação de Dados (197 países + 50 entidades históricas), Geometria `d3-geo`, Ativos SVG/GeoJSON, Store/`localStorage`/Backup, Shell de Rotas, `/diagnostico` e Suíte Vitest | **Concluída (100%)** |
 | **Fase 2** | Motor Completo do Desafio Diário (2A: Semente Diária & Engine das 14 Rodadas; 2B: UI Completa do Desafio Diário em `/`; 2C: Arquivo & Estatísticas em `/arquivo`) | **Concluída (100%)** |
-| **Fase 3** | Modo Treino Jogável em `/treino` (Pares entre 11 Assuntos, Fila `needsReview`, Fichas de Estudo & Progresso na Store) | Pronta para iniciar |
-| **Fase 4** | Mapa de Conhecimento Interativo com Leaflet, Filtros por Dimensão/Era, Polimento Final de Acessibilidade e Performance | Planejada |
+| **Fase 3** | Modo Treino Jogável em `/treino` (3A: Motor de Pares, Fichas & Priorização `needsReview`; 3B: UI Completa de Configurador, Pares, Fichas & URL Params) | **Concluída (100%)** |
+| **Fase 4** | Mapa de Conhecimento Interativo em `/mapa` com Leaflet, Filtros por Dimensão/Era, Atalhos Pré-filtrados para `/treino`, Polimento Final de Acessibilidade e Performance | Pronta para iniciar |
 
 ---
 
@@ -139,16 +139,30 @@ A **Fase 2** foi concluída integralmente em três fatias (**2A + 2B + 2C**), ma
 
 ---
 
-## Gancho e Instruções para a Fase 3 — Modo Treino em `/treino`
+## Fase 3 — Modo Treino em `/treino` (Concluída)
 
-Na **Fase 3**, o foco é transformar `src/pages/PracticePage.tsx` no **Modo Treino** completo e jogável, mantendo intactos `dailySeed.ts`, `dailyRoundsEngine.ts`, `useGameStore.ts` e `schemaVersion: 1`.
+A **Fase 3** foi concluída integralmente em duas fatias (**3A + 3B**), mantendo 100% de compatibilidade com `schemaVersion: 1` (`chronoworldle:store:v1`) e sem alterar o motor ou sequências do Desafio Diário (`dailySeed.ts`, `dailyRoundsEngine.ts`).
 
-### O que implementar na Fase 3:
-1. **Seleção de Pares entre os 11 Assuntos & Filtros (`src/pages/PracticePage.tsx` e `src/components/practice/`):**
-   - Permitir combinar livremente pares de estímulo → resposta entre os 11 assuntos da base (ex.: `Silhueta → País/Território`, `Bandeira → País/Território`, `País/Território → Capital`, `Capital → País/Território`, `Emblema → País/Território`, `Marco → País/Território`, `Moeda/Língua → País/Território`, `Sucessores/Vizinhos`, etc.), com filtro por modo (**Mundo Atual** / **Modo Histórico**), continente/era e dificuldade.
-2. **Fila Prioritária de Revisão (`needsReview`):**
-   - Integrar diretamente com `knowledgeById` da store para priorizar entidades marcadas com `needsReview: true` e atualizar as dimensões correspondentes via `updateEntityKnowledge` e `addXp` (sem alterar `streak` diário).
-3. **Sessão de Treino & Fichas de Estudo:**
-   - Rodadas rápidas de treino com feedback imediato em PT-BR, placar da sessão e modo de consulta/fichas das entidades com silhueta, bandeira, emblema, marco e curiosidades.
-4. **Testes e Validação:**
-   - Adicionar testes de integração em `src/__tests__/` cobrindo geração de sessões de treino, fila `needsReview` e atualização da store, validando `npm run test` e `npm run build` ao final.
+### 1. Fatia 3A — Motor de Treino (`src/utils/practiceEngine.ts`)
+- **Configuração e Validação:** `validatePracticeSubjectPair`, `getAvailableSubjectsForMode` (11 assuntos no Mundo Atual; 7 assuntos comuns no Modo Histórico), `filterBasePracticeEntities` (continente/era e dificuldade) e `sortEntitiesForPersonalizedPractice` (priorização por `needsReview` e menor domínio nas dimensões).
+- **Prática por Pares:** `createPairsSession` (lotes determinísticos sem duplicatas ou chaves ambíguas), `submitPairSelection` (combo, multiplicador até `2.5x`, precisão e avanço de lote) e `buildPairsKnowledgeUpdates`.
+- **Fichas (Flashcards):** `createFlashcardSession` e `rateFlashcard` (`errei` `+2 XP`, `dificil` `+8 XP`, `bom` `+15 XP`), integrados a `recordPracticeOutcome` em `src/store/useGameStore.ts`.
+- **Testes:** `src/__tests__/practice-engine.test.ts` (7 testes).
+
+### 2. Fatia 3B — Interface Completa do Modo Treino (`/treino`)
+- **`src/pages/PracticePage.tsx` e `src/components/practice/`:**
+  - `PracticeConfigPanel.tsx`: Alternância **Mundo Atual** / **Modo Histórico**, filtros por Continente/Era e Dificuldade, seletores de **Assunto 1 ↔ Assunto 2** com bloqueio de pares inválidos/redundantes, toggle **Prática Personalizada** (com contador `needsReview`), toggle **Cronômetro**, seleção entre **Prática por Pares** e **Fichas (Flashcards)** e exibição prévia da contagem de entidades elegíveis.
+  - **Parâmetros de URL:** Suporte a `/treino?mode=modern|historical&region=...&difficulty=...&personalized=1&tab=pairs|flashcards&subject1=...&subject2=...` para integração direta com o Mapa de Conhecimento na Fase 4.
+  - `PairsPracticeView.tsx` & `PracticeSubjectCard.tsx`: Duas colunas interativas renderizando `SilhouetteSVG`, `FlagImage`, `EmblemImage` e textos com `tabular-nums`, destaque visual para seleção, acerto e erro temporário, placar em tempo real (combo, multiplicador, precisão, XP), avanço entre lotes e resumo final persistido via `recordPracticeOutcome`.
+  - `FlashcardsPracticeView.tsx`: Cartão interativo frente (Assunto 1) e verso revelável (Assunto 2 + contexto completo com bandeira, emblema, marco e moeda), progresso da fila, botões `Errei`, `Difícil`, `Bom` persistindo XP e domínio na store e resumo final.
+- **Testes:** `src/__tests__/practice-ui.test.tsx` (4 testes).
+
+---
+
+## Gancho e Instruções para a Fase 4 — Mapa de Conhecimento em `/mapa`
+
+Na **Fase 4**, o foco é evoluir `src/pages/KnowledgeMapPage.tsx` para o **Mapa de Conhecimento Interativo** completo em `/mapa`:
+1. **Mapa Interativo (Leaflet / SVG):** Visualização geográfica das 197 entidades atuais (e seleção por Era para as 50 entidades históricas) colorida pelo nível de domínio (`knowledgeById`) e destaque para itens `needsReview`.
+2. **Filtros por Dimensão, Continente/Era e Status:** Permitir inspecionar domínio por dimensão (`silhouette`, `flag`, `emblem`, `capital`, `neighborsOrSuccessors`, `facts`) e filtrar entidades com menor pontuação.
+3. **Integração Direta com `/treino`:** Botões de ação que abrem `/treino?mode=...&region=...&personalized=1&tab=pairs|flashcards` já pré-configurados com base nos filtros do mapa.
+4. **Polimento Final:** Auditoria de acessibilidade, responsividade e validação completa (`npm run test` e `npm run build`).
