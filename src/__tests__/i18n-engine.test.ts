@@ -245,6 +245,7 @@ describe('Fatia 5A: determinismo e localização no dailyRoundsEngine', () => {
     expect(shareEn).toContain('Bonus:');
     expect(shareEn).not.toContain('Mundo Atual');
     expect(shareEn).not.toContain('Território:');
+    expect(shareEn.endsWith('\nhttps://chronomundi.vercel.app')).toBe(true);
   });
 });
 

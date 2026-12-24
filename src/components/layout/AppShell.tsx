@@ -223,19 +223,21 @@ export const AppShell: React.FC = () => {
       <footer className="border-t border-[#2a3852]/70 bg-[#0f172a]/70 py-4 text-xs text-slate-400">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row">
           <p>{t('app.footer')}</p>
-          <NavLink
-            to="/diagnostico"
-            className={({ isActive }) =>
-              `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-medium transition-colors ${
-                isActive
-                  ? 'bg-[#2563eb]/20 text-blue-300'
-                  : 'text-slate-400 hover:bg-[#162032] hover:text-slate-200'
-              }`
-            }
-          >
-            <Activity className="h-3.5 w-3.5" />
-            <span>{t('nav.diagnostics')}</span>
-          </NavLink>
+          {import.meta.env.DEV && (
+            <NavLink
+              to="/diagnostico"
+              className={({ isActive }) =>
+                `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-medium transition-colors ${
+                  isActive
+                    ? 'bg-[#2563eb]/20 text-blue-300'
+                    : 'text-slate-400 hover:bg-[#162032] hover:text-slate-200'
+                }`
+              }
+            >
+              <Activity className="h-3.5 w-3.5" />
+              <span>{t('nav.diagnostics')}</span>
+            </NavLink>
+          )}
         </div>
       </footer>
 

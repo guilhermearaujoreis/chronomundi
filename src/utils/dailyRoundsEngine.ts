@@ -2550,6 +2550,8 @@ export function syncDailySessionToStore(
   return { session: workingSession, recorded: true, record };
 }
 
+const DAILY_SHARE_URL = 'https://chronomundi.vercel.app';
+
 export function formatDailyShareText(
   session: DailyGameSession,
   locale: Locale = 'pt-BR'
@@ -2585,21 +2587,26 @@ export function formatDailyShareText(
 
   const xp = calculateDailySessionXp(session);
 
-  if (locale === 'en') {
-    return [
-      `ChronoMundi — ${modeLabel} (${session.date})${replayTag}`,
-      `Territory: ${attemptsLabel}`,
-      `Bonus: ${emojiRow}`,
-      `+${formatNumber(xp, 'en')} XP`,
-    ].join('\n');
+  const lines =
+    locale === 'en'
+      ? [
+          `ChronoMundi — ${modeLabel} (${session.date})${replayTag}`,
+          `Territory: ${attemptsLabel}`,
+          `Bonus: ${emojiRow}`,
+          `+${formatNumber(xp, 'en')} XP`,
+        ]
+      : [
+          `ChronoMundi — ${modeLabel} (${session.date})${replayTag}`,
+          `Território: ${attemptsLabel}`,
+          `Bônus: ${emojiRow}`,
+          `+${formatNumber(xp, 'pt-BR')} XP`,
+        ];
+
+  if (!lines.includes(DAILY_SHARE_URL)) {
+    lines.push(DAILY_SHARE_URL);
   }
 
-  return [
-    `ChronoMundi — ${modeLabel} (${session.date})${replayTag}`,
-    `Território: ${attemptsLabel}`,
-    `Bônus: ${emojiRow}`,
-    `+${formatNumber(xp, 'pt-BR')} XP`,
-  ].join('\n');
+  return lines.join('\n');
 }
 
 export function formatDailyShareTextPt(

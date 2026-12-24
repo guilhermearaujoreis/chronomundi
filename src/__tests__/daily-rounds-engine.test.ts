@@ -306,6 +306,8 @@ describe('fluxo completo das 14 rodadas — Modo Moderno', () => {
     expect(share).toContain('Território: 2/6 🎯');
     expect(share).toContain('🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢');
     expect(share).toContain('XP');
+    expect(share.endsWith('\nhttps://chronomundi.vercel.app')).toBe(true);
+    expect(share.match(/https:\/\/chronomundi\.vercel\.app/g)).toHaveLength(1);
   });
 });
 
@@ -390,6 +392,7 @@ describe('fluxo completo das 14 rodadas — Modo Histórico', () => {
     const share = formatDailyShareTextPt(session);
     expect(share).toContain('Modo Histórico');
     expect(share).toContain('1/6 ⚡');
+    expect(share.endsWith('\nhttps://chronomundi.vercel.app')).toBe(true);
   });
 });
 

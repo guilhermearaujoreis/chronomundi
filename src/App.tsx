@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { Compass, Loader2 } from 'lucide-react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { AppShell } from './components/layout/AppShell';
@@ -29,11 +29,13 @@ const KnowledgeMapPage = lazy(() =>
   }))
 );
 
-const DiagnosticsPage = lazy(() =>
-  import('./pages/DiagnosticsPage').then((m) => ({
-    default: m.DiagnosticsPage,
-  }))
-);
+const DiagnosticsPage = import.meta.env.DEV
+  ? lazy(() =>
+      import('./pages/DiagnosticsPage').then((m) => ({
+        default: m.DiagnosticsPage,
+      }))
+    )
+  : null;
 
 const PageLoader: React.FC = () => {
   const { t } = useLocale();
@@ -82,7 +84,11 @@ const App: React.FC = () => (
           <Route path="arquivo" element={<ArchiveStatsPage />} />
           <Route path="treino" element={<PracticePage />} />
           <Route path="mapa" element={<KnowledgeMapPage />} />
-          <Route path="diagnostico" element={<DiagnosticsPage />} />
+          {import.meta.env.DEV && DiagnosticsPage ? (
+            <Route path="diagnostico" element={<DiagnosticsPage />} />
+          ) : (
+            <Route path="diagnostico" element={<Navigate to="/" replace />} />
+          )}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
