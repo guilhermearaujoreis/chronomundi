@@ -210,6 +210,26 @@ describe('atlas e silhuetas', () => {
     expect(inverted).toEqual([]);
   });
 
+  it('nenhum país moderno tem polígono degenerado (< 8 vértices no anel principal)', () => {
+    const degenerate: string[] = [];
+    for (const c of COUNTRIES) {
+      const f = getCountrySilhouetteFeature(c);
+      if (!f) {
+        degenerate.push(`${c.id}:missing`);
+        continue;
+      }
+      const rings =
+        f.geometry.type === 'Polygon'
+          ? [f.geometry.coordinates[0]]
+          : f.geometry.coordinates.map((p) => p[0]);
+      const maxRingVertices = Math.max(...rings.map((r) => r.length));
+      if (maxRingVertices < 8) {
+        degenerate.push(`${c.id}:${maxRingVertices}`);
+      }
+    }
+    expect(degenerate).toEqual([]);
+  });
+
   it('devolve null para IDs inexistentes', () => {
     expect(getCountrySilhouetteFeature('XXX')).toBeNull();
     expect(getHistoricalFeature('nao-existe')).toBeNull();

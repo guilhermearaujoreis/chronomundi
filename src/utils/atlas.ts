@@ -16,6 +16,7 @@ import type {
 import worldAtlas50m from 'world-atlas/countries-50m.json';
 
 import supplementalRaw from '../data/geo/supplemental-countries.json';
+import microstatesRaw from '../data/geo/microstates-geo.json';
 import historicalPolygonsRaw from '../data/geo/historical-polygons.json';
 import { COUNTRY_BY_ID, HISTORICAL_BY_ID } from '../data';
 import type {
@@ -30,17 +31,21 @@ export type GeoFeature = Feature<Polygon | MultiPolygon, Record<string, unknown>
 
 const supplementalCollection =
   supplementalRaw as unknown as FeatureCollection<Polygon | MultiPolygon>;
+const microstatesCollection =
+  microstatesRaw as unknown as FeatureCollection<Polygon | MultiPolygon>;
 const historicalPolygons =
   historicalPolygonsRaw as unknown as Record<string, GeoFeature>;
 
 let worldAtlasByIdCache: Map<string, GeoFeature> | null = null;
 let supplementalByIdCache: Map<string, GeoFeature> | null = null;
+let microstatesByIdCache: Map<string, GeoFeature> | null = null;
 
 function ensureCaches(): {
   worldById: Map<string, GeoFeature>;
   suppById: Map<string, GeoFeature>;
+  microById: Map<string, GeoFeature>;
 } {
-  if (!worldAtlasByIdCache || !supplementalByIdCache) {
+  if (!worldAtlasByIdCache || !supplementalByIdCache || !microstatesByIdCache) {
     const fc = topoFeature(
       worldAtlas50m,
       worldAtlas50m.objects.countries
@@ -70,11 +75,19 @@ function ensureCaches(): {
         supplementalByIdCache.set(String(f.id), f as GeoFeature);
       }
     }
+
+    microstatesByIdCache = new Map();
+    for (const f of microstatesCollection.features) {
+      if (f.id !== undefined && f.id !== null) {
+        microstatesByIdCache.set(String(f.id), f as GeoFeature);
+      }
+    }
   }
 
   return {
     worldById: worldAtlasByIdCache,
     suppById: supplementalByIdCache,
+    microById: microstatesByIdCache,
   };
 }
 
@@ -87,8 +100,9 @@ export function getCountryWorldAtlasFeature(
       : countryOrId;
   if (!country) return null;
 
-  const { worldById, suppById } = ensureCaches();
+  const { worldById, suppById, microById } = ensureCaches();
   return (
+    microById.get(country.numericId) ??
     worldById.get(country.numericId) ??
     suppById.get(country.numericId) ??
     null
