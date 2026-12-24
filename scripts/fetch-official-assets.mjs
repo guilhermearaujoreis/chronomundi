@@ -392,7 +392,7 @@ export const HISTORICAL_ASSETS = {
   },
   'republica-federal-da-america-central': {
     flagFile: 'File:Flag of Honduras (1839-1866).svg',
-    emblemFile: 'File:Phrygian cap.svg',
+    emblemFile: 'File:Bonnet phrygien.svg',
   },
   'califado-de-sokoto': {
     flagFile: 'File:Flag of the Sokoto Caliphate.svg',

@@ -20,6 +20,7 @@ const DARK_MONOCHROME_EMBLEM_SLUGS = [
   'imperio-ashanti',
   'imperio-marata',
   'sultanato-de-deli',
+  'reino-de-ayutthaya',
 ] as const;
 
 function isDarkMonochromeEmblem(src: string): boolean {
