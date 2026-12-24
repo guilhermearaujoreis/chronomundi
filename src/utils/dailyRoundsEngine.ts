@@ -2734,13 +2734,58 @@ export function saveDailySessionToStorage(session: DailyGameSession): void {
   }
 }
 
+export function localizeDailySession(
+  session: DailyGameSession,
+  locale: Locale = 'pt-BR'
+): DailyGameSession {
+  const target = resolveEntityForMode(session.mode, session.targetId);
+  if (!target) return session;
+
+  const localizedSpecs =
+    session.mode === 'modern'
+      ? buildModernSpecs(session.date, target as Country, locale)
+      : buildHistoricalSpecs(
+          session.date,
+          target as HistoricalTerritory,
+          locale
+        );
+
+  const localizedGuesses = session.rounds.pais.guesses.map((g) => {
+    const raw = resolveEntityForMode(session.mode, g.entityId);
+    const localizedName = raw
+      ? getLocalizedEntity(raw, session.mode, locale).namePt
+      : g.namePt;
+    return {
+      ...g,
+      namePt: localizedName,
+      arrow: {
+        ...g.arrow,
+        labelPt: getCardinalLabel(g.arrow.direction, locale),
+      },
+    };
+  });
+
+  return {
+    ...session,
+    specs: localizedSpecs,
+    rounds: {
+      ...session.rounds,
+      pais: {
+        ...session.rounds.pais,
+        guesses: localizedGuesses,
+      },
+    },
+  };
+}
+
 export function getOrCreateDailySession(
   date: string,
   mode: GameMode,
   options: Omit<CreateDailySessionOptions, 'targetOverride'> = {}
 ): DailyGameSession {
+  const locale: Locale = options.locale ?? 'pt-BR';
   const loaded = loadDailySessionFromStorage(date, mode);
-  if (loaded) return loaded;
+  if (loaded) return localizeDailySession(loaded, locale);
   const fresh = createDailySession(date, mode, options);
   saveDailySessionToStorage(fresh);
   return fresh;

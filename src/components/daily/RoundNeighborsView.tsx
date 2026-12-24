@@ -1,6 +1,12 @@
 import React, { useMemo } from 'react';
 import { CheckCircle2, Compass, XCircle } from 'lucide-react';
 import { COUNTRIES, COUNTRY_BY_ID } from '../../data';
+import {
+  getEntitySearchTerms,
+  getLocalizedCountry,
+} from '../../i18n/localizeEntity';
+import { getContinentLabel } from '../../i18n/messages';
+import { useLocale } from '../../i18n/useLocale';
 import type { GameMode } from '../../types/game';
 import type {
   NeighborsRoundSpec,
@@ -30,6 +36,7 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
   onGiveUp,
   onNextRound,
 }) => {
+  const { locale, t } = useLocale();
   const isFinished = state.status !== 'pending';
   const remainingAttempts = Math.max(0, spec.maxAttempts - state.attemptsUsed);
 
@@ -47,13 +54,16 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
       COUNTRIES.filter(
         (c) =>
           !guessedSet.has(c.id) && !(mode === 'modern' && c.id === targetId)
-      ).map((c) => ({
-        id: c.id,
-        namePt: c.namePt,
-        aliases: c.aliases,
-        subtitlePt: c.continent,
-      })),
-    [guessedSet, mode, targetId]
+      ).map((c) => {
+        const terms = getEntitySearchTerms(c, locale);
+        return {
+          id: c.id,
+          namePt: terms.name,
+          aliases: terms.aliases,
+          subtitlePt: getContinentLabel(c.continent, locale),
+        };
+      }),
+    [guessedSet, mode, targetId, locale]
   );
 
   const wrongGuesses = useMemo(
@@ -61,8 +71,9 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
       state.guessedCountryIds
         .filter((id) => !spec.targetCountryIds.includes(id))
         .map((id) => COUNTRY_BY_ID.get(id))
-        .filter((c): c is NonNullable<typeof c> => Boolean(c)),
-    [state.guessedCountryIds, spec.targetCountryIds]
+        .filter((c): c is NonNullable<typeof c> => Boolean(c))
+        .map((c) => getLocalizedCountry(c, locale)),
+    [state.guessedCountryIds, spec.targetCountryIds, locale]
   );
 
   // Sub-modo insular (país sem vizinhos terrestres/próximos)
@@ -72,20 +83,24 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2a3852] bg-[#0f172a] px-3 py-1 text-xs font-semibold text-[#f59e0b]">
             <Compass className="h-3.5 w-3.5" />
-            <span>Território Insular</span>
+            <span>{t('daily.neighbors.islandBadge')}</span>
           </span>
           <h2 className="mt-2 text-lg font-extrabold text-white sm:text-xl">
             {spec.promptPt}
           </h2>
           <p className="mt-1 text-xs tabular-nums text-slate-400">
-            Tentativas restantes: {remainingAttempts} de {spec.maxAttempts}
+            {t('daily.neighbors.attemptsRemaining', {
+              rem: remainingAttempts,
+              max: spec.maxAttempts,
+            })}
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {spec.optionCountryIds.map((countryId) => {
-            const country = COUNTRY_BY_ID.get(countryId);
-            if (!country) return null;
+            const rawCountry = COUNTRY_BY_ID.get(countryId);
+            if (!rawCountry) return null;
+            const country = getLocalizedCountry(rawCountry, locale);
             const isTarget = spec.targetCountryIds.includes(countryId);
             const wasGuessed = guessedSet.has(countryId);
 
@@ -119,7 +134,7 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
                     {country.namePt}
                   </p>
                   <p className="truncate text-xs text-slate-400">
-                    {country.continent}
+                    {country.continentLabel}
                   </p>
                 </div>
                 {wasGuessed && isTarget && (
@@ -144,7 +159,9 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
 
   // Modo padrão: múltiplos vizinhos (moderno) ou países sucessores (histórico)
   const slotPrefix =
-    spec.variant === 'historical-successors' ? 'Sucessor' : 'Vizinho';
+    spec.variant === 'historical-successors'
+      ? t('daily.neighbors.slotSuccessor')
+      : t('daily.neighbors.slotNeighbor');
   const unfoundTargets = isFinished
     ? spec.targetCountryIds.filter((id) => !foundSet.has(id))
     : [];
@@ -165,12 +182,16 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
         </h2>
         <div className="mt-2 flex items-center justify-center gap-4 text-xs font-semibold tabular-nums">
           <span className="text-[#84cc16]">
-            {state.foundCountryIds.length} / {spec.targetCountryIds.length}{' '}
-            encontrados
+            {t('daily.neighbors.foundCount', {
+              found: state.foundCountryIds.length,
+              total: spec.targetCountryIds.length,
+            })}
           </span>
           <span className="text-slate-400">•</span>
           <span className="text-slate-300">
-            Tentativas restantes: {remainingAttempts}
+            {t('daily.neighbors.attemptsRemainingShort', {
+              rem: remainingAttempts,
+            })}
           </span>
         </div>
       </div>
@@ -183,7 +204,7 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
             entityId={targetId}
             width={140}
             height={140}
-            ariaLabelPt="Silhueta do território alvo"
+            ariaLabelPt={t('daily.neighbors.silhouetteAria')}
             className="h-full w-full"
           />
         </div>
@@ -194,8 +215,8 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
           <AutocompleteInput
             items={autocompleteItems}
             clearOnSelect
-            placeholderPt="Digite o nome de um país..."
-            ariaLabelPt="Palpite de país vizinho ou sucessor"
+            placeholderPt={t('daily.neighbors.placeholder')}
+            ariaLabelPt={t('daily.neighbors.inputAria')}
             onSelect={(item) => onGuessCountry(item.id)}
           />
         </div>
@@ -204,8 +225,9 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
       {/* Grade de alvos */}
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {displaySlots.map(({ id, found }) => {
-          const country = COUNTRY_BY_ID.get(id);
-          if (!country) return null;
+          const rawCountry = COUNTRY_BY_ID.get(id);
+          if (!rawCountry) return null;
+          const country = getLocalizedCountry(rawCountry, locale);
           return (
             <div
               key={id}
@@ -227,7 +249,9 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
                   {country.namePt}
                 </p>
                 <p className="text-[11px] text-slate-300">
-                  {found ? 'Encontrado' : 'Não encontrado'}
+                  {found
+                    ? t('daily.neighbors.found')
+                    : t('daily.neighbors.notFound')}
                 </p>
               </div>
             </div>
@@ -251,7 +275,7 @@ export const RoundNeighborsView: React.FC<RoundNeighborsViewProps> = ({
       {wrongGuesses.length > 0 && (
         <div className="rounded-xl border border-[#2a3852] bg-[#0f172a]/70 p-3">
           <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-slate-400">
-            Palpites incorretos
+            {t('daily.neighbors.wrongGuesses')}
           </p>
           <div className="flex flex-wrap gap-1.5">
             {wrongGuesses.map((c) => (

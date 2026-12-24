@@ -8,10 +8,11 @@ import {
   Minus,
   X,
 } from 'lucide-react';
+import { useLocale } from '../../i18n/useLocale';
 import type { DailyRoundId, RoundStatus } from '../../types/game';
 import {
   DAILY_ROUND_ORDER,
-  getRoundLabelPt,
+  getRoundLabel,
   isRoundUnlocked,
   type DailyGameSession,
 } from '../../utils/dailyRoundsEngine';
@@ -51,17 +52,24 @@ function getRoundStatus(
 function StatusBadge({
   status,
   unlocked,
+  t,
 }: {
   status: RoundStatus | 'summary';
   unlocked: boolean;
+  t: ReturnType<typeof useLocale>['t'];
 }) {
   if (!unlocked) {
-    return <Lock className="h-3.5 w-3.5 text-slate-500" aria-label="Bloqueada" />;
+    return (
+      <Lock
+        className="h-3.5 w-3.5 text-slate-500"
+        aria-label={t('daily.roundStatus.locked')}
+      />
+    );
   }
   if (status === 'won') {
     return (
       <span
-        aria-label="Vencida"
+        aria-label={t('daily.roundStatus.won')}
         className="flex h-5 w-5 items-center justify-center rounded-full bg-[#22c55e]/20 text-[#84cc16]"
       >
         <Check className="h-3.5 w-3.5" />
@@ -71,7 +79,7 @@ function StatusBadge({
   if (status === 'lost') {
     return (
       <span
-        aria-label="Perdida"
+        aria-label={t('daily.roundStatus.lost')}
         className="flex h-5 w-5 items-center justify-center rounded-full bg-[#ef4444]/20 text-[#ef4444]"
       >
         <X className="h-3.5 w-3.5" />
@@ -81,7 +89,7 @@ function StatusBadge({
   if (status === 'skipped') {
     return (
       <span
-        aria-label="Pulada"
+        aria-label={t('daily.roundStatus.skipped')}
         className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-700/60 text-slate-400"
       >
         <Minus className="h-3 w-3" />
@@ -120,6 +128,7 @@ export const RoundNavigator: React.FC<RoundNavigatorProps> = ({
   onPrevRound,
   onNextRound,
 }) => {
+  const { locale, t } = useLocale();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -144,7 +153,11 @@ export const RoundNavigator: React.FC<RoundNavigatorProps> = ({
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
 
-  const currentLabel = getRoundLabelPt(session.currentRoundId, session.mode);
+  const currentLabel = getRoundLabel(
+    session.currentRoundId,
+    session.mode,
+    locale
+  );
   const currentStatus = getRoundStatus(session, session.currentRoundId);
 
   return (
@@ -155,7 +168,7 @@ export const RoundNavigator: React.FC<RoundNavigatorProps> = ({
           type="button"
           onClick={onPrevRound}
           disabled={!hasPrev}
-          aria-label="Rodada anterior"
+          aria-label={t('daily.prevRoundAria')}
           className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2a3852] bg-[#0f172a] text-slate-200 transition-colors hover:bg-[#1e293b] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -174,7 +187,7 @@ export const RoundNavigator: React.FC<RoundNavigatorProps> = ({
               <span className="truncate">{currentLabel}</span>
             </span>
             <span className="flex items-center gap-1.5 shrink-0">
-              <StatusBadge status={currentStatus} unlocked />
+              <StatusBadge status={currentStatus} unlocked t={t} />
               <ChevronDown
                 className={`h-4 w-4 text-slate-400 transition-transform ${
                   dropdownOpen ? 'rotate-180' : ''
@@ -186,7 +199,7 @@ export const RoundNavigator: React.FC<RoundNavigatorProps> = ({
           {dropdownOpen && (
             <ul
               role="listbox"
-              aria-label="Selecionar rodada"
+              aria-label={t('daily.selectRoundAria')}
               className="absolute left-0 right-0 z-40 mt-1.5 max-h-80 overflow-y-auto rounded-xl border border-[#2a3852] bg-[#162032] p-1.5 shadow-2xl"
             >
               {DAILY_ROUND_ORDER.map((id) => {
@@ -215,10 +228,10 @@ export const RoundNavigator: React.FC<RoundNavigatorProps> = ({
                       <span className="flex items-center gap-2 truncate">
                         <span aria-hidden="true">{ROUND_ICONS[id]}</span>
                         <span className="truncate">
-                          {getRoundLabelPt(id, session.mode)}
+                          {getRoundLabel(id, session.mode, locale)}
                         </span>
                       </span>
-                      <StatusBadge status={status} unlocked={unlocked} />
+                      <StatusBadge status={status} unlocked={unlocked} t={t} />
                     </button>
                   </li>
                 );
@@ -231,7 +244,7 @@ export const RoundNavigator: React.FC<RoundNavigatorProps> = ({
           type="button"
           onClick={onNextRound}
           disabled={!hasNext}
-          aria-label="Próxima rodada"
+          aria-label={t('daily.nextRoundAria')}
           className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2a3852] bg-[#0f172a] text-slate-200 transition-colors hover:bg-[#1e293b] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronRight className="h-5 w-5" />
@@ -240,20 +253,21 @@ export const RoundNavigator: React.FC<RoundNavigatorProps> = ({
 
       {/* Barra de progresso das 14 rodadas */}
       <div
-        aria-label="Progresso das 14 rodadas"
+        aria-label={t('daily.roundsProgressAria')}
         className="grid grid-cols-7 gap-1.5 sm:grid-cols-[repeat(14,minmax(0,1fr))]"
       >
         {DAILY_ROUND_ORDER.map((id, idx) => {
           const unlocked = isRoundUnlocked(session, id);
           const status = getRoundStatus(session, id);
           const isActive = id === session.currentRoundId;
+          const label = getRoundLabel(id, session.mode, locale);
           return (
             <button
               key={id}
               type="button"
               disabled={!unlocked}
-              title={getRoundLabelPt(id, session.mode)}
-              aria-label={getRoundLabelPt(id, session.mode)}
+              title={label}
+              aria-label={label}
               onClick={() => onSelectRound(id)}
               className={`flex h-7 items-center justify-center rounded-lg border text-[11px] font-bold tabular-nums transition-colors ${getPillColorClass(
                 isActive,

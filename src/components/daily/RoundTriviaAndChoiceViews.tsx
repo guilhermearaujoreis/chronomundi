@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Check, Languages, Lock, Swords, X } from 'lucide-react';
+import { useLocale } from '../../i18n/useLocale';
 import type { GameMode } from '../../types/game';
 import {
-  TRIVIA_LAYER_LABELS_PT,
+  getTriviaLayerLabel,
   TRIVIA_LAYER_ORDER,
   type DualQuestionRoundSpec,
   type DualQuestionRoundState,
@@ -35,6 +36,7 @@ export const RoundTriviaView: React.FC<RoundTriviaViewProps> = ({
   onGiveUp,
   onNextRound,
 }) => {
+  const { locale, t } = useLocale();
   const isFinished = state.status !== 'pending';
   const [reviewLayer, setReviewLayer] = useState<TriviaLayerKey | null>(null);
 
@@ -86,7 +88,7 @@ export const RoundTriviaView: React.FC<RoundTriviaViewProps> = ({
               }
               className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-extrabold uppercase tracking-wide transition-colors ${tabClass}`}
             >
-              <span>{TRIVIA_LAYER_LABELS_PT[key]}</span>
+              <span>{getTriviaLayerLabel(key, locale)}</span>
               {!unlocked && <Lock className="h-3 w-3" />}
               {res === true && <Check className="h-3.5 w-3.5" />}
               {res === false && <X className="h-3.5 w-3.5" />}
@@ -97,9 +99,9 @@ export const RoundTriviaView: React.FC<RoundTriviaViewProps> = ({
 
       <div className="text-center">
         <p className="text-xs font-semibold tabular-nums text-slate-400">
-          Acertos:{' '}
+          {t('daily.trivia.scoreLine')}{' '}
           <strong className="text-[#84cc16]">{state.correctCount} / 3</strong>{' '}
-          (mínimo 2 para vencer)
+          {t('daily.trivia.minToWin')}
         </p>
         <h2 className="mt-2 text-base font-extrabold text-white sm:text-lg">
           {question.questionPt}
@@ -158,7 +160,9 @@ export const RoundTriviaView: React.FC<RoundTriviaViewProps> = ({
               onClick={() => setReviewLayer(null)}
               className="rounded-xl bg-[#2563eb] px-4 py-2 text-xs font-bold text-white hover:bg-blue-500"
             >
-              Voltar para a pergunta atual ({TRIVIA_LAYER_LABELS_PT[activeLayerKey]})
+              {t('daily.trivia.backToCurrent', {
+                layer: getTriviaLayerLabel(activeLayerKey, locale),
+              })}
             </button>
           </div>
         )}
@@ -195,6 +199,7 @@ export const RoundLanguagesView: React.FC<RoundLanguagesViewProps> = ({
   onGiveUp,
   onNextRound,
 }) => {
+  const { t } = useLocale();
   const isFinished = state.status !== 'pending';
   const isModern = spec.variant === 'modern-languages';
   const targetNorms = new Set(spec.targetItems.map((t) => normalizeSearchText(t)));
@@ -215,7 +220,7 @@ export const RoundLanguagesView: React.FC<RoundLanguagesViewProps> = ({
                   : 'border-[#ef4444]/50 bg-[#ef4444]/15 text-[#ef4444]'
             }`}
           >
-            <span>1. Idiomas</span>
+            <span>{t('daily.languages.tabPrimary')}</span>
             {state.stage !== 'primary' &&
               (state.primaryWon ? (
                 <Check className="h-3.5 w-3.5" />
@@ -234,7 +239,7 @@ export const RoundLanguagesView: React.FC<RoundLanguagesViewProps> = ({
                   : 'border-[#2a3852] bg-[#0f172a] text-slate-500'
             }`}
           >
-            <span>2. Frase</span>
+            <span>{t('daily.languages.tabPhrase')}</span>
             {state.stage === 'primary' && !isFinished && (
               <Lock className="h-3.5 w-3.5" />
             )}
@@ -256,12 +261,17 @@ export const RoundLanguagesView: React.FC<RoundLanguagesViewProps> = ({
             </h2>
             <div className="mt-1.5 flex items-center justify-center gap-4 text-xs font-semibold tabular-nums">
               <span className="text-[#84cc16]">
-                Encontrados: {state.foundPrimaryItems.length} /{' '}
-                {spec.targetItems.length}
+                {t('daily.languages.foundCount', {
+                  found: state.foundPrimaryItems.length,
+                  total: spec.targetItems.length,
+                })}
               </span>
               <span className="text-slate-400">•</span>
               <span className="text-[#f59e0b]">
-                Erros: {state.primaryMistakes} / {spec.maxPrimaryMistakes}
+                {t('daily.languages.mistakesCount', {
+                  mistakes: state.primaryMistakes,
+                  max: spec.maxPrimaryMistakes,
+                })}
               </span>
             </div>
           </div>
@@ -273,7 +283,7 @@ export const RoundLanguagesView: React.FC<RoundLanguagesViewProps> = ({
                 entityId={targetId}
                 width={140}
                 height={140}
-                ariaLabelPt="Silhueta do território"
+                ariaLabelPt={t('daily.languages.silhouetteAria')}
                 className="h-full w-full opacity-90"
               />
               <span className="absolute rounded-full border border-[#2a3852] bg-[#162032]/90 p-2 text-[#84cc16]">
@@ -334,7 +344,9 @@ export const RoundLanguagesView: React.FC<RoundLanguagesViewProps> = ({
               &ldquo;{spec.samplePhrase.text}&rdquo;
             </p>
             <p className="mt-1.5 text-xs text-slate-400">
-              Tradução: &ldquo;{spec.samplePhrase.translationPt}&rdquo;
+              {t('daily.languages.translationPrefix', {
+                translation: spec.samplePhrase.translationPt,
+              })}
             </p>
           </div>
 
@@ -388,7 +400,7 @@ export const RoundLanguagesView: React.FC<RoundLanguagesViewProps> = ({
             {spec.primaryPromptPt}
           </h2>
           <p className="text-xs text-slate-300">
-            Respostas esperadas:{' '}
+            {t('daily.languages.expectedAnswers')}{' '}
             <strong className="text-[#84cc16]">
               {spec.targetItems.join(', ')}
             </strong>
@@ -422,6 +434,7 @@ export const RoundSingleChoiceView: React.FC<RoundSingleChoiceViewProps> = ({
   onGiveUp,
   onNextRound,
 }) => {
+  const { t } = useLocale();
   const isFinished = state.status !== 'pending';
 
   return (
@@ -431,7 +444,7 @@ export const RoundSingleChoiceView: React.FC<RoundSingleChoiceViewProps> = ({
           {spec.promptPt}
         </h2>
         <p className="mt-1 text-xs text-slate-400">
-          Escolha 1 alternativa correta.
+          {t('daily.choice.pickOne')}
         </p>
       </div>
 

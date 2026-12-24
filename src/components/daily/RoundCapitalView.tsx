@@ -1,6 +1,11 @@
 import React, { useMemo } from 'react';
 import { Check, Lock, MapPin, X } from 'lucide-react';
 import { COUNTRIES, HISTORICAL_TERRITORIES } from '../../data';
+import {
+  getLocalizedCountry,
+  getLocalizedHistoricalTerritory,
+} from '../../i18n/localizeEntity';
+import { useLocale } from '../../i18n/useLocale';
 import type { ClickablePoint, GameMode } from '../../types/game';
 import type {
   CapitalRoundSpec,
@@ -34,6 +39,7 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
   onGiveUp,
   onNextRound,
 }) => {
+  const { locale, t } = useLocale();
   const isFinished = state.status !== 'pending';
   const guessedNorms = useMemo(
     () => new Set(state.nameGuesses.map((g) => normalizeSearchText(g))),
@@ -54,17 +60,21 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
     };
 
     register(spec.capitalNamePt, targetNamePt);
-    for (const c of COUNTRIES) {
+    for (const rawC of COUNTRIES) {
+      const c = getLocalizedCountry(rawC, locale);
       register(c.capital, c.namePt);
     }
-    for (const h of HISTORICAL_TERRITORIES) {
+    for (const rawH of HISTORICAL_TERRITORIES) {
+      const h = getLocalizedHistoricalTerritory(rawH, locale);
       register(h.capital, h.namePt);
     }
 
     return Array.from(map.values())
       .filter((opt) => !guessedNorms.has(opt.id))
-      .sort((a, b) => a.namePt.localeCompare(b.namePt, 'pt-BR'));
-  }, [spec.capitalNamePt, targetNamePt, guessedNorms]);
+      .sort((a, b) =>
+        a.namePt.localeCompare(b.namePt, locale === 'en' ? 'en-US' : 'pt-BR')
+      );
+  }, [spec.capitalNamePt, targetNamePt, guessedNorms, locale]);
 
   const pointsWithState: ClickablePoint[] = useMemo(() => {
     return spec.clickablePoints.map((pt) => {
@@ -104,7 +114,7 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
                 : 'border-[#ef4444]/50 bg-[#ef4444]/15 text-[#ef4444]'
           }`}
         >
-          <span>1. Nome</span>
+          <span>{t('daily.capital.tabName')}</span>
           {state.stage !== 'name' &&
             (state.nameWon ? (
               <Check className="h-3.5 w-3.5" />
@@ -124,7 +134,7 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
                 : 'border-[#2a3852] bg-[#0f172a] text-slate-500'
           }`}
         >
-          <span>2. Localizar</span>
+          <span>{t('daily.capital.tabLocate')}</span>
           {state.stage === 'name' && !isFinished && (
             <Lock className="h-3.5 w-3.5" />
           )}
@@ -142,11 +152,13 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
         <div className="space-y-4">
           <div className="text-center">
             <h2 className="text-lg font-extrabold text-white sm:text-xl">
-              Qual é a capital de {targetNamePt}?
+              {t('daily.capital.namePrompt', { target: targetNamePt })}
             </h2>
             <p className="mt-1 text-xs tabular-nums text-slate-400">
-              Tentativas restantes: {remainingNameAttempts} de{' '}
-              {spec.maxNameAttempts}
+              {t('daily.neighbors.attemptsRemaining', {
+                rem: remainingNameAttempts,
+                max: spec.maxNameAttempts,
+              })}
             </p>
           </div>
 
@@ -157,7 +169,9 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
                 entityId={targetId}
                 width={180}
                 height={180}
-                ariaLabelPt={`Silhueta de ${targetNamePt}`}
+                ariaLabelPt={t('daily.capital.silhouetteAria', {
+                  target: targetNamePt,
+                })}
                 className="h-full w-full"
               />
             </div>
@@ -167,8 +181,8 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
             <AutocompleteInput
               items={capitalOptions}
               clearOnSelect
-              placeholderPt="Digite o nome da capital..."
-              ariaLabelPt="Palpite de capital"
+              placeholderPt={t('daily.capital.placeholder')}
+              ariaLabelPt={t('daily.capital.inputAria')}
               onSelect={(item) => onGuessName(item.namePt)}
             />
           </div>
@@ -188,8 +202,10 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
                 key={`cap-empty-${idx}`}
                 className="flex h-9 items-center justify-center rounded-xl border border-dashed border-[#2a3852] bg-[#0f172a]/50 text-xs font-semibold tabular-nums text-slate-500"
               >
-                Tentativa {state.nameGuesses.length + idx + 1} /{' '}
-                {spec.maxNameAttempts}
+                {t('daily.primary.attemptOf', {
+                  num: state.nameGuesses.length + idx + 1,
+                  max: spec.maxNameAttempts,
+                })}
               </div>
             ))}
           </div>
@@ -200,15 +216,22 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
           <div className="text-center">
             <h2 className="text-lg font-extrabold text-white sm:text-xl">
               {isFinished
-                ? `Localização da capital: ${spec.capitalNamePt}`
-                : `Onde fica ${spec.capitalNamePt} em ${targetNamePt}?`}
+                ? t('daily.capital.locateFinished', {
+                    capital: spec.capitalNamePt,
+                  })
+                : t('daily.capital.locatePrompt', {
+                    capital: spec.capitalNamePt,
+                    target: targetNamePt,
+                  })}
             </h2>
             {!isFinished && (
               <p className="mt-1 flex items-center justify-center gap-1.5 text-xs tabular-nums text-slate-400">
                 <MapPin className="h-3.5 w-3.5 text-[#2563eb]" />
                 <span>
-                  Clique no ponto exato no mapa • Tentativas restantes:{' '}
-                  {remainingLocateAttempts} de {spec.maxLocateAttempts}
+                  {t('daily.capital.locateHint', {
+                    rem: remainingLocateAttempts,
+                    max: spec.maxLocateAttempts,
+                  })}
                 </span>
               </p>
             )}
@@ -221,7 +244,9 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
                 entityId={targetId}
                 width={280}
                 height={280}
-                ariaLabelPt={`Mapa clicável para localizar ${spec.capitalNamePt}`}
+                ariaLabelPt={t('daily.capital.locateMapAria', {
+                  capital: spec.capitalNamePt,
+                })}
                 clickablePoints={pointsWithState}
                 onPointClick={
                   isFinished
@@ -246,8 +271,12 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
                     : 'border-[#ef4444]/50 bg-[#ef4444]/15 text-[#ef4444]'
                 }`}
               >
-                Nome ({spec.capitalNamePt}):{' '}
-                {state.nameWon ? 'Acertou' : 'Errou'}
+                {t('daily.capital.nameBadge', {
+                  capital: spec.capitalNamePt,
+                  result: state.nameWon
+                    ? t('daily.capital.hit')
+                    : t('daily.capital.miss'),
+                })}
               </span>
               <span
                 className={`rounded-full border px-3 py-1 ${
@@ -256,7 +285,11 @@ export const RoundCapitalView: React.FC<RoundCapitalViewProps> = ({
                     : 'border-[#ef4444]/50 bg-[#ef4444]/15 text-[#ef4444]'
                 }`}
               >
-                Localização: {state.locateWon ? 'Acertou' : 'Errou'}
+                {t('daily.capital.locateBadge', {
+                  result: state.locateWon
+                    ? t('daily.capital.hit')
+                    : t('daily.capital.miss'),
+                })}
               </span>
             </div>
           )}

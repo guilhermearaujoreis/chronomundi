@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocale } from '../../i18n/useLocale';
 import type { GameMode } from '../../types/game';
 import type { SubjectDisplayValue } from '../../utils/practiceEngine';
 import { EmblemImage } from '../visuals/EmblemImage';
@@ -20,6 +21,7 @@ export const PracticeSubjectCard: React.FC<PracticeSubjectCardProps> = ({
   fallbackColors,
   size = 'md',
 }) => {
+  const { t } = useLocale();
   if (display.kind === 'silhouette') {
     const dim = size === 'lg' ? 160 : size === 'sm' ? 88 : 112;
     return (
@@ -31,7 +33,7 @@ export const PracticeSubjectCard: React.FC<PracticeSubjectCardProps> = ({
           height={dim}
           padding={10}
           className={size === 'lg' ? 'h-40 w-40' : size === 'sm' ? 'h-20 w-20' : 'h-24 w-24 sm:h-28 sm:w-28'}
-          ariaLabelPt={`Silhueta para identificar`}
+          ariaLabelPt={t('practice.card.silhouetteAria')}
         />
       </div>
     );

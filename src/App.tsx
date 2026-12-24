@@ -3,6 +3,7 @@ import { Link, Route, Routes } from 'react-router-dom';
 import { Compass, Loader2 } from 'lucide-react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { AppShell } from './components/layout/AppShell';
+import { useLocale } from './i18n/useLocale';
 
 const DailyChallengePage = lazy(() =>
   import('./pages/DailyChallengePage').then((m) => ({
@@ -34,33 +35,43 @@ const DiagnosticsPage = lazy(() =>
   }))
 );
 
-const PageLoader: React.FC = () => (
-  <div
-    role="status"
-    aria-live="polite"
-    className="mx-auto flex min-h-[45vh] max-w-md flex-col items-center justify-center gap-3 rounded-2xl border border-[#2a3852] bg-[#162032]/70 p-8 text-center"
-  >
-    <Loader2 className="h-7 w-7 animate-spin text-[#2563eb]" />
-    <p className="text-sm font-medium text-slate-300">Carregando página...</p>
-  </div>
-);
-
-const NotFoundPage: React.FC = () => (
-  <div className="mx-auto max-w-md rounded-2xl border border-[#2a3852] bg-[#162032] p-8 text-center shadow-xl">
-    <p className="tabular-nums text-4xl font-extrabold text-[#f59e0b]">404</p>
-    <h1 className="mt-2 text-lg font-bold text-white">Página não encontrada</h1>
-    <p className="mt-1.5 text-sm text-slate-300">
-      O endereço acessado não existe no ChronoMundi.
-    </p>
-    <Link
-      to="/"
-      className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1e3a8a]"
+const PageLoader: React.FC = () => {
+  const { t } = useLocale();
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="mx-auto flex min-h-[45vh] max-w-md flex-col items-center justify-center gap-3 rounded-2xl border border-[#2a3852] bg-[#162032]/70 p-8 text-center"
     >
-      <Compass className="h-4 w-4" />
-      Voltar ao Desafio Diário
-    </Link>
-  </div>
-);
+      <Loader2 className="h-7 w-7 animate-spin text-[#2563eb]" />
+      <p className="text-sm font-medium text-slate-300">
+        {t('common.loadingPage')}
+      </p>
+    </div>
+  );
+};
+
+const NotFoundPage: React.FC = () => {
+  const { t } = useLocale();
+  return (
+    <div className="mx-auto max-w-md rounded-2xl border border-[#2a3852] bg-[#162032] p-8 text-center shadow-xl">
+      <p className="tabular-nums text-4xl font-extrabold text-[#f59e0b]">404</p>
+      <h1 className="mt-2 text-lg font-bold text-white">
+        {t('notFound.title')}
+      </h1>
+      <p className="mt-1.5 text-sm text-slate-300">
+        {t('notFound.description')}
+      </p>
+      <Link
+        to="/"
+        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1e3a8a]"
+      >
+        <Compass className="h-4 w-4" />
+        {t('notFound.backHome')}
+      </Link>
+    </div>
+  );
+};
 
 const App: React.FC = () => (
   <ErrorBoundary>

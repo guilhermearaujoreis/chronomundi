@@ -6,7 +6,8 @@ import {
   Lock,
   Sparkles,
 } from 'lucide-react';
-import type { DailyModeRecords, GameMode } from '../../types/game';
+import { useLocale } from '../../i18n/useLocale';
+import type { DailyModeRecords, GameMode, Locale } from '../../types/game';
 import { getLocalDateKey } from '../../utils/dailySeed';
 
 interface ArchiveCalendarProps {
@@ -18,10 +19,15 @@ interface ArchiveCalendarProps {
 }
 
 const WEEKDAYS_PT = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const WEEKDAYS_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-function formatMonthTitlePt(year: number, monthIndexZero: number): string {
+function formatMonthTitle(
+  year: number,
+  monthIndexZero: number,
+  locale: Locale
+): string {
   const dt = new Date(Date.UTC(year, monthIndexZero, 1));
-  const raw = new Intl.DateTimeFormat('pt-BR', {
+  const raw = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'pt-BR', {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
@@ -43,6 +49,8 @@ export const ArchiveCalendar: React.FC<ArchiveCalendarProps> = ({
   showModeToggle = false,
   onSelectDate,
 }) => {
+  const { locale, t } = useLocale();
+  const weekdays = locale === 'en' ? WEEKDAYS_EN : WEEKDAYS_PT;
   const todayKey = useMemo(() => getLocalDateKey(), []);
   const [todayYear, todayMonth] = useMemo(() => {
     const [y, m] = todayKey.split('-').map(Number);
@@ -118,19 +126,21 @@ export const ArchiveCalendar: React.FC<ArchiveCalendarProps> = ({
 
   return (
     <section
-      aria-label="Calendário do Arquivo"
+      aria-label={t('archive.cal.aria')}
       className="rounded-2xl border border-[#2a3852] bg-[#162032] p-6 shadow-xl"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-white">
             <CalendarDays className="h-5 w-5 text-[#2563eb]" />
-            <span>Arquivo Mensal</span>
+            <span>{t('archive.cal.title')}</span>
           </h2>
           <p className="mt-0.5 text-xs text-slate-400">
-            Clique em qualquer data passada ou de hoje para jogar ou rever o desafio no modo{' '}
+            {t('archive.cal.subtitlePrefix')}{' '}
             <strong className="text-slate-200">
-              {calendarMode === 'modern' ? 'Mundo Atual' : 'Modo Histórico'}
+              {calendarMode === 'modern'
+                ? t('mode.modern')
+                : t('mode.historical')}
             </strong>
             .
           </p>
@@ -139,7 +149,7 @@ export const ArchiveCalendar: React.FC<ArchiveCalendarProps> = ({
         {showModeToggle && onChangeCalendarMode && (
           <div
             role="group"
-            aria-label="Modo do calendário"
+            aria-label={t('archive.cal.modeAria')}
             className="inline-flex rounded-xl border border-[#2a3852] bg-[#0f172a] p-1"
           >
             <button
@@ -151,7 +161,7 @@ export const ArchiveCalendar: React.FC<ArchiveCalendarProps> = ({
                   : 'text-slate-300 hover:bg-[#1e293b]'
               }`}
             >
-              Mundo Atual
+              {t('mode.modern')}
             </button>
             <button
               type="button"
@@ -162,7 +172,7 @@ export const ArchiveCalendar: React.FC<ArchiveCalendarProps> = ({
                   : 'text-slate-300 hover:bg-[#1e293b]'
               }`}
             >
-              Histórico
+              {t('archive.cal.histShort')}
             </button>
           </div>
         )}
@@ -173,21 +183,27 @@ export const ArchiveCalendar: React.FC<ArchiveCalendarProps> = ({
         <button
           type="button"
           onClick={handlePrevMonth}
-          aria-label="Mês anterior"
+          aria-label={t('archive.cal.prevMonthAria')}
           className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-[#1e293b] hover:text-white"
         >
           <ChevronLeft className="h-4 w-4" />
-          <span className="hidden sm:inline">Anterior</span>
+          <span className="hidden sm:inline">{t('archive.cal.prev')}</span>
         </button>
 
         <div className="text-center">
           <p className="text-sm font-extrabold text-white sm:text-base">
-            {formatMonthTitlePt(viewYear, viewMonth)}
+            {formatMonthTitle(viewYear, viewMonth, locale)}
           </p>
           <p className="tabular-nums text-[11px] text-slate-400">
-            {monthSummary.played} {monthSummary.played === 1 ? 'jogado' : 'jogados'} ·{' '}
-            {monthSummary.won} {monthSummary.won === 1 ? 'vitória' : 'vitórias'} ·{' '}
-            {monthSummary.strikes} de 1ª
+            {monthSummary.played}{' '}
+            {monthSummary.played === 1
+              ? t('archive.cal.playedSingular')
+              : t('archive.cal.playedPlural')}{' '}
+            · {monthSummary.won}{' '}
+            {monthSummary.won === 1
+              ? t('archive.cal.victorySingular')
+              : t('archive.cal.victoryPlural')}{' '}
+            · {monthSummary.strikes} {t('archive.cal.strikesOf1')}
           </p>
         </div>
 
@@ -195,17 +211,17 @@ export const ArchiveCalendar: React.FC<ArchiveCalendarProps> = ({
           type="button"
           onClick={handleNextMonth}
           disabled={isCurrentOrFutureMonth}
-          aria-label="Próximo mês"
+          aria-label={t('archive.cal.nextMonthAria')}
           className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-[#1e293b] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
         >
-          <span className="hidden sm:inline">Próximo</span>
+          <span className="hidden sm:inline">{t('archive.cal.next')}</span>
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
 
       {/* Dias da semana */}
       <div className="mt-4 grid grid-cols-7 gap-1.5 text-center sm:gap-2">
-        {WEEKDAYS_PT.map((dayName) => (
+        {weekdays.map((dayName) => (
           <div
             key={dayName}
             className="py-1 text-[11px] font-bold uppercase tracking-wide text-slate-400"
@@ -224,24 +240,26 @@ export const ArchiveCalendar: React.FC<ArchiveCalendarProps> = ({
           const isToday = dateKey === todayKey;
           const record = dailyRecords[dateKey]?.[calendarMode];
 
-          let statusLabel = 'Não jogado';
+          let statusLabel = t('archive.cal.statusNotPlayed');
           let cellStyle =
             'border-[#2a3852] bg-[#0f172a] text-slate-300 hover:border-[#2563eb] hover:bg-[#1e293b] hover:text-white';
 
           if (isFuture) {
-            statusLabel = 'Data futura bloqueada';
+            statusLabel = t('archive.cal.statusFuture');
             cellStyle =
               'border-[#1e293b] bg-[#0b1120]/60 text-slate-600 cursor-not-allowed';
           } else if (record?.firstTryStrike) {
-            statusLabel = 'Acerto de 1ª tentativa';
+            statusLabel = t('archive.cal.statusFirstTry');
             cellStyle =
               'border-[#f59e0b]/70 bg-[#f59e0b]/20 text-[#fbbf24] hover:bg-[#f59e0b]/30';
           } else if (record?.won) {
-            statusLabel = `Concluído em ${String(record.guessesCount)} tentativas`;
+            statusLabel = t('archive.cal.statusWon', {
+              count: String(record.guessesCount),
+            });
             cellStyle =
               'border-[#22c55e]/60 bg-[#22c55e]/20 text-[#84cc16] hover:bg-[#22c55e]/30';
           } else if (record && !record.won) {
-            statusLabel = 'Não acertou na Rodada 1';
+            statusLabel = t('archive.cal.statusLost');
             cellStyle =
               'border-[#ef4444]/60 bg-[#ef4444]/15 text-[#fca5a5] hover:bg-[#ef4444]/25';
           }
@@ -257,7 +275,10 @@ export const ArchiveCalendar: React.FC<ArchiveCalendarProps> = ({
                 }
               }}
               title={`${dateKey} — ${statusLabel}`}
-              aria-label={`Desafio de ${dateKey}: ${statusLabel}`}
+              aria-label={t('archive.cal.dayAria', {
+                date: dateKey,
+                status: statusLabel,
+              })}
               className={`relative flex h-11 flex-col items-center justify-center rounded-xl border text-xs font-bold transition-colors sm:h-12 ${cellStyle} ${
                 isToday ? 'ring-2 ring-[#2563eb] ring-offset-1 ring-offset-[#162032]' : ''
               }`}
@@ -279,27 +300,27 @@ export const ArchiveCalendar: React.FC<ArchiveCalendarProps> = ({
         })}
       </div>
 
-      {/* Legenda em PT-BR */}
+      {/* Legenda */}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-[#2a3852] pt-4 text-[11px] text-slate-300">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded border border-[#f59e0b]/70 bg-[#f59e0b]/25" />
-          Acerto de 1ª
+          {t('archive.cal.legendFirstTry')}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded border border-[#22c55e]/60 bg-[#22c55e]/25" />
-          Concluído
+          {t('archive.cal.legendCompleted')}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded border border-[#ef4444]/60 bg-[#ef4444]/20" />
-          Derrota
+          {t('archive.cal.legendLost')}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded border border-[#2a3852] bg-[#0f172a]" />
-          Não jogado
+          {t('archive.cal.legendNotPlayed')}
         </span>
         <span className="inline-flex items-center gap-1.5 text-slate-400">
           <Lock className="h-3 w-3" />
-          Data futura bloqueada
+          {t('archive.cal.legendFuture')}
         </span>
       </div>
     </section>

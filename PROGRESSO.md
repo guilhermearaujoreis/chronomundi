@@ -13,6 +13,7 @@ Registro oficial de arquitetura, entregas, auditoria de dados, cobertura de test
 | **Fase 3** | Modo Treino Jogável em `/treino` (3A: Motor de Pares, Fichas & Priorização `needsReview`; 3B: UI Completa de Configurador, Pares, Fichas & URL Params) | **Concluída (100%)** |
 | **Fase 4** | Mapa de Conhecimento Interativo em `/mapa` (4A: Motor de Classificação, Agregações & Deep-Links; 4B: Mapa SVG Choropleth `d3-geo`, Busca/Filtros, Inspeção das 6 Dimensões & Cards de Progresso) | **Concluída (100%)** |
 | **Polimento Técnico** | Code Splitting (`React.lazy` + `manualChunks`), `ErrorBoundary`, Higiene HTML/Acessibilidade/Mobile 360px+ | **Concluída (100%)** |
+| **Fase 5** | Modo Bilíngue `pt-BR` ↔ `en` (5A: Store, `src/i18n/`, `entities-en.json` para 247 entidades e engines; 5B: Seletor `PT \| EN` no cabeçalho, tradução integral das páginas/modais e testes de UI) | **Concluída (100%)** |
 
 ---
 
@@ -206,3 +207,26 @@ Passada de otimização e resiliência concluída antes do início do suporte bi
 - `npm run test`: **12 suítes aprovadas, 144/144 testes passando**.
 - `npm run build`: **`tsc -b && vite build` concluído sem erros**.
 - **Próximo passo:** Implementação do suporte bilíngue (**PT-BR / EN**), partindo desta base modularizada e otimizada.
+
+---
+
+## Fase 5 — ChronoMundi Bilíngue (`pt-BR` ↔ `en`) (Concluída)
+
+A **Fase 5** foi concluída integralmente em duas fatias (**5A + 5B**), adicionando suporte completo a **Inglês (`en`)** ao lado do padrão **Português do Brasil (`pt-BR`)**, mantendo `dailySeed.ts`, assets em `public/`, polígonos GeoJSON e retrocompatibilidade de `schemaVersion: 1` (`chronomundi:store:v1`) 100% preservados.
+
+### 1. Fatia 5A — Infraestrutura i18n, Dataset EN e Motores
+- **`src/store/useGameStore.ts` e `src/types/game.ts`:** Campo opcional `locale?: Locale` (`'pt-BR' | 'en'`), fallback padrão `'pt-BR'`, ação `setLocale` e validação retrocompatível de backups `schemaVersion: 1`.
+- **`src/i18n/` (`types.ts`, `messages.ts`, `localizeEntity.ts`, `useLocale.ts`):** Dicionário tipado `pt-BR` e `en`, formatação numérica/histórica (`a.C.`/`d.C.` ↔ `BC`/`AD`), rótulos de continentes, eras e dimensões, localização de entidades e termos de busca bilíngues (`getEntitySearchTerms`).
+- **`src/data/i18n/entities-en.json`:** Dataset dedicado (em chunk separado `data-entities-en` no `vite.config.ts`) cobrindo **197 países** e **50 territórios históricos** sem resíduos em português.
+- **Motores (`dailyRoundsEngine.ts`, `practiceEngine.ts`, `knowledgeMapEngine.ts`):** Suporte ao parâmetro `locale` preservando determinismo idêntico de alvos, gabaritos e ordem das alternativas entre `pt-BR` e `en`, além de `localizeDailySession` para troca de idioma em tempo real sem perder a sessão.
+- **Testes:** `src/__tests__/i18n-engine.test.ts` (9 testes).
+
+### 2. Fatia 5B — Seletor de Idioma e Interface Completa
+- **`src/components/layout/AppShell.tsx`:** Toggle compacto e acessível `PT | EN` no cabeçalho (protegido para layout mobile 360px+ sem truncar `CHRONOMUNDI` e sem overflow horizontal) com sincronização automática de `document.documentElement.lang` e `document.title`.
+- **Páginas e Componentes Conectados ao `useLocale()`:**
+  - Layout e comuns: `AppShell.tsx`, `BackupModal.tsx`, `ErrorBoundary.tsx`, `App.tsx`, `AutocompleteInput.tsx`.
+  - Desafio Diário (`/`): `DailyChallengePage.tsx` e `src/components/daily/*`.
+  - Modo Treino (`/treino`): `PracticePage.tsx` e `src/components/practice/*`.
+  - Mapa de Conhecimento (`/mapa`): `KnowledgeMapPage.tsx` e `src/components/knowledge-map/*`.
+  - Arquivo & Estatísticas (`/arquivo`): `ArchiveStatsPage.tsx` e `src/components/archive/*`.
+- **Testes:** `src/__tests__/i18n-ui.test.tsx` (5 testes de integração cobrindo alternância `PT ↔ EN`, preservação da sessão diária, busca em inglês e renderização das rotas principais).

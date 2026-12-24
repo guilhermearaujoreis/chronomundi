@@ -1,6 +1,8 @@
 import React from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { COUNTRY_BY_ID, HISTORICAL_BY_ID } from '../../data';
+import { getLocalizedEntity } from '../../i18n/localizeEntity';
+import { useLocale } from '../../i18n/useLocale';
 import type { GameMode } from '../../types/game';
 import type {
   VisualEntityQuizSpec,
@@ -32,6 +34,7 @@ export const RoundVisualQuizView: React.FC<RoundVisualQuizViewProps> = ({
   onGiveUp,
   onNextRound,
 }) => {
+  const { locale, t } = useLocale();
   const isFinished = state.status !== 'pending';
   const remainingAttempts = Math.max(
     0,
@@ -45,17 +48,21 @@ export const RoundVisualQuizView: React.FC<RoundVisualQuizViewProps> = ({
           {spec.promptPt}
         </h2>
         <p className="mt-1 text-xs tabular-nums text-slate-400">
-          Tentativas restantes: {remainingAttempts} de {spec.maxAttempts}
+          {t('daily.neighbors.attemptsRemaining', {
+            rem: remainingAttempts,
+            max: spec.maxAttempts,
+          })}
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {spec.optionEntityIds.map((entityId) => {
-          const entity =
+          const rawEntity =
             mode === 'modern'
               ? COUNTRY_BY_ID.get(entityId)
               : HISTORICAL_BY_ID.get(entityId);
-          if (!entity) return null;
+          if (!rawEntity) return null;
+          const entity = getLocalizedEntity(rawEntity, mode, locale);
 
           const wasGuessed = state.guessedEntityIds.includes(entityId);
           const isCorrect = entityId === spec.correctEntityId;
@@ -86,7 +93,7 @@ export const RoundVisualQuizView: React.FC<RoundVisualQuizViewProps> = ({
                   ? entity.namePt
                   : kind === 'marco'
                     ? entity.landmark.namePt
-                    : `Opção ${kind}`
+                    : t('daily.visual.optionAria', { kind })
               }
               onClick={() => onSelectEntity(entityId)}
               className={`group relative flex flex-col overflow-hidden rounded-2xl border p-2.5 text-left transition-all disabled:cursor-default ${borderClass}`}
@@ -94,7 +101,7 @@ export const RoundVisualQuizView: React.FC<RoundVisualQuizViewProps> = ({
               {kind === 'bandeira' && (
                 <FlagImage
                   src={flagSrc}
-                  altPt={revealName ? entity.namePt : 'Bandeira misteriosa'}
+                  altPt={revealName ? entity.namePt : t('daily.visual.mysteryFlag')}
                   fallbackColors={entity.fallbackColors}
                   initials={'iso2' in entity ? entity.iso2 : undefined}
                   className="h-32 w-full sm:h-36"
@@ -104,7 +111,7 @@ export const RoundVisualQuizView: React.FC<RoundVisualQuizViewProps> = ({
               {kind === 'emblema' && (
                 <EmblemImage
                   src={emblemSrc}
-                  altPt={revealName ? entity.namePt : 'Emblema misterioso'}
+                  altPt={revealName ? entity.namePt : t('daily.visual.mysteryEmblem')}
                   descriptionPt={
                     revealName ? entity.emblemDescription : undefined
                   }

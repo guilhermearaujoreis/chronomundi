@@ -9,6 +9,9 @@ import {
   X,
 } from 'lucide-react';
 import { COUNTRY_BY_ID, HISTORICAL_BY_ID } from '../../data';
+import { getLocalizedEntity } from '../../i18n/localizeEntity';
+import { getRegionOrEraLabel } from '../../i18n/messages';
+import { useLocale } from '../../i18n/useLocale';
 import {
   buildPracticeDeepLink,
   getDimensionLabelPt,
@@ -27,21 +30,22 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
   inspection,
   onClose,
 }) => {
+  const { locale, t } = useLocale();
+
   if (!inspection) {
     return (
       <aside
-        aria-label="Painel de inspeção do território"
+        aria-label={t('map.inspect.emptyAria')}
         className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#2a3852] bg-[#162032]/70 p-6 text-center"
       >
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#7c3aed]/15 text-[#a78bfa]">
           <MapPin className="h-6 w-6" />
         </div>
         <h3 className="mt-3 text-sm font-bold text-white">
-          Selecione um território
+          {t('map.inspect.emptyTitle')}
         </h3>
         <p className="mt-1 max-w-xs text-xs text-slate-400">
-          Clique em qualquer país ou império no mapa ou na lista ao lado para
-          inspecionar silhueta, bandeira, brasão e o domínio nas 6 dimensões.
+          {t('map.inspect.emptyDesc')}
         </p>
       </aside>
     );
@@ -51,6 +55,9 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
     inspection.mode === 'historical'
       ? HISTORICAL_BY_ID.get(inspection.id)
       : COUNTRY_BY_ID.get(inspection.id);
+  const localizedEntity = rawEntity
+    ? getLocalizedEntity(rawEntity, inspection.mode, locale)
+    : undefined;
 
   const flagSrc =
     inspection.mode === 'historical'
@@ -63,7 +70,7 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
       : COUNTRY_BY_ID.get(inspection.id)?.emblemUrl ?? '';
 
   const fallbackColors = rawEntity?.fallbackColors ?? ['#1e3a8a', '#f59e0b'];
-  const emblemDescription = rawEntity?.emblemDescription;
+  const emblemDescription = localizedEntity?.emblemDescription;
 
   const flashcardsWeakestUrl = buildPracticeDeepLink({
     mode: inspection.mode,
@@ -73,14 +80,20 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
     focusDimension: inspection.weakestDimension,
   });
 
-  const weakestLabelPt = getDimensionLabelPt(
+  const weakestLabel = getDimensionLabelPt(
     inspection.weakestDimension,
-    inspection.mode
+    inspection.mode,
+    locale
+  );
+  const regionDisplay = getRegionOrEraLabel(
+    inspection.regionOrEra,
+    inspection.mode,
+    locale
   );
 
   return (
     <aside
-      aria-label={`Detalhes de ${inspection.namePt}`}
+      aria-label={t('map.inspect.detailsAria', { name: inspection.namePt })}
       data-testid="entity-inspection-panel"
       className="rounded-2xl border border-[#2a3852] bg-[#162032] p-5 shadow-xl"
     >
@@ -104,7 +117,7 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
 
         <button
           type="button"
-          aria-label="Fechar painel de inspeção"
+          aria-label={t('map.inspect.closeAria')}
           onClick={onClose}
           className="rounded-lg border border-[#2a3852] bg-[#0f172a] p-1.5 text-slate-400 hover:bg-[#1e293b] hover:text-white"
         >
@@ -116,7 +129,7 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
       <div className="mt-4 flex items-center justify-between rounded-xl border border-[#2a3852] bg-[#0f172a] px-4 py-3">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-            Domínio Geral
+            {t('map.inspect.overallMastery')}
           </p>
           <p className="text-2xl font-extrabold text-white tabular-nums">
             {inspection.masteryPercent}%
@@ -126,7 +139,7 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
         {inspection.needsReview && (
           <div className="flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-950/60 px-2.5 py-1.5 text-xs font-semibold text-amber-200">
             <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
-            <span>Prioridade de revisão</span>
+            <span>{t('map.inspect.reviewPriority')}</span>
           </div>
         )}
       </div>
@@ -143,7 +156,7 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
             fillColor="#e2e8f0"
           />
           <span className="mt-1 text-[10px] font-semibold text-slate-400">
-            Silhueta
+            {t('map.inspect.silhouette')}
           </span>
         </div>
 
@@ -155,7 +168,7 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
             className="h-[76px] w-full"
           />
           <span className="mt-1 text-[10px] font-semibold text-slate-400">
-            Bandeira
+            {t('map.inspect.flag')}
           </span>
         </div>
 
@@ -168,7 +181,7 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
             className="h-[76px] w-full"
           />
           <span className="mt-1 text-[10px] font-semibold text-slate-400">
-            Brasão
+            {t('map.inspect.emblem')}
           </span>
         </div>
       </div>
@@ -177,10 +190,10 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
       <div className="mt-4 space-y-2.5">
         <div className="flex items-center justify-between">
           <h4 className="text-xs font-bold uppercase tracking-wide text-slate-300">
-            6 Dimensões de Domínio
+            {t('map.inspect.sixDimensions')}
           </h4>
           <span className="text-[11px] text-amber-300">
-            Foco sugerido: {weakestLabelPt}
+            {t('map.inspect.suggestedFocus', { label: weakestLabel })}
           </span>
         </div>
 
@@ -221,7 +234,7 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563eb] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#1d4ed8]"
         >
           <Sparkles className="h-4 w-4" />
-          <span>Revisar {weakestLabelPt} em Pares</span>
+          <span>{t('map.inspect.reviewPairs', { label: weakestLabel })}</span>
         </Link>
 
         <div className="grid grid-cols-2 gap-2">
@@ -230,7 +243,7 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
             className="flex items-center justify-center gap-1.5 rounded-xl border border-[#7c3aed]/50 bg-[#7c3aed]/20 px-3 py-2 text-xs font-semibold text-purple-200 transition-colors hover:bg-[#7c3aed]/35"
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>Fichas (Revisão)</span>
+            <span>{t('map.inspect.flashcardsReview')}</span>
           </Link>
 
           <Link
@@ -238,7 +251,7 @@ export const EntityInspectionPanel: React.FC<EntityInspectionPanelProps> = ({
             className="flex items-center justify-center gap-1.5 rounded-xl border border-[#2a3852] bg-[#0f172a] px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-[#1e293b]"
           >
             <BookOpenCheck className="h-3.5 w-3.5" />
-            <span>Treinar {inspection.regionOrEra}</span>
+            <span>{t('map.inspect.trainRegion', { region: regionDisplay })}</span>
           </Link>
         </div>
       </div>

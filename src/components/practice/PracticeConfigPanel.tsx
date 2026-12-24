@@ -8,6 +8,12 @@ import {
   Play,
   Sparkles,
 } from 'lucide-react';
+import {
+  getContinentLabel,
+  getHistoricalEraLabel,
+  type I18nMessageKey,
+} from '../../i18n/messages';
+import { useLocale } from '../../i18n/useLocale';
 import type {
   Continent,
   GameMode,
@@ -19,6 +25,7 @@ import type {
 } from '../../types/game';
 import {
   getAvailableSubjectsForMode,
+  getSubjectLabel,
   validatePracticeSubjectPair,
 } from '../../utils/practiceEngine';
 
@@ -43,12 +50,12 @@ const HISTORICAL_ERAS: readonly HistoricalEra[] = [
 
 const DIFFICULTY_OPTIONS: ReadonlyArray<{
   value: PracticeDifficultyFilter;
-  labelPt: string;
+  labelKey: I18nMessageKey;
 }> = [
-  { value: 'all', labelPt: 'Todas as dificuldades' },
-  { value: 'facil', labelPt: 'Fácil' },
-  { value: 'medio', labelPt: 'Médio' },
-  { value: 'dificil', labelPt: 'Difícil' },
+  { value: 'all', labelKey: 'practice.allDifficulties' },
+  { value: 'facil', labelKey: 'difficulty.facil' },
+  { value: 'medio', labelKey: 'difficulty.medio' },
+  { value: 'dificil', labelKey: 'difficulty.dificil' },
 ];
 
 export interface PracticeConfigPanelProps {
@@ -84,7 +91,8 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
   onToggleTimer,
   onStartSession,
 }) => {
-  const availableSubjects = getAvailableSubjectsForMode(config.mode);
+  const { locale, t } = useLocale();
+  const availableSubjects = getAvailableSubjectsForMode(config.mode, locale);
   const pairValidation = validatePracticeSubjectPair(
     config.mode,
     config.subject1,
@@ -94,14 +102,8 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
   const canStart =
     eligibleCount > 0 && (activeTab === 'flashcards' || pairValidation.valid);
 
-  const getSubjectLabel = (id: PracticeSubjectId): string => {
-    const meta = availableSubjects.find((s) => s.id === id);
-    if (!meta) return id;
-    if (config.mode === 'historical' && meta.historicalLabelPt) {
-      return meta.historicalLabelPt;
-    }
-    return meta.labelPt;
-  };
+  const getLocalizedSubjectLabel = (id: PracticeSubjectId): string =>
+    getSubjectLabel(id, config.mode, locale);
 
   const regionOptions =
     config.mode === 'modern' ? CONTINENTS : HISTORICAL_ERAS;
@@ -113,12 +115,10 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="space-y-1.5">
             <h1 className="text-xl font-extrabold text-[#f59e0b] sm:text-2xl">
-              Bem-vindo ao Modo Treino!
+              {t('practice.welcomeTitle')}
             </h1>
             <p className="text-sm text-slate-300">
-              Combine pares entre os assuntos disponíveis ou revise com fichas
-              para fortalecer seu domínio e ganhar XP — sem afetar sua sequência
-              diária.
+              {t('practice.welcomeDesc')}
             </p>
           </div>
           <button
@@ -129,7 +129,9 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
           >
             <Play className="h-4 w-4 fill-current" />
             <span>
-              {activeTab === 'pairs' ? 'Iniciar prática' : 'Iniciar fichas'}
+              {activeTab === 'pairs'
+                ? t('practice.startPairs')
+                : t('practice.startFlashcards')}
             </span>
           </button>
         </div>
@@ -139,7 +141,7 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div
           role="tablist"
-          aria-label="Modo de conteúdo do treino"
+          aria-label={t('practice.modeTabAria')}
           className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#2a3852] bg-[#162032] p-1.5"
         >
           <button
@@ -154,7 +156,7 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
             }`}
           >
             <Globe2 className="h-4 w-4" />
-            <span>Mundo Atual</span>
+            <span>{t('mode.modern')}</span>
           </button>
           <button
             type="button"
@@ -168,13 +170,13 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
             }`}
           >
             <History className="h-4 w-4" />
-            <span>Modo Histórico</span>
+            <span>{t('mode.historical')}</span>
           </button>
         </div>
 
         <div
           role="tablist"
-          aria-label="Tipo de atividade do treino"
+          aria-label={t('practice.activityTabAria')}
           className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#2a3852] bg-[#162032] p-1.5"
         >
           <button
@@ -189,7 +191,7 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
             }`}
           >
             <Layers className="h-4 w-4" />
-            <span>Prática por Pares</span>
+            <span>{t('practice.tabPairs')}</span>
           </button>
           <button
             type="button"
@@ -203,7 +205,7 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
             }`}
           >
             <BookOpenCheck className="h-4 w-4" />
-            <span>Fichas (Flashcards)</span>
+            <span>{t('practice.tabFlashcards')}</span>
           </button>
         </div>
       </section>
@@ -214,11 +216,15 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
           {/* Região / Era */}
           <label className="block space-y-1.5">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              {config.mode === 'modern' ? 'Continente / Região' : 'Era Histórica'}
+              {config.mode === 'modern'
+                ? t('practice.regionLabel')
+                : t('practice.eraLabel')}
             </span>
             <select
               aria-label={
-                config.mode === 'modern' ? 'Continente / Região' : 'Era Histórica'
+                config.mode === 'modern'
+                  ? t('practice.regionLabel')
+                  : t('practice.eraLabel')
               }
               value={config.regionOrEra}
               onChange={(e) =>
@@ -227,11 +233,15 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
               className="w-full rounded-xl border border-[#2a3852] bg-[#0f172a] px-3.5 py-2.5 text-sm font-semibold text-white focus:border-[#2563eb] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/40"
             >
               <option value="all">
-                {config.mode === 'modern' ? 'Todas as regiões' : 'Todas as eras'}
+                {config.mode === 'modern'
+                  ? t('practice.allRegions')
+                  : t('practice.allEras')}
               </option>
               {regionOptions.map((opt) => (
                 <option key={opt} value={opt}>
-                  {opt}
+                  {config.mode === 'modern'
+                    ? getContinentLabel(opt as Continent, locale)
+                    : getHistoricalEraLabel(opt as HistoricalEra, locale)}
                 </option>
               ))}
             </select>
@@ -240,10 +250,10 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
           {/* Dificuldade */}
           <label className="block space-y-1.5">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              Dificuldade
+              {t('practice.difficultyLabel')}
             </span>
             <select
-              aria-label="Dificuldade"
+              aria-label={t('practice.difficultyLabel')}
               value={config.difficulty === 'media' ? 'medio' : config.difficulty}
               onChange={(e) =>
                 onChangeDifficulty(e.target.value as PracticeDifficultyFilter)
@@ -252,7 +262,7 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
             >
               {DIFFICULTY_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
-                  {opt.labelPt}
+                  {t(opt.labelKey)}
                 </option>
               ))}
             </select>
@@ -261,10 +271,12 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
           {/* Assunto 1 */}
           <label className="block space-y-1.5">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              {activeTab === 'pairs' ? 'Assunto 1 (Estímulo)' : 'Frente da Ficha (Assunto 1)'}
+              {activeTab === 'pairs'
+                ? t('practice.subject1Pairs')
+                : t('practice.subject1Cards')}
             </span>
             <select
-              aria-label="Assunto 1"
+              aria-label={t('practice.subject1Aria')}
               value={config.subject1}
               onChange={(e) =>
                 onChangeSubject1(e.target.value as PracticeSubjectId)
@@ -275,8 +287,8 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
                 const disabled = s.id === config.subject2;
                 return (
                   <option key={s.id} value={s.id} disabled={disabled}>
-                    {getSubjectLabel(s.id)}
-                    {disabled ? ' (já selecionado no Assunto 2)' : ''}
+                    {getLocalizedSubjectLabel(s.id)}
+                    {disabled ? t('practice.alreadySelectedS2') : ''}
                   </option>
                 );
               })}
@@ -286,10 +298,12 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
           {/* Assunto 2 */}
           <label className="block space-y-1.5">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              {activeTab === 'pairs' ? 'Assunto 2 (Resposta)' : 'Verso da Ficha (Assunto 2)'}
+              {activeTab === 'pairs'
+                ? t('practice.subject2Pairs')
+                : t('practice.subject2Cards')}
             </span>
             <select
-              aria-label="Assunto 2"
+              aria-label={t('practice.subject2Aria')}
               value={config.subject2}
               onChange={(e) =>
                 onChangeSubject2(e.target.value as PracticeSubjectId)
@@ -300,8 +314,8 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
                 const disabled = s.id === config.subject1;
                 return (
                   <option key={s.id} value={s.id} disabled={disabled}>
-                    {getSubjectLabel(s.id)}
-                    {disabled ? ' (já selecionado no Assunto 1)' : ''}
+                    {getLocalizedSubjectLabel(s.id)}
+                    {disabled ? t('practice.alreadySelectedS1') : ''}
                   </option>
                 );
               })}
@@ -330,14 +344,16 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
               />
               <div>
                 <p className="text-sm font-bold text-white">
-                  Prática personalizada
+                  {t('practice.personalizedTitle')}
                 </p>
                 <p className="text-xs text-slate-400">
-                  Prioriza{' '}
+                  {t('practice.personalizedPrioritizes')}{' '}
                   <span className="tabular-nums font-semibold text-[#f59e0b]">
                     {reviewQueueCount}
                   </span>{' '}
-                  {reviewQueueCount === 1 ? 'item para revisar' : 'itens para revisar'}
+                  {reviewQueueCount === 1
+                    ? t('practice.reviewItemSingular')
+                    : t('practice.reviewItemPlural')}
                 </p>
               </div>
             </div>
@@ -372,9 +388,11 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
                 }`}
               />
               <div>
-                <p className="text-sm font-bold text-white">Cronômetro</p>
+                <p className="text-sm font-bold text-white">
+                  {t('practice.timerTitle')}
+                </p>
                 <p className="text-xs text-slate-400">
-                  Acompanhe o tempo da sessão
+                  {t('practice.timerDesc')}
                 </p>
               </div>
             </div>
@@ -395,7 +413,7 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
         {/* Validação e Contagem de Elegíveis */}
         <div className="mt-5 flex flex-col items-start justify-between gap-3 rounded-xl border border-[#2a3852] bg-[#0f172a] px-4 py-3 sm:flex-row sm:items-center">
           <div className="text-sm">
-            <span className="text-slate-400">Entidades elegíveis: </span>
+            <span className="text-slate-400">{t('practice.eligibleLabel')}</span>
             <strong
               data-testid="eligible-count"
               className={`tabular-nums font-extrabold ${
@@ -405,11 +423,11 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
               {eligibleCount}{' '}
               {config.mode === 'modern'
                 ? eligibleCount === 1
-                  ? 'país'
-                  : 'países'
+                  ? t('practice.countrySingular')
+                  : t('practice.countryPlural')
                 : eligibleCount === 1
-                  ? 'território histórico'
-                  : 'territórios históricos'}
+                  ? t('practice.territorySingular')
+                  : t('practice.territoryPlural')}
             </strong>
           </div>
 
@@ -420,8 +438,7 @@ export const PracticeConfigPanel: React.FC<PracticeConfigPanelProps> = ({
           )}
           {eligibleCount === 0 && (
             <p role="alert" className="text-xs font-semibold text-[#ef4444]">
-              Nenhuma entidade atende a todos os filtros atuais. Ajuste a região,
-              dificuldade ou assuntos.
+              {t('practice.noEligibleError')}
             </p>
           )}
         </div>

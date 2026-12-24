@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { Minus, Plus, RotateCcw } from 'lucide-react';
+import { useLocale } from '../../i18n/useLocale';
 import {
   getCountryWorldAtlasFeature,
   getHistoricalFeature,
@@ -8,6 +9,7 @@ import {
 } from '../../utils/atlas';
 import {
   getKnowledgeScaleColor,
+  getMasteryLevelMeta,
   KNOWLEDGE_SCALE_HEX,
   MASTERY_LEVEL_META,
   type EntityMasterySummary,
@@ -49,6 +51,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
   activeDimension,
   onSelectEntity,
 }) => {
+  const { locale, t } = useLocale();
   const [zoom, setZoom] = useState<number>(1);
   const [colorMode, setColorMode] = useState<MapColorMode>('status');
   const [hoveredEntity, setHoveredEntity] =
@@ -125,17 +128,19 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-bold text-white sm:text-base">
-            Mapa Interativo ({mode === 'historical' ? 'Territórios Históricos' : 'Países do Mundo'})
+            {mode === 'historical'
+              ? t('map.worldTitleHistorical')
+              : t('map.worldTitleModern')}
           </h2>
           <p className="text-xs text-slate-400">
-            Passe o mouse para ver detalhes ou clique em um território para inspecionar as 6 dimensões
+            {t('map.worldSubtitle')}
           </p>
         </div>
 
         {/* Alternador de coloração: Status vs Escala % */}
         <div
           role="group"
-          aria-label="Modo de coloração do mapa"
+          aria-label={t('map.colorModeAria')}
           className="inline-flex rounded-xl border border-[#2a3852] bg-[#0f172a] p-1 text-xs"
         >
           <button
@@ -147,7 +152,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
                 : 'text-slate-300 hover:text-white'
             }`}
           >
-            Por status
+            {t('map.colorByStatus')}
           </button>
           <button
             type="button"
@@ -158,7 +163,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
                 : 'text-slate-300 hover:text-white'
             }`}
           >
-            Escala %
+            {t('map.colorByScale')}
           </button>
         </div>
       </div>
@@ -169,7 +174,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
         <div className="absolute right-3 top-3 z-10 flex flex-col gap-1">
           <button
             type="button"
-            aria-label="Aumentar zoom do mapa"
+            aria-label={t('map.zoomInAria')}
             onClick={() => setZoom((z) => Math.min(3, Number((z + 0.5).toFixed(1))))}
             className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#2a3852] bg-[#162032]/90 text-slate-200 shadow hover:bg-[#1e293b] hover:text-white"
           >
@@ -177,7 +182,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
           </button>
           <button
             type="button"
-            aria-label="Diminuir zoom do mapa"
+            aria-label={t('map.zoomOutAria')}
             onClick={() => setZoom((z) => Math.max(1, Number((z - 0.5).toFixed(1))))}
             className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#2a3852] bg-[#162032]/90 text-slate-200 shadow hover:bg-[#1e293b] hover:text-white"
           >
@@ -186,7 +191,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
           {zoom > 1 && (
             <button
               type="button"
-              aria-label="Resetar zoom do mapa"
+              aria-label={t('map.zoomResetAria')}
               onClick={() => setZoom(1)}
               className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#2a3852] bg-[#162032]/90 text-slate-200 shadow hover:bg-[#1e293b] hover:text-white"
             >
@@ -204,7 +209,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
           >
             <p className="font-bold text-white">{hoveredEntity.namePt}</p>
             <p className="text-[11px] text-slate-400">
-              {hoveredEntity.groupLabel}
+              {hoveredEntity.groupDisplayLabel}
             </p>
             <div className="mt-1.5 flex items-center justify-between gap-2">
               <span
@@ -222,7 +227,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
         <svg
           viewBox={viewBox}
           role="img"
-          aria-label="Mapa mundi interativo de domínio"
+          aria-label={t('map.svgAria')}
           className="h-auto w-full select-none"
         >
           {/* Fundo oceânico e grade cartográfica */}
@@ -267,7 +272,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
                 onClick={() => onSelectEntity(entity.id)}
               >
                 <title>
-                  {`${entity.namePt} (${entity.groupLabel}) — ${entity.dimensionPercent}% (${entity.levelMeta.labelPt})`}
+                  {`${entity.namePt} (${entity.groupDisplayLabel}) — ${entity.dimensionPercent}% (${entity.levelMeta.labelPt})`}
                 </title>
               </path>
             );
@@ -299,7 +304,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
                 onClick={() => onSelectEntity(entity.id)}
               >
                 <title>
-                  {`${entity.namePt} (${entity.groupLabel}) — ${entity.dimensionPercent}% (${entity.levelMeta.labelPt})`}
+                  {`${entity.namePt} (${entity.groupDisplayLabel}) — ${entity.dimensionPercent}% (${entity.levelMeta.labelPt})`}
                 </title>
               </circle>
             );
@@ -311,7 +316,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
           {LEGEND_LEVELS.map((lvl) => {
-            const meta = MASTERY_LEVEL_META[lvl];
+            const meta = getMasteryLevelMeta(lvl, locale);
             return (
               <div key={lvl} className="flex items-center gap-1.5 text-xs">
                 <span
@@ -333,7 +338,7 @@ export const KnowledgeWorldMap: React.FC<KnowledgeWorldMapProps> = ({
             0%
           </span>
           <div
-            aria-label="Escala de conhecimento de 0% a 100%"
+            aria-label={t('map.scaleAria')}
             className="grid w-36 grid-cols-8 overflow-hidden rounded border border-[#2a3852]"
           >
             {KNOWLEDGE_SCALE_HEX.map((hex) => (

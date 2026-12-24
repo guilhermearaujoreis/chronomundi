@@ -6,6 +6,7 @@ import {
   PracticeConfigPanel,
   type PracticeActivityTab,
 } from '../components/practice/PracticeConfigPanel';
+import { useLocale } from '../i18n/useLocale';
 import { useGameStore } from '../store/useGameStore';
 import type {
   Continent,
@@ -130,6 +131,7 @@ function parseInitialStateFromParams(searchParams: URLSearchParams): {
 }
 
 export const PracticePage: React.FC = () => {
+  const { locale } = useLocale();
   const [searchParams] = useSearchParams();
   const { knowledgeById, recordPracticeOutcome } = useGameStore();
 
@@ -173,10 +175,12 @@ export const PracticePage: React.FC = () => {
 
     return base.filter(
       (entity) =>
-        getEntitySubjectDisplay(entity, config.mode, config.subject1) !== null &&
-        getEntitySubjectDisplay(entity, config.mode, config.subject2) !== null
+        getEntitySubjectDisplay(entity, config.mode, config.subject1, locale) !==
+          null &&
+        getEntitySubjectDisplay(entity, config.mode, config.subject2, locale) !==
+          null
     ).length;
-  }, [config, activeTab]);
+  }, [config, activeTab, locale]);
 
   const handleChangeMode = (nextMode: GameMode) => {
     setConfig((prev) => {
@@ -205,11 +209,17 @@ export const PracticePage: React.FC = () => {
     setSessionSeed(seed);
 
     if (activeTab === 'pairs') {
-      const nextPairs = createPairsSession(config, knowledgeById, { seed });
+      const nextPairs = createPairsSession(config, knowledgeById, {
+        seed,
+        locale,
+      });
       setPairsSession(nextPairs);
       setFlashcardSession(null);
     } else {
-      const nextCards = createFlashcardSession(config, knowledgeById, { seed });
+      const nextCards = createFlashcardSession(config, knowledgeById, {
+        seed,
+        locale,
+      });
       setFlashcardSession(nextCards);
       setPairsSession(null);
     }

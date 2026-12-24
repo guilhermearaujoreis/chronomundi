@@ -1,6 +1,8 @@
 import React, { useMemo } from 'react';
 import { Globe2, History, Target } from 'lucide-react';
 import { COUNTRY_BY_ID, HISTORICAL_BY_ID } from '../../data';
+import { getContinentLabel, getHistoricalEraLabel } from '../../i18n/messages';
+import { useLocale } from '../../i18n/useLocale';
 import type {
   Continent,
   DailyRecord,
@@ -41,6 +43,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
   records,
   modeFilter,
 }) => {
+  const { locale, t } = useLocale();
   const guessDistribution = useMemo(() => {
     const counts: Record<1 | 2 | 3 | 4 | 5 | 6 | 'fail', number> = {
       1: 0,
@@ -67,7 +70,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
     }> = [
       {
         key: 1,
-        label: '1ª tent.',
+        label: t('archive.stats.attemptNth', { n: 1 }),
         count: counts[1],
         percent: total > 0 ? Math.round((counts[1] / total) * 100) : 0,
         barWidth: Math.round((counts[1] / maxCount) * 100),
@@ -75,7 +78,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
       },
       {
         key: 2,
-        label: '2ª tent.',
+        label: t('archive.stats.attemptNth', { n: 2 }),
         count: counts[2],
         percent: total > 0 ? Math.round((counts[2] / total) * 100) : 0,
         barWidth: Math.round((counts[2] / maxCount) * 100),
@@ -83,7 +86,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
       },
       {
         key: 3,
-        label: '3ª tent.',
+        label: t('archive.stats.attemptNth', { n: 3 }),
         count: counts[3],
         percent: total > 0 ? Math.round((counts[3] / total) * 100) : 0,
         barWidth: Math.round((counts[3] / maxCount) * 100),
@@ -91,7 +94,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
       },
       {
         key: 4,
-        label: '4ª tent.',
+        label: t('archive.stats.attemptNth', { n: 4 }),
         count: counts[4],
         percent: total > 0 ? Math.round((counts[4] / total) * 100) : 0,
         barWidth: Math.round((counts[4] / maxCount) * 100),
@@ -99,7 +102,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
       },
       {
         key: 5,
-        label: '5ª tent.',
+        label: t('archive.stats.attemptNth', { n: 5 }),
         count: counts[5],
         percent: total > 0 ? Math.round((counts[5] / total) * 100) : 0,
         barWidth: Math.round((counts[5] / maxCount) * 100),
@@ -107,7 +110,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
       },
       {
         key: 6,
-        label: '6ª tent.',
+        label: t('archive.stats.attemptNth', { n: 6 }),
         count: counts[6],
         percent: total > 0 ? Math.round((counts[6] / total) * 100) : 0,
         barWidth: Math.round((counts[6] / maxCount) * 100),
@@ -115,7 +118,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
       },
       {
         key: 'fail',
-        label: 'Derrotas',
+        label: t('archive.stats.losses'),
         count: counts.fail,
         percent: total > 0 ? Math.round((counts.fail / total) * 100) : 0,
         barWidth: Math.round((counts.fail / maxCount) * 100),
@@ -124,7 +127,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
     ];
 
     return rows;
-  }, [records]);
+  }, [records, t]);
 
   const continentStats = useMemo<GroupStat[]>(() => {
     const map = new Map<Continent, { played: number; won: number }>();
@@ -143,14 +146,14 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
     return CONTINENTS_ORDER.map((c) => {
       const entry = map.get(c) ?? { played: 0, won: 0 };
       return {
-        label: c,
+        label: getContinentLabel(c, locale),
         played: entry.played,
         won: entry.won,
         winRate:
           entry.played > 0 ? Math.round((entry.won / entry.played) * 100) : 0,
       };
     });
-  }, [records]);
+  }, [records, locale]);
 
   const eraStats = useMemo<GroupStat[]>(() => {
     const map = new Map<HistoricalEra, { played: number; won: number }>();
@@ -169,14 +172,14 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
     return ERAS_ORDER.map((era) => {
       const entry = map.get(era) ?? { played: 0, won: 0 };
       return {
-        label: era,
+        label: getHistoricalEraLabel(era, locale),
         played: entry.played,
         won: entry.won,
         winRate:
           entry.played > 0 ? Math.round((entry.won / entry.played) * 100) : 0,
       };
     });
-  }, [records]);
+  }, [records, locale]);
 
   const showContinents = modeFilter === 'all' || modeFilter === 'modern';
   const showEras = modeFilter === 'all' || modeFilter === 'historical';
@@ -185,16 +188,19 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
     <div className="grid gap-6 lg:grid-cols-2">
       {/* Distribuição de palpites da Rodada 1 */}
       <section
-        aria-label="Distribuição de palpites da Rodada 1"
+        aria-label={t('archive.stats.guessDistAria')}
         className="rounded-2xl border border-[#2a3852] bg-[#162032] p-6 shadow-xl"
       >
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-base font-extrabold text-white">
             <Target className="h-5 w-5 text-[#84cc16]" />
-            <span>Distribuição de Palpites (Rodada 1)</span>
+            <span>{t('archive.stats.guessDistTitle')}</span>
           </h2>
           <span className="tabular-nums text-xs font-semibold text-slate-400">
-            {records.length} {records.length === 1 ? 'partida' : 'partidas'}
+            {records.length}{' '}
+            {records.length === 1
+              ? t('archive.stats.matchSingular')
+              : t('archive.stats.matchPlural')}
           </span>
         </div>
 
@@ -226,14 +232,14 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
 
       {/* Desempenho por Continente (Moderno) e/ou Era Histórica (Histórico) */}
       <section
-        aria-label="Desempenho por continente e era histórica"
+        aria-label={t('archive.stats.perfAria')}
         className="space-y-5 rounded-2xl border border-[#2a3852] bg-[#162032] p-6 shadow-xl"
       >
         {showContinents && (
           <div>
             <h2 className="flex items-center gap-2 text-base font-extrabold text-white">
               <Globe2 className="h-5 w-5 text-[#2563eb]" />
-              <span>Desempenho por Continente</span>
+              <span>{t('archive.stats.byContinent')}</span>
             </h2>
             <div className="mt-3 space-y-2.5">
               {continentStats.map((item) => (
@@ -245,7 +251,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
                     <span className="tabular-nums text-slate-400">
                       {item.played > 0
                         ? `${item.won}/${item.played} (${item.winRate}%)`
-                        : 'Sem partidas'}
+                        : t('archive.stats.noMatches')}
                     </span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-[#0f172a]">
@@ -264,7 +270,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
           <div className={showContinents ? 'border-t border-[#2a3852] pt-5' : ''}>
             <h2 className="flex items-center gap-2 text-base font-extrabold text-white">
               <History className="h-5 w-5 text-[#f59e0b]" />
-              <span>Desempenho por Era Histórica</span>
+              <span>{t('archive.stats.byEra')}</span>
             </h2>
             <div className="mt-3 space-y-2.5">
               {eraStats.map((item) => (
@@ -276,7 +282,7 @@ export const StatsBreakdown: React.FC<StatsBreakdownProps> = ({
                     <span className="tabular-nums text-slate-400">
                       {item.played > 0
                         ? `${item.won}/${item.played} (${item.winRate}%)`
-                        : 'Sem partidas'}
+                        : t('archive.stats.noMatches')}
                     </span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-[#0f172a]">

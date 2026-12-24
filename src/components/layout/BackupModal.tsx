@@ -7,6 +7,8 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { useLocale } from '../../i18n/useLocale';
+import { formatNumber } from '../../i18n/messages';
 import { useGameStore } from '../../store/useGameStore';
 
 export interface BackupModalProps {
@@ -29,6 +31,7 @@ function readFileAsText(file: File): Promise<string> {
 }
 
 export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => {
+  const { locale, t } = useLocale();
   const { xp, streak, dailyRecords, knowledgeById, exportBackupJson, importBackupJson } =
     useGameStore();
 
@@ -75,12 +78,12 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
       URL.revokeObjectURL(url);
       setFeedback({
         type: 'success',
-        messagePt: `Backup exportado com sucesso (chronomundi-backup-${today}.json).`,
+        messagePt: t('backup.exportSuccess', { date: today }),
       });
     } catch {
       setFeedback({
         type: 'error',
-        messagePt: 'Não foi possível gerar o arquivo de download neste navegador.',
+        messagePt: t('backup.exportError'),
       });
     }
   };
@@ -94,19 +97,19 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
       if (result.success) {
         setFeedback({
           type: 'success',
-          messagePt: `Backup "${file.name}" validado e restaurado com sucesso!`,
+          messagePt: t('backup.importFileSuccess', { name: file.name }),
         });
         setPasteJson('');
       } else {
         setFeedback({
           type: 'error',
-          messagePt: result.errorPt ?? 'Erro ao validar o arquivo de backup.',
+          messagePt: result.errorPt ?? t('backup.importFileDefaultError'),
         });
       }
     } catch {
       setFeedback({
         type: 'error',
-        messagePt: 'Falha ao ler o arquivo selecionado.',
+        messagePt: t('backup.importReadError'),
       });
     } finally {
       if (fileInputRef.current) {
@@ -120,13 +123,13 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
     if (result.success) {
       setFeedback({
         type: 'success',
-        messagePt: 'Backup em texto JSON validado e restaurado com sucesso!',
+        messagePt: t('backup.importTextSuccess'),
       });
       setPasteJson('');
     } else {
       setFeedback({
         type: 'error',
-        messagePt: result.errorPt ?? 'Erro na validação do JSON informado.',
+        messagePt: result.errorPt ?? t('backup.importTextDefaultError'),
       });
     }
   };
@@ -154,16 +157,16 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
                 id="backup-modal-title"
                 className="text-lg font-bold text-slate-100"
               >
-                Backup de Progresso (.json)
+                {t('backup.title')}
               </h2>
               <p className="text-xs text-slate-400">
-                Exporte ou restaure seu histórico, XP, sequências e mapa de conhecimento
+                {t('backup.subtitle')}
               </p>
             </div>
           </div>
           <button
             type="button"
-            aria-label="Fechar janela de backup"
+            aria-label={t('backup.closeAria')}
             onClick={onClose}
             className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-[#1e293b] hover:text-slate-100"
           >
@@ -175,32 +178,36 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
         <div className="mt-4 grid grid-cols-3 gap-2.5 rounded-xl border border-[#2a3852] bg-[#0f172a] p-3 text-center">
           <div>
             <p className="tabular-nums text-base font-bold text-[#f59e0b]">
-              {xp.toLocaleString('pt-BR')} XP
+              {formatNumber(xp, locale)} {t('common.xp')}
             </p>
-            <p className="text-[11px] text-slate-400">Experiência total</p>
+            <p className="text-[11px] text-slate-400">{t('backup.totalXp')}</p>
           </div>
           <div>
             <p className="tabular-nums text-base font-bold text-[#22c55e]">
               {daysPlayedCount}
             </p>
-            <p className="text-[11px] text-slate-400">Datas registradas</p>
+            <p className="text-[11px] text-slate-400">{t('backup.daysPlayed')}</p>
           </div>
           <div>
             <p className="tabular-nums text-base font-bold text-[#7c3aed]">
               {studiedEntitiesCount}
             </p>
-            <p className="text-[11px] text-slate-400">Territórios no mapa</p>
+            <p className="text-[11px] text-slate-400">{t('backup.territoriesOnMap')}</p>
           </div>
         </div>
         <p className="mt-1.5 text-center text-[11px] text-slate-400 tabular-nums">
-          Sequências atuais — Moderno: {streak.modern.current} (máx. {streak.modern.max}) ·
-          Histórico: {streak.historical.current} (máx. {streak.historical.max})
+          {t('backup.streaksSummary', {
+            mCur: streak.modern.current,
+            mMax: streak.modern.max,
+            hCur: streak.historical.current,
+            hMax: streak.historical.max,
+          })}
         </p>
 
         {/* Exportar */}
         <div className="mt-5">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-            1. Exportar progresso atual
+            {t('backup.exportSection')}
           </h3>
           <button
             type="button"
@@ -208,14 +215,14 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
             className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563eb] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
           >
             <Download className="h-4 w-4" />
-            Exportar Backup (.json)
+            {t('backup.exportBtn')}
           </button>
         </div>
 
         {/* Importar */}
         <div className="mt-5 border-t border-[#2a3852] pt-4">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-            2. Importar backup salvo
+            {t('backup.importSection')}
           </h3>
           <input
             ref={fileInputRef}
@@ -230,19 +237,19 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
             className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-[#2a3852] bg-[#1e293b] px-4 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-[#2563eb] hover:bg-[#1e3a8a]/50"
           >
             <Upload className="h-4 w-4 text-blue-400" />
-            Selecionar arquivo .json do dispositivo
+            {t('backup.selectFileBtn')}
           </button>
 
           <details className="mt-3 rounded-xl border border-[#2a3852] bg-[#0f172a] p-2.5">
             <summary className="cursor-pointer text-xs font-medium text-slate-300">
-              Ou colar conteúdo JSON manualmente
+              {t('backup.pasteSummary')}
             </summary>
             <textarea
               rows={4}
               value={pasteJson}
               onChange={(e) => setPasteJson(e.target.value)}
               placeholder='{"app": "ChronoMundi", "schemaVersion": 1, ...}'
-              aria-label="Colar conteúdo JSON de backup"
+              aria-label={t('backup.pasteAria')}
               className="mt-2 w-full rounded-lg border border-[#2a3852] bg-[#162032] p-2 font-mono text-xs text-slate-200 placeholder-slate-500 focus:border-[#2563eb] focus:outline-none"
             />
             <button
@@ -251,7 +258,7 @@ export const BackupModal: React.FC<BackupModalProps> = ({ isOpen, onClose }) => 
               disabled={!pasteJson.trim()}
               className="mt-2 w-full rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2563eb] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Validar e Restaurar JSON
+              {t('backup.restoreBtn')}
             </button>
           </details>
         </div>

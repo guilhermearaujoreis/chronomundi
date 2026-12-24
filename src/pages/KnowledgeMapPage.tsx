@@ -12,6 +12,8 @@ import { EntityInspectionPanel } from '../components/knowledge-map/EntityInspect
 import { KnowledgeEntityList } from '../components/knowledge-map/KnowledgeEntityList';
 import { KnowledgeGroupCards } from '../components/knowledge-map/KnowledgeGroupCards';
 import { KnowledgeWorldMap } from '../components/knowledge-map/KnowledgeWorldMap';
+import { getHistoricalEraLabel } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
 import { useGameStore } from '../store/useGameStore';
 import type {
   GameMode,
@@ -31,6 +33,7 @@ import {
 } from '../utils/knowledgeMapEngine';
 
 export const KnowledgeMapPage: React.FC = () => {
+  const { locale, t } = useLocale();
   const { knowledgeById } = useGameStore();
 
   const [mode, setMode] = useState<GameMode>('modern');
@@ -57,9 +60,9 @@ export const KnowledgeMapPage: React.FC = () => {
   const groupSummaries = useMemo(
     () =>
       mode === 'historical'
-        ? computeHistoricalEraSummaries(knowledgeById)
-        : computeContinentSummaries(knowledgeById),
-    [mode, knowledgeById]
+        ? computeHistoricalEraSummaries(knowledgeById, locale)
+        : computeContinentSummaries(knowledgeById, locale),
+    [mode, knowledgeById, locale]
   );
 
   const filteredEntities = useMemo(
@@ -73,7 +76,8 @@ export const KnowledgeMapPage: React.FC = () => {
           searchQuery,
           sortBy,
         },
-        knowledgeById
+        knowledgeById,
+        locale
       ),
     [
       mode,
@@ -83,13 +87,19 @@ export const KnowledgeMapPage: React.FC = () => {
       searchQuery,
       sortBy,
       knowledgeById,
+      locale,
     ]
   );
 
   const selectedInspection = useMemo(() => {
     if (!selectedEntityId) return null;
-    return buildEntityInspectionData(selectedEntityId, mode, knowledgeById);
-  }, [selectedEntityId, mode, knowledgeById]);
+    return buildEntityInspectionData(
+      selectedEntityId,
+      mode,
+      knowledgeById,
+      locale
+    );
+  }, [selectedEntityId, mode, knowledgeById, locale]);
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -102,10 +112,10 @@ export const KnowledgeMapPage: React.FC = () => {
             </div>
             <div>
               <h1 className="text-xl font-extrabold text-white sm:text-2xl">
-                Mapa de Conhecimento
+                {t('map.title')}
               </h1>
               <p className="text-xs text-slate-400">
-                Acompanhe seu domínio em 6 dimensões e revise territórios pendentes no Modo Treino
+                {t('map.subtitle')}
               </p>
             </div>
           </div>
@@ -113,7 +123,7 @@ export const KnowledgeMapPage: React.FC = () => {
           {/* Alternador Mundo Atual / Modo Histórico */}
           <div
             role="tablist"
-            aria-label="Modo do Mapa de Conhecimento"
+            aria-label={t('map.modeTabsAria')}
             className="inline-flex self-start rounded-xl border border-[#2a3852] bg-[#0f172a] p-1"
           >
             <button
@@ -128,7 +138,7 @@ export const KnowledgeMapPage: React.FC = () => {
               }`}
             >
               <Globe2 className="h-4 w-4" />
-              <span>Mundo Atual (197)</span>
+              <span>{t('map.modernCount')}</span>
             </button>
 
             <button
@@ -143,7 +153,7 @@ export const KnowledgeMapPage: React.FC = () => {
               }`}
             >
               <Crown className="h-4 w-4" />
-              <span>Modo Histórico (50)</span>
+              <span>{t('map.historicalCount')}</span>
             </button>
           </div>
         </div>
@@ -155,26 +165,26 @@ export const KnowledgeMapPage: React.FC = () => {
               htmlFor="era-selector"
               className="text-xs font-semibold text-slate-300"
             >
-              Era Histórica:
+              {t('map.eraLabel')}
             </label>
             <select
               id="era-selector"
-              aria-label="Selecionar Era Histórica"
+              aria-label={t('map.eraSelectAria')}
               value={regionOrEra}
               onChange={(e) =>
                 setRegionOrEra(e.target.value as 'all' | HistoricalEra)
               }
               className="rounded-xl border border-[#2a3852] bg-[#0f172a] px-3 py-1.5 text-xs font-semibold text-white focus:border-[#f59e0b] focus:outline-none"
             >
-              <option value="all">Todas as Eras (50 territórios)</option>
+              <option value="all">{t('map.allErasCount')}</option>
               {HISTORICAL_ERAS_ORDER.map((era) => (
                 <option key={era} value={era}>
-                  {era}
+                  {getHistoricalEraLabel(era, locale)}
                 </option>
               ))}
             </select>
             <span className="text-[11px] text-slate-400">
-              Dica: filtre por era ou use a lista ao lado para acessar territórios históricos sobrepostos.
+              {t('map.eraTip')}
             </span>
           </div>
         )}
@@ -183,7 +193,7 @@ export const KnowledgeMapPage: React.FC = () => {
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
           <div className="rounded-xl border border-[#2a3852] bg-[#0f172a] p-3">
             <p className="text-[11px] font-semibold text-slate-400">
-              Domínio Médio
+              {t('map.avgMastery')}
             </p>
             <p
               data-testid="overall-avg-mastery"
@@ -195,7 +205,7 @@ export const KnowledgeMapPage: React.FC = () => {
 
           <div className="rounded-xl border border-[#2a3852] bg-[#0f172a] p-3">
             <p className="text-[11px] font-semibold text-slate-400">
-              Dominados
+              {t('map.mastered')}
             </p>
             <p className="mt-1 text-xl font-extrabold text-[#84cc16] tabular-nums">
               {overallSummary.masteredCount}
@@ -207,7 +217,7 @@ export const KnowledgeMapPage: React.FC = () => {
 
           <div className="rounded-xl border border-[#2a3852] bg-[#0f172a] p-3">
             <p className="text-[11px] font-semibold text-slate-400">
-              Em progresso
+              {t('map.inProgress')}
             </p>
             <p className="mt-1 text-xl font-extrabold text-blue-400 tabular-nums">
               {overallSummary.inProgressCount}
@@ -216,7 +226,7 @@ export const KnowledgeMapPage: React.FC = () => {
 
           <div className="rounded-xl border border-[#2a3852] bg-[#0f172a] p-3">
             <p className="text-[11px] font-semibold text-slate-400">
-              Para revisar
+              {t('map.needsReview')}
             </p>
             <p
               data-testid="overall-needs-review"
@@ -237,7 +247,7 @@ export const KnowledgeMapPage: React.FC = () => {
                 className="flex h-full items-center justify-center gap-1.5 rounded-xl bg-[#f59e0b] px-3 py-2.5 text-center text-xs font-extrabold text-slate-950 shadow transition-colors hover:bg-[#fbbf24]"
               >
                 <Sparkles className="h-4 w-4 shrink-0" />
-                <span>Revisar pendentes</span>
+                <span>{t('map.reviewPendingBtn')}</span>
               </Link>
             ) : (
               <Link
@@ -246,7 +256,7 @@ export const KnowledgeMapPage: React.FC = () => {
                 className="flex h-full items-center justify-center gap-1.5 rounded-xl bg-[#2563eb] px-3 py-2.5 text-center text-xs font-extrabold text-white shadow transition-colors hover:bg-[#1d4ed8]"
               >
                 <BookOpenCheck className="h-4 w-4 shrink-0" />
-                <span>Treinar tudo</span>
+                <span>{t('map.trainAllBtn')}</span>
               </Link>
             )}
           </div>

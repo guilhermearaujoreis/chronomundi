@@ -1,5 +1,17 @@
 import React from 'react';
 import { AlertTriangle, Home, RotateCcw, ShieldCheck } from 'lucide-react';
+import { t } from '../../i18n/messages';
+import type { Locale } from '../../types/game';
+
+function getActiveLocale(): Locale {
+  if (
+    typeof document !== 'undefined' &&
+    document.documentElement.lang === 'en'
+  ) {
+    return 'en';
+  }
+  return 'pt-BR';
+}
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -28,9 +40,10 @@ export class ErrorBoundary extends React.Component<
   }
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    const locale = getActiveLocale();
     return {
       hasError: true,
-      errorMessage: error?.message || 'Erro inesperado na renderização.',
+      errorMessage: error?.message || t(locale, 'error.fallbackMsg'),
     };
   }
 
@@ -53,6 +66,8 @@ export class ErrorBoundary extends React.Component<
         return this.props.fallback;
       }
 
+      const locale = getActiveLocale();
+
       return (
         <div
           role="alert"
@@ -65,10 +80,10 @@ export class ErrorBoundary extends React.Component<
               </div>
               <div>
                 <h1 className="text-lg font-extrabold text-white sm:text-xl">
-                  Ops! Algo inesperado aconteceu
+                  {t(locale, 'error.title')}
                 </h1>
                 <p className="text-xs text-slate-400">
-                  ChronoMundi encontrou uma falha temporária nesta tela.
+                  {t(locale, 'error.subtitle')}
                 </p>
               </div>
             </div>
@@ -76,16 +91,15 @@ export class ErrorBoundary extends React.Component<
             <div className="mt-5 rounded-xl border border-[#22c55e]/30 bg-[#22c55e]/10 p-3.5 text-sm text-slate-200">
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#84cc16]" />
-                <p>
-                  Seu progresso salvo no navegador (XP, sequências, histórico e
-                  Mapa de Conhecimento) permanece protegido.
-                </p>
+                <p>{t(locale, 'error.safeData')}</p>
               </div>
             </div>
 
             {this.state.errorMessage && (
               <p className="mt-4 rounded-xl border border-[#2a3852] bg-[#0f172a] px-3.5 py-2.5 text-xs text-slate-400">
-                Detalhe técnico: {this.state.errorMessage}
+                {t(locale, 'error.technicalDetail', {
+                  message: this.state.errorMessage,
+                })}
               </p>
             )}
 
@@ -96,7 +110,7 @@ export class ErrorBoundary extends React.Component<
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#2563eb] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1e3a8a]"
               >
                 <RotateCcw className="h-4 w-4" />
-                Recarregar página
+                {t(locale, 'error.reload')}
               </button>
               <button
                 type="button"
@@ -104,7 +118,7 @@ export class ErrorBoundary extends React.Component<
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#2a3852] bg-[#0f172a] px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-[#1e293b]"
               >
                 <Home className="h-4 w-4" />
-                Voltar ao início
+                {t(locale, 'error.goHome')}
               </button>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { useLocale } from '../../i18n/useLocale';
 import { filterEntitiesBySearch } from '../../utils/geo';
 
 export interface AutocompleteOption {
@@ -23,13 +24,16 @@ export interface AutocompleteInputProps<T extends AutocompleteOption> {
 export function AutocompleteInput<T extends AutocompleteOption>({
   items,
   onSelect,
-  placeholderPt = 'Digite um país ou território histórico...',
-  ariaLabelPt = 'Buscar território',
+  placeholderPt,
+  ariaLabelPt,
   maxResults = 12,
   clearOnSelect = false,
   initialValue = '',
   disabled = false,
 }: AutocompleteInputProps<T>) {
+  const { t } = useLocale();
+  const resolvedPlaceholder = placeholderPt ?? t('daily.primary.placeholderModern');
+  const resolvedAriaLabel = ariaLabelPt ?? t('common.search');
   const listboxId = useId();
   const [query, setQuery] = useState(initialValue);
   const [isOpen, setIsOpen] = useState(false);
@@ -137,7 +141,7 @@ export function AutocompleteInput<T extends AutocompleteOption>({
           aria-expanded={isOpen}
           aria-controls={isOpen ? listboxId : undefined}
           aria-autocomplete="list"
-          aria-label={ariaLabelPt}
+          aria-label={resolvedAriaLabel}
           aria-activedescendant={
             isOpen && suggestions[safeActiveIndex]
               ? `${listboxId}-opt-${suggestions[safeActiveIndex].id}`
@@ -145,7 +149,7 @@ export function AutocompleteInput<T extends AutocompleteOption>({
           }
           disabled={disabled}
           value={query}
-          placeholder={placeholderPt}
+          placeholder={resolvedPlaceholder}
           onFocus={() => setIsOpen(true)}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -157,7 +161,7 @@ export function AutocompleteInput<T extends AutocompleteOption>({
         {query && !disabled && (
           <button
             type="button"
-            aria-label="Limpar busca"
+            aria-label={t('common.clearSearch')}
             onClick={() => {
               setQuery('');
               setIsOpen(true);
@@ -178,7 +182,7 @@ export function AutocompleteInput<T extends AutocompleteOption>({
         >
           {suggestions.length === 0 ? (
             <li className="px-3 py-2.5 text-center text-xs text-slate-400">
-              Nenhum resultado encontrado para &ldquo;{query}&rdquo;.
+              {t('common.noResultsFor', { query })}
             </li>
           ) : (
             suggestions.map((item, idx) => {

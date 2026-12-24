@@ -11,6 +11,15 @@ import {
   X,
 } from 'lucide-react';
 import { COUNTRY_BY_ID, HISTORICAL_BY_ID } from '../../data';
+import { getLocalizedEntity } from '../../i18n/localizeEntity';
+import {
+  formatHistoricalPeriod,
+  formatNumber,
+  getContinentLabel,
+  getHistoricalEraLabel,
+  type I18nMessageKey,
+} from '../../i18n/messages';
+import { useLocale } from '../../i18n/useLocale';
 import {
   calculatePlayerLevel,
   useGameStore,
@@ -19,11 +28,10 @@ import type { DailyRoundId, GameMode, RoundStatus } from '../../types/game';
 import {
   PLAYABLE_ROUND_IDS,
   calculateDailySessionXp,
-  formatDailyShareTextPt,
-  getRoundLabelPt,
+  formatDailyShareText,
+  getRoundLabel,
   type DailyGameSession,
 } from '../../utils/dailyRoundsEngine';
-import { formatHistoricalPeriodPt } from '../../utils/geo';
 import { FlagImage } from '../visuals/FlagImage';
 import { SilhouetteSVG } from '../visuals/SilhouetteSVG';
 
@@ -33,27 +41,27 @@ interface RoundSummaryViewProps {
   onSwitchMode: (mode: GameMode) => void;
 }
 
-const STATUS_BADGE_PT: Record<
+const STATUS_BADGE_META: Record<
   RoundStatus,
-  { label: string; className: string; icon: React.ReactNode }
+  { labelKey: I18nMessageKey; className: string; icon: React.ReactNode }
 > = {
   won: {
-    label: 'Venceu',
+    labelKey: 'daily.summary.status.won',
     className: 'border-[#22c55e]/50 bg-[#22c55e]/15 text-[#84cc16]',
     icon: <Check className="h-3.5 w-3.5" />,
   },
   lost: {
-    label: 'Errou',
+    labelKey: 'daily.summary.status.lost',
     className: 'border-[#ef4444]/50 bg-[#ef4444]/15 text-[#ef4444]',
     icon: <X className="h-3.5 w-3.5" />,
   },
   skipped: {
-    label: 'Pulou',
+    labelKey: 'daily.summary.status.skipped',
     className: 'border-[#2a3852] bg-[#1e293b] text-slate-400',
     icon: <Minus className="h-3.5 w-3.5" />,
   },
   pending: {
-    label: 'Pendente',
+    labelKey: 'daily.summary.status.pending',
     className: 'border-[#f59e0b]/50 bg-[#f59e0b]/10 text-[#f59e0b]',
     icon: <span className="h-2 w-2 rounded-full bg-[#f59e0b]" />,
   },
@@ -64,18 +72,22 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
   onJumpToRound,
   onSwitchMode,
 }) => {
+  const { locale, t } = useLocale();
   const { xp, streak } = useGameStore();
   const [copied, setCopied] = useState(false);
 
-  const entity =
+  const rawEntity =
     session.mode === 'modern'
       ? COUNTRY_BY_ID.get(session.targetId)
       : HISTORICAL_BY_ID.get(session.targetId);
+  const entity = rawEntity
+    ? getLocalizedEntity(rawEntity, session.mode, locale)
+    : undefined;
 
   const sessionXp = calculateDailySessionXp(session);
-  const levelInfo = calculatePlayerLevel(xp);
+  const levelInfo = calculatePlayerLevel(xp, locale);
   const modeStreak = streak[session.mode];
-  const shareText = formatDailyShareTextPt(session);
+  const shareText = formatDailyShareText(session, locale);
 
   const wonBonusCount = PLAYABLE_ROUND_IDS.slice(1).filter(
     (id) => session.rounds[id].status === 'won'
@@ -107,7 +119,9 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
             entityId={session.targetId}
             width={96}
             height={96}
-            ariaLabelPt={entity?.namePt ?? 'Território do dia'}
+            ariaLabelPt={
+              entity?.namePt ?? t('daily.summary.territoryFallback')
+            }
             className="h-full w-full"
           />
         </div>
@@ -125,11 +139,13 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
         <div className="min-w-0 flex-1 text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
             <span className="rounded-full bg-[#2563eb]/20 px-2.5 py-0.5 text-[11px] font-bold text-blue-300">
-              {session.mode === 'modern' ? 'Mundo Atual' : 'Modo Histórico'}
+              {session.mode === 'modern'
+                ? t('mode.modern')
+                : t('mode.historical')}
             </span>
             {session.isArchiveReplay && (
               <span className="rounded-full bg-[#f59e0b]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#f59e0b]">
-                Arquivo (50% XP)
+                {t('daily.summary.archiveXpTag')}
               </span>
             )}
           </div>
@@ -138,13 +154,14 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
           </h2>
           {entity && (
             <p className="mt-0.5 text-xs text-slate-400">
-              Capital: <strong className="text-slate-200">{entity.capital}</strong>{' '}
-              •{' '}
+              {t('daily.summary.capitalLabel')}{' '}
+              <strong className="text-slate-200">{entity.capital}</strong> •{' '}
               {'continent' in entity
-                ? entity.continent
-                : `${entity.era} (${formatHistoricalPeriodPt(
+                ? getContinentLabel(entity.continent, locale)
+                : `${getHistoricalEraLabel(entity.era, locale)} (${formatHistoricalPeriod(
                     entity.startYear,
-                    entity.endYear
+                    entity.endYear,
+                    locale
                   )})`}
             </p>
           )}
@@ -155,7 +172,7 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-xl border border-[#2a3852] bg-[#0f172a] p-3 text-center">
           <p className="text-[11px] font-semibold uppercase text-slate-400">
-            Rodada Principal
+            {t('daily.summary.primaryRound')}
           </p>
           <p
             className={`mt-1 text-lg font-extrabold tabular-nums ${
@@ -172,7 +189,7 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
 
         <div className="rounded-xl border border-[#2a3852] bg-[#0f172a] p-3 text-center">
           <p className="text-[11px] font-semibold uppercase text-slate-400">
-            Rodadas Bônus
+            {t('daily.summary.bonusRounds')}
           </p>
           <p className="mt-1 text-lg font-extrabold tabular-nums text-white">
             {wonBonusCount}/12
@@ -181,17 +198,22 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
 
         <div className="rounded-xl border border-[#2a3852] bg-[#0f172a] p-3 text-center">
           <p className="text-[11px] font-semibold uppercase text-slate-400">
-            XP da Partida
+            {t('daily.summary.matchXp')}
           </p>
           <p className="mt-1 flex items-center justify-center gap-1 text-lg font-extrabold tabular-nums text-[#84cc16]">
             <Sparkles className="h-4 w-4 text-[#f59e0b]" />
-            <span>+{sessionXp.toLocaleString('pt-BR')}</span>
+            <span>+{formatNumber(sessionXp, locale)}</span>
           </p>
         </div>
 
         <div className="rounded-xl border border-[#2a3852] bg-[#0f172a] p-3 text-center">
           <p className="text-[11px] font-semibold uppercase text-slate-400">
-            Sequência ({session.mode === 'modern' ? 'Moderno' : 'Histórico'})
+            {t('daily.summary.streakLabel', {
+              mode:
+                session.mode === 'modern'
+                  ? t('daily.summary.modeShortModern')
+                  : t('daily.summary.modeShortHistorical'),
+            })}
           </p>
           <p className="mt-1 flex items-center justify-center gap-1 text-lg font-extrabold tabular-nums text-[#f59e0b]">
             <Flame className="h-4 w-4 fill-[#ea580c]" />
@@ -206,11 +228,14 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
           <span className="flex items-center gap-1.5 text-white">
             <Trophy className="h-4 w-4 text-[#f59e0b]" />
             <span>
-              Nível {levelInfo.level} — {levelInfo.titlePt}
+              {t('daily.summary.levelLine', {
+                level: levelInfo.level,
+                title: levelInfo.titlePt,
+              })}
             </span>
           </span>
           <span className="tabular-nums text-slate-400">
-            {xp.toLocaleString('pt-BR')} XP totais
+            {t('daily.summary.totalXp', { xp: formatNumber(xp, locale) })}
           </span>
         </div>
         <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#162032]">
@@ -224,12 +249,12 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
       {/* Desempenho por Rodada */}
       <div>
         <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-          Desempenho por rodada (clique para revisar ou jogar pendentes)
+          {t('daily.summary.roundsBreakdown')}
         </h3>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {PLAYABLE_ROUND_IDS.map((id) => {
             const st = session.rounds[id].status;
-            const badge = STATUS_BADGE_PT[st];
+            const badge = STATUS_BADGE_META[st];
             return (
               <button
                 key={id}
@@ -238,13 +263,13 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
                 className="flex items-center justify-between rounded-xl border border-[#2a3852] bg-[#0f172a] px-3 py-2 text-left text-xs font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:bg-[#1e293b]"
               >
                 <span className="truncate">
-                  {getRoundLabelPt(id, session.mode)}
+                  {getRoundLabel(id, session.mode, locale)}
                 </span>
                 <span
                   className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold ${badge.className}`}
                 >
                   {badge.icon}
-                  <span>{badge.label}</span>
+                  <span>{t(badge.labelKey)}</span>
                 </span>
               </button>
             );
@@ -255,7 +280,7 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
       {/* Compartilhar resultado */}
       <div className="rounded-2xl border border-[#2a3852] bg-[#0b1120] p-4">
         <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-          Compartilhar resultado
+          {t('daily.summary.shareTitle')}
         </p>
         <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-[#2a3852] bg-[#0f172a] p-3 font-sans text-xs leading-relaxed text-slate-200">
           {shareText}
@@ -270,12 +295,12 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
             {copied ? (
               <>
                 <Check className="h-4 w-4" />
-                <span>Resultado copiado!</span>
+                <span>{t('daily.summary.copied')}</span>
               </>
             ) : (
               <>
                 <Copy className="h-4 w-4" />
-                <span>Copiar resultado</span>
+                <span>{t('daily.summary.copy')}</span>
               </>
             )}
           </button>
@@ -291,8 +316,12 @@ export const RoundSummaryView: React.FC<RoundSummaryViewProps> = ({
               <Globe2 className="h-4 w-4 text-[#84cc16]" />
             )}
             <span>
-              Jogar{' '}
-              {otherMode === 'historical' ? 'Modo Histórico' : 'Mundo Atual'}
+              {t('daily.summary.playOther', {
+                mode:
+                  otherMode === 'historical'
+                    ? t('mode.historical')
+                    : t('mode.modern'),
+              })}
             </span>
           </button>
         </div>
